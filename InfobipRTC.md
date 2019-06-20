@@ -1,5 +1,5 @@
-* [call(identity: string, [options: any])](#call)
-* [callPhoneNumber(phoneNumber: string, [options: any])](#callPhoneNumber)
+* [call(callRequest: CallRequest, [callOptions: CallOptions])](#call)
+* [callPhoneNumber(callRequest: CallRequest, [callPhoneNumberOptions: CallPhoneNumberOptions])](#callPhoneNumber)
 
 <a name="call"></a>
 ## `call(callRequest, [callOptions])`
