@@ -1,1 +1,1 @@
-Welcome to the infobip-rtc-ios wiki!
+Infobip RTC iOS SDK
