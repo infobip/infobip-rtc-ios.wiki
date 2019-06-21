@@ -21,7 +21,16 @@ func onIncomingCall(incomingCallEvent: IncomingCallEvent) {
 
 <a name="status"></a>
 #### `status`
+### Description
+Check call status anytime
 
+### Returns
+`CallStatus`
+
+### Example
+```
+let status = outgoingCall.status
+```
 <a name="hangup"></a>
 ## `hangup()`
 
