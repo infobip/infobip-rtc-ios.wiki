@@ -1,3 +1,4 @@
+* [startKeepalivedConnection(token: String, incomingCallDelegate: IncomingCallDelegate)](#startKeepalivedConnection)
 * [call(callRequest: CallRequest, [callOptions: CallOptions])](#call)
 * [callPhoneNumber(callRequest: CallRequest, [callPhoneNumberOptions: CallPhoneNumberOptions])](#callPhoneNumber)
 
