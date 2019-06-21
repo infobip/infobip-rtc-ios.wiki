@@ -1,0 +1,6 @@
+* [`INITIALIZING`](#initializing)
+* [`CALLING`](#calling)
+* [`RINGING`](#ringing)
+* [`ESTABLISHED`](#established)
+* [`FINISHING`](#finishing)
+* [`FINISHED`](#finished)
