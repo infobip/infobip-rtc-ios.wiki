@@ -1,6 +1,19 @@
 * [startKeepalivedConnection(token: String, incomingCallDelegate: IncomingCallDelegate)](#startKeepalivedConnection)
+* [enablePushNotification(token: String, pushCredentials: PKPushCredentials)](#enablePushNotification)
+* [disablePushNotification(token: String)](#disablePushNotification)
 * [call(callRequest: CallRequest, [callOptions: CallOptions])](#call)
 * [callPhoneNumber(callRequest: CallRequest, [callPhoneNumberOptions: CallPhoneNumberOptions])](#callPhoneNumber)
+* [getActiveCall()](#getActiveCall)
+* [handleIncomingCall(payload: PKPushPayload, incomingCallDelegate: IncomingCallDelegate)](#handleIncomingCall)
+
+<a name="startKeepalivedConnection"></a>
+## `startKeepalivedConnection(token, incomingCallDelegate)`
+
+<a name="enablePushNotification"></a>
+## `enablePushNotification(token, pushCredentials)`
+
+<a name="disablePushNotification"></a>
+## `disablePushNotification(token)`
 
 <a name="call"></a>
 ## `call(callRequest, [callOptions])`
@@ -43,3 +56,9 @@ let token = obtainToken()
 let callRequest = CallRequest("41793026727", token, callDelegate: self)
 let call = infobipRTC.callPhoneNumber(callRequest, CallPhoneNumberOptions(from: "33755531044"));
 ``
+
+<a name="getActiveCall"></a>
+## `getActiveCall()`
+
+<a name="handleIncomingCall"></a>
+## `handleIncomingCall(payload, incomingCallDelegate)`
