@@ -36,7 +36,7 @@ let call = infobipRTC.call(CallRequest("Alice", token, callDelegate: self))
 ```
 
 <a name="callPhoneNumber"></a>
-## `callPhoneNumber(callRequest, [callPhoneNumberOptions])`
+#### `callPhoneNumber(callRequest, [callPhoneNumberOptions])`
 
 ### Description
 Makes an outgoing call to given phone number (actual phone device, connected to Public Switched Telephone Network, mobile or landline). Returns instance of `OutgoingCall` class, which can be used to configure call delegate and track status of call.
@@ -58,7 +58,8 @@ let call = infobipRTC.callPhoneNumber(callRequest, CallPhoneNumberOptions(from: 
 ``
 
 <a name="getActiveCall"></a>
-## `getActiveCall()`
+#### `getActiveCall()`
 
 <a name="handleIncomingCall"></a>
-## `handleIncomingCall(payload, incomingCallDelegate)`
+#### `handleIncomingCall(payload, incomingCallDelegate)`
+Used for handling incoming calls via VoIP Push Notifications
