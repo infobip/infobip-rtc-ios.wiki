@@ -1,5 +1,5 @@
 * [`rtcNotInitialized`](#rtcNotInitialized)
 * [`noInternetConnection`](#noInternetConnection)
 * [`invalidDestination`](#invalidDestination)
-* [`callInProgress`](#)callInProgress
+* [`callInProgress`](#callInProgress)
 * [`missingMicrophonePermission`](#missingMicrophonePermission)
