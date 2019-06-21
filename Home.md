@@ -1,1 +1,0 @@
-Infobip RTC iOS SDK
