@@ -7,16 +7,16 @@
 * [handleIncomingCall(payload: PKPushPayload, incomingCallDelegate: IncomingCallDelegate)](#handleIncomingCall)
 
 <a name="startKeepalivedConnection"></a>
-## `startKeepalivedConnection(token, incomingCallDelegate)`
+#### `startKeepalivedConnection(token, incomingCallDelegate)`
 
 <a name="enablePushNotification"></a>
-## `enablePushNotification(token, pushCredentials)`
+#### `enablePushNotification(token, pushCredentials)`
 
 <a name="disablePushNotification"></a>
-## `disablePushNotification(token)`
+#### `disablePushNotification(token)`
 
 <a name="call"></a>
-## `call(callRequest, [callOptions])`
+#### `call(callRequest, [callOptions])`
 
 ### Description
 Makes an outgoing call to another user of Infobip's WebRTC platform. Returns instance of `OutgoingCall` class, which can be used to configure call delegate and track status of call.
