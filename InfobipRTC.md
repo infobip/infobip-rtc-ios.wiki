@@ -55,7 +55,7 @@ Makes an outgoing call to given phone number (actual phone device, connected to 
 let token = obtainToken()
 let callRequest = CallRequest("41793026727", token, callDelegate: self)
 let call = infobipRTC.callPhoneNumber(callRequest, CallPhoneNumberOptions(from: "33755531044"));
-``
+```
 
 <a name="getActiveCall"></a>
 #### `getActiveCall()`
