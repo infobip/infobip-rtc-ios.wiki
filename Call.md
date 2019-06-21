@@ -1,11 +1,11 @@
-* [delegate: CallDelegate?](#delegate)
-* [status: CallStatus?](#status)
+* [`delegate: CallDelegate?`](#delegate)
+* [`status: CallStatus?`](#status)
 * [`hangup()`](#hangup)
 * [`mute(mute: Bool)`](#mute)
 * [`sendDTMF(dtmf: String)`](#sendDTMF)
 * [`speakerphone(speakerphone: Bool)`](#speakerphone)
 
-< name="delegate"></a>
+<a name="delegate"></a>
 #### `delegate: CallDelegate?`
 ### Description
 Configures delegate for call events. 
@@ -19,7 +19,7 @@ func onIncomingCall(incomingCallEvent: IncomingCallEvent) {
 ```
 
 
-< name="status"></a>
+<a name="status"></a>
 #### `status`
 
 <a name="hangup"></a>
