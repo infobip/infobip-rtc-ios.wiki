@@ -123,6 +123,41 @@ let call = infobipRTC.callPhoneNumber(callRequest, CallPhoneNumberOptions(from: 
 <a name="getActiveCall"></a>
 #### `getActiveCall()`
 
+### Description
+Get currently active call if exists.
+
+### Parameters
+* `none`
+
+### Returns
+* `call: Call` - Currently active call
+
+### Example
+```
+if let activeCall = InfobipRTC.getActiveCall() {
+    activeCall.mute(true)
+}
+```
+
 <a name="handleIncomingCall"></a>
 #### `handleIncomingCall(payload, incomingCallDelegate)`
-Used for handling incoming calls via VoIP Push Notifications
+
+### Description
+Handle received VoIP Push Notification with InfobipRTC in order to receive Incoming Call Event.
+
+### Parameters
+* `payload: PKPushPayload` - PushKit Push Notification Payload
+* `incomingCallDelegate: IncomingCallDelegate` - Delegate for receiving incoming call event
+
+### Returns
+* `none`
+
+### Example
+```
+func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
+    if type == .voIP {
+        os_log("Received VoIP Push Notification %@", payload)
+        InfobipRTC.handleIncomingCall(payload, incomingCallDelegate: self)
+    }
+}
+```
