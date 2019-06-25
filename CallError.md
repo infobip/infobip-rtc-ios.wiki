@@ -10,11 +10,11 @@
 ### Description
 Thrown when internet connection is not available.
 
-
+``
 <a name="invalidDestination"></a>
 #### `invalidDestination`
 
-### Description
+##### Description
 Thrown when destination number / identity is invalid (Empty or illegal characters).
 
 
