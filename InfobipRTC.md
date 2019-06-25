@@ -9,6 +9,22 @@
 <a name="startKeepalivedConnection"></a>
 #### `startKeepalivedConnection(token, incomingCallDelegate)`
 
+### Description
+Starts active connection to Infobip RTC platform and keeps it alive for receiving incoming calls. It's recommended to use only on simulator.
+
+### Parameters
+* `token: String` - Infobip RTC token used for authentication
+* `incomigCallDelegate: IncomingCallDelegate` - Delegate for receiving incoming call events
+
+### Returns
+* `none`
+
+### Example
+```
+let token = obtainToken()
+InfobipRTC.startKeepalivedConnection(token, incomingCallDelegate: self)
+```
+
 <a name="enablePushNotification"></a>
 #### `enablePushNotification(token, pushCredentials)`
 
