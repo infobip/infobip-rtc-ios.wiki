@@ -7,7 +7,7 @@
 <a name="noInternetConnection"></a>
 #### `noInternetConnection`
 
-### Description
+##### Description
 Thrown when internet connection is not available.
 
 ``
@@ -21,12 +21,12 @@ Thrown when destination number / identity is invalid (Empty or illegal character
 <a name="callInProgress"></a>
 #### `callInProgress`
 
-### Description
+##### Description
 Thrown when another call is already in progress.
 
 
 <a name="missingMicrophonePermission"></a>
 #### `missingMicrophonePermission`
 
-### Description
+##### Description
 Thrown when microphone permission is not enabled.
