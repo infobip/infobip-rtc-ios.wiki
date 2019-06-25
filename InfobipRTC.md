@@ -28,6 +28,30 @@ InfobipRTC.startKeepalivedConnection(token, incomingCallDelegate: self)
 <a name="enablePushNotification"></a>
 #### `enablePushNotification(token, pushCredentials)`
 
+### Description
+Enable Push Notifications on actual device for receiving incoming call events.
+
+### Parameters
+* `token: String` - Infobip RTC token used for authentication
+* `pushCredentials: PKPushCredentials` - PushKit Push credentials received upon successful PushKit Push Registry init.
+
+### Returns
+* `none`
+
+### Example
+```
+func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
+    if type == .voIP {
+        do {
+            let token = obtainToken()
+            try InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials)
+        } catch {
+            os_log("Failed to enable push notifications: %@", error.localizedDescription)
+        }
+    }
+}
+```
+
 <a name="disablePushNotification"></a>
 #### `disablePushNotification(token)`
 
