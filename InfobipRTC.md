@@ -55,6 +55,29 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
 <a name="disablePushNotification"></a>
 #### `disablePushNotification(token)`
 
+### Description
+Disable Push Notifications for device.
+
+### Parameters
+* `token: String` - Infobip RTC token used for authentication
+
+### Returns
+* `none`
+
+### Example
+```
+func pushRegistry(_ registry: PKPushRegistry, didInvalidatePushTokenFor type: PKPushType) {
+    if type == .voIP {
+        do {
+            let token = obtainToken()
+            try InfobipRTC.disablePushNotification(token)
+        } catch {
+            os_log("Failed to disable push notifications.")
+        }
+    }    
+}
+```
+
 <a name="call"></a>
 #### `call(callRequest, [callOptions])`
 
