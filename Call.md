@@ -32,7 +32,7 @@ Check call status anytime
 let status = outgoingCall.status
 ```
 <a name="hangup"></a>
-## `hangup()`
+#### `hangup()`
 
 ### Description
 Hangs up call, which ends up in both parties receiving hangup event, after hangup is processed by Infobip WebRTC platform.
@@ -52,7 +52,7 @@ call.hangup()
 
 
 <a name="mute"></a>
-## `mute(mute)`
+#### `mute(mute)`
 
 ### Description
 Toggles mute option.
@@ -69,7 +69,7 @@ outgoingCall.mute(true)
 ```
 
 <a name="sendDTMF"></a>
-## `sendDTMF(dtmf) -> Bool`
+#### `sendDTMF(dtmf) -> Bool`
 
 ### Description
 Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
@@ -86,7 +86,7 @@ outgoingCall.sendDTMF("9")
 ```
 
 <a name="speakerphone"></a>
-## `speakerphone(speakerphone)`
+#### `speakerphone(speakerphone)`
 
 ### Description
 Toggles whether sound should be played on speakerphone or not. When call is started, it is disabled by default.
