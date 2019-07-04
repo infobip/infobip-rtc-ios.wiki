@@ -1,4 +1,4 @@
-* [startKeepalivedConnection(token: String, incomingCallDelegate: IncomingCallDelegate)](#startKeepalivedConnection)
+* [startActiveConnection(token: String, incomingCallDelegate: IncomingCallDelegate)](#startActiveConnection)
 * [enablePushNotification(token: String, pushCredentials: PKPushCredentials)](#enablePushNotification)
 * [disablePushNotification(token: String)](#disablePushNotification)
 * [call(callRequest: CallRequest, [callOptions: CallOptions])](#call)
@@ -6,8 +6,8 @@
 * [getActiveCall()](#getActiveCall)
 * [handleIncomingCall(payload: PKPushPayload, incomingCallDelegate: IncomingCallDelegate)](#handleIncomingCall)
 
-<a name="startKeepalivedConnection"></a>
-#### `startKeepalivedConnection(token, incomingCallDelegate)`
+<a name="startActiveConnection"></a>
+#### `startActiveConnection(token, incomingCallDelegate)`
 
 ### Description
 Starts active connection to Infobip RTC platform and keeps it alive for receiving incoming calls. It's recommended to use only on simulator.
@@ -22,7 +22,7 @@ Starts active connection to Infobip RTC platform and keeps it alive for receivin
 ### Example
 ```
 let token = obtainToken()
-InfobipRTC.startKeepalivedConnection(token, incomingCallDelegate: self)
+InfobipRTC.startActiveConnection(token, incomingCallDelegate: self)
 ```
 
 <a name="enablePushNotification"></a>
