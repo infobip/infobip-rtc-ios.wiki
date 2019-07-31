@@ -1,5 +1,7 @@
 * [`delegate: CallDelegate?`](#delegate)
 * [`status: CallStatus?`](#status)
+* [`source()`](#source)
+* [`destination()`](#destination)
 * [`hangup()`](#hangup)
 * [`mute(mute: Bool)`](#mute)
 * [`sendDTMF(dtmf: String)`](#sendDTMF)
@@ -18,7 +20,6 @@ func onIncomingCall(incomingCallEvent: IncomingCallEvent) {
 }
 ```
 
-
 <a name="status"></a>
 #### `status`
 ### Description
@@ -31,6 +32,39 @@ Check call status anytime
 ```
 let status = outgoingCall.status
 ```
+
+<a name="source"></a>
+#### `source`
+### Description
+Returns identity of user who made call.
+
+### Arguments
+none
+
+### Returns
+String - identity
+
+### Example
+```
+let source = outgoingCall.source()
+```
+
+<a name="destination"></a>
+#### `destination`
+### Description
+Returns destination which was called.
+
+### Arguments
+none
+
+### Returns
+String - destination
+
+### Example
+```
+let destination = outgoingCall.destination()
+```
+
 <a name="hangup"></a>
 #### `hangup()`
 
