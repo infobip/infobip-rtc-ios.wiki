@@ -36,13 +36,13 @@ let status = outgoingCall.status
 <a name="source"></a>
 #### `source`
 ### Description
-Returns identity of user who made call.
+Returns User who made the call.
 
 ### Arguments
 none
 
 ### Returns
-String - identity
+`User`
 
 ### Example
 ```
@@ -52,13 +52,13 @@ let source = outgoingCall.source()
 <a name="destination"></a>
 #### `destination`
 ### Description
-Returns destination which was called.
+Returns destination User which was called.
 
 ### Arguments
 none
 
 ### Returns
-String - destination
+`User`
 
 ### Example
 ```
@@ -80,7 +80,7 @@ none
 ### Example
 ```
 let token = obtainToken()
-let outgoingCall = InfobipRTC.call(CallOptions(token, destination: "Alice", callDelegate: self))
+let outgoingCall = InfobipRTC.call(CallOptions(token, destination: User("Alice", "Alice Jones"), callDelegate: self))
 call.hangup()
 ```
 
