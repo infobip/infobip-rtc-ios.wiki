@@ -3,6 +3,8 @@
 * [disablePushNotification(token: String)](#disablePushNotification)
 * [call(callRequest: CallRequest, [callOptions: CallOptions])](#call)
 * [callPhoneNumber(callRequest: CallRequest, [callPhoneNumberOptions: CallPhoneNumberOptions])](#callPhoneNumber)
+* _BETA_ [callSIP(callRequest: CallRequest, [callPhoneNumberOptions: CallPhoneNumberOptions])](#callSIP)
+* _BETA_ [callDynamicDestination(callDynamicDestinationRequest: CallDynamicDestinationRequest, [callOptions: CallOptions])](#callDynamicDestination)
 * [getActiveCall()](#getActiveCall)
 * [handleIncomingCall(payload: PKPushPayload, incomingCallDelegate: IncomingCallDelegate)](#handleIncomingCall)
 
@@ -119,6 +121,82 @@ Makes an outgoing call to given phone number (actual phone device, connected to 
 let token = obtainToken()
 let callRequest = CallRequest("41793026727", token, callDelegate: self)
 let call = infobipRTC.callPhoneNumber(callRequest, CallPhoneNumberOptions(from: "33755531044"));
+```
+
+<a name="callSIP"></a>
+#### `callSIP(callRequest)`
+### `BETA - This method is currently in beta phase, do not use it in production.`
+### Description
+Makes an outgoing call to a SIP server. Pre-requisite is setting up your SIP host on our platform (contact your account manager for this). After setup is completed, you can use this method.  
+  
+### Arguments
+
+* [`CallRequest`](./CallRequest) - Instance of `CallRequest`, that consist destination, token and call delegate for receiving incoming call event.
+
+
+### Returns
+[`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call delegate and track status of call.
+
+### Example
+
+```
+let token = obtainToken()
+let callRequest = CallRequest("41793026727", token, callDelegate: self)
+let call = infobipRTC.callSip(callRequest);
+```
+
+<a name="callDynamicDestination"></a>
+#### `callDynamicDestination(callDynamicDestinationRequest, [callOptions])`
+### `BETA - This method is currently in beta phase, do not use it in production.`
+### Description
+
+Makes an outgoing call to destination specified by client-defined API. Pre-requisite is setting up your API URL on our platform (contact your account manager for this). After setup is completed, you can use this method. Before actual call is made, we will call your API to resolve destination (and source number to be sent to destination). Also, you can control whether call will be placed to another WebRTC user or to actual phone number.  
+  
+Request that is being sent to your API will have JSON body with three fields, `source` - original identity of user that is making call and `customData` - JSON serialized object that is set in optional parameter in this function. Also, `Authorization` header will be sent, if Basic auth is configured with your account manager.  
+Request example:  
+```
+POST example.com/webrtc HTTP/1.1
+Authorization:  Basic QWxpY2U6QWxpY2U=
+
+{
+  "source": "Alice",
+  "customData": {
+    "myUserId": "MyAlice"
+  }
+}
+```
+  
+In response, we expect `Content-Type` header to be present with `application/json` value, and JSON body with `action`, `source` and `destination` fields present as `string`s.  
+`action` should contain one of two values; `call` meaning we should place call to another WebRTC user, `call_phone_number` meaning we should place call to actual phone number.  
+`source` should contain value that we will display as caller when placing a call.
+`destination` should contain actual destination where you want call to be placed.  
+Response example:  
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=utf-8
+
+{
+  "action": "call_phone_number",
+  "source": "33712345678",
+  "destination": "41793026727"
+}
+```
+  
+Returns instance of `OutgoingCall` class, which can be used to configure call events, and track status of call.
+
+### Arguments
+
+* `callDynamicDestinationRequest`: *CallDynamicDestinationRequest* - Instance of `CallDynamicDestinationRequest`, that consist destination, token and call delegate for receiving incoming call event.
+* `[callOptions=CallOptions()]`: *CallPhoneNumberOptions* - Object that contains options used to configure outgoing call.
+### Returns
+[`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call delegate and track status of call.
+
+### Example
+
+```
+let token = obtainToken()
+let callDynamicDestinationRequest = CallDynamicDestinationRequest(token, callDelegate: self)
+let call = infobipRTC.callDynamicDestination(callDynamicDestinationRequest);
 ```
 
 <a name="getActiveCall"></a>
