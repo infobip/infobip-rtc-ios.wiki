@@ -36,7 +36,6 @@ Enable Push Notifications on actual device for receiving incoming call events.
 ### Parameters
 * `token: String` - Infobip RTC token used for authentication
 * `pushCredentials: PKPushCredentials` - PushKit Push credentials received upon successful PushKit Push Registry init.
-* `applicationId: String?` - Id used as application identifier in case you have multiple applications. If needed, contact your Account Manager.
 ### Returns
 * `none`
 
@@ -45,9 +44,8 @@ Enable Push Notifications on actual device for receiving incoming call events.
 func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
     if type == .voIP {
         do {
-            let token = obtainToken()
-            let applicationId = obtainApplicationId()
-            try InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials, applicationId)
+            let token = obtainToken(
+            try InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials)
         } catch {
             os_log("Failed to enable push notifications: %@", error.localizedDescription)
         }
