@@ -5,6 +5,7 @@
 * [callPhoneNumber(callRequest: CallRequest, [callPhoneNumberOptions: CallPhoneNumberOptions])](#callPhoneNumber)
 * _BETA_ [callSIP(callRequest: CallRequest, [callPhoneNumberOptions: CallPhoneNumberOptions])](#callSIP)
 * _BETA_ [callDynamicDestination(callDynamicDestinationRequest: CallDynamicDestinationRequest, [callOptions: CallOptions])](#callDynamicDestination)
+* [callConversations(callConversationsRequest: CallConversationsRequest, [callOptions: CallOptions])](#callConversations)
 * [getActiveCall()](#getActiveCall)
 * [handleIncomingCall(payload: PKPushPayload, incomingCallDelegate: IncomingCallDelegate)](#handleIncomingCall)
 
@@ -90,7 +91,6 @@ Makes an outgoing call to another user of Infobip's WebRTC platform. Returns ins
 * `[callOptions=CallOptions()]`: *CallOptions* - Object that contains options used to configure outgoing call. Currently, no call options are supported.
 
 ### Returns
-
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call delegate and track status of call.
 
 ### Example
@@ -106,7 +106,6 @@ let call = infobipRTC.call(CallRequest("Alice", token, callDelegate: self))
 Makes an outgoing call to given phone number (actual phone device, connected to Public Switched Telephone Network, mobile or landline). Returns instance of `OutgoingCall` class, which can be used to configure call delegate and track status of call.
 
 ### Arguments
-
 * `callRequest`: *CallRequest* - Phone number in standard international format of called device. If phone number does not exist, call is hang up with proper reason.
 * `[callPhoneNumberOptions=CallPhoneNumberOptions()]`: *CallPhoneNumberOptions* - Object that contains options used to configure outgoing call. Currently, only `from` is supported. It is *string*, configures what should appear as caller to calling party, when incoming call is received.
 
@@ -114,7 +113,6 @@ Makes an outgoing call to given phone number (actual phone device, connected to 
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call delegate and track status of call.
 
 ### Example
-
 ```
 let token = obtainToken()
 let callRequest = CallRequest("41793026727", token, callDelegate: self)
@@ -128,15 +126,12 @@ let call = infobipRTC.callPhoneNumber(callRequest, CallPhoneNumberOptions(from: 
 Makes an outgoing call to a SIP server. Pre-requisite is setting up your SIP host on our platform (contact your account manager for this). After setup is completed, you can use this method.  
   
 ### Arguments
-
-* [`CallRequest`](./CallRequest) - Instance of `CallRequest`, that consist destination, token and call delegate for receiving incoming call event.
-
+* [`CallRequest`](./CallRequest) - Instance of `CallRequest`, that consist destination, token and call delegate for receiving call events.
 
 ### Returns
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call delegate and track status of call.
 
 ### Example
-
 ```
 let token = obtainToken()
 let callRequest = CallRequest("41793026727", token, callDelegate: self)
@@ -183,18 +178,36 @@ Content-Type: application/json;charset=utf-8
 Returns instance of `OutgoingCall` class, which can be used to configure call events, and track status of call.
 
 ### Arguments
-
-* `callDynamicDestinationRequest`: *CallDynamicDestinationRequest* - Instance of `CallDynamicDestinationRequest`, that consist destination, token and call delegate for receiving incoming call event.
-* `[callOptions=CallOptions()]`: *CallPhoneNumberOptions* - Object that contains options used to configure outgoing call.
+* `callDynamicDestinationRequest`: *CallDynamicDestinationRequest* - Instance of `CallDynamicDestinationRequest`, that consist token and call delegate for receiving call events.
+* `[callOptions=CallOptions()]`: *CallOptions* - Object that contains options used to configure outgoing call.
 ### Returns
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call delegate and track status of call.
 
 ### Example
-
 ```
 let token = obtainToken()
 let callDynamicDestinationRequest = CallDynamicDestinationRequest(token, callDelegate: self)
 let call = infobipRTC.callDynamicDestination(callDynamicDestinationRequest);
+```
+
+<a name="callConversations"></a>
+#### `callConversations(callConversationsRequest, [callOptions])`
+
+### Description
+Makes an outgoing call to Infobip Conversations platform. Returns instance of `OutgoingCall` class, which can be used to configure call delegate and track status of call.
+
+### Arguments
+* `callConversationsRequest`: *CallConversationsRequest* - Instance of `CallConversationsRequest`, that consist token and call delegate for receiving call events.
+* `[callOptions=CallOptions()]`: *CallOptions* - Object that contains options used to configure outgoing call.
+
+### Returns
+[`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call delegate and track status of call.
+
+### Example
+```
+let token = obtainToken()
+let callConversationsRequest = CallConversationsRequest(token, callDelegate: self)
+let call = infobipRTC.callConversations(callConversationsRequest)
 ```
 
 <a name="getActiveCall"></a>

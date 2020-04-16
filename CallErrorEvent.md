@@ -1,6 +1,5 @@
 * [`reason: String`](#reason)
 
-
 <a name="reason"></a>
 
 ### `reason`
