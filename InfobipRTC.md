@@ -7,7 +7,8 @@
 * _BETA_ [callDynamicDestination(callDynamicDestinationRequest: CallDynamicDestinationRequest, [callOptions: CallOptions])](#callDynamicDestination)
 * [callConversations(callConversationsRequest: CallConversationsRequest, [callOptions: CallOptions])](#callConversations)
 * [getActiveCall()](#getActiveCall)
-* [handleIncomingCall(payload: PKPushPayload, incomingCallDelegate: IncomingCallDelegate)](#handleIncomingCall)
+* [isIncomingCall(payload: PKPushPayload)](#isIncomingCall)
+* [handleIncomingCall(payload: PKPushPayload)](#handleIncomingCall)
 
 <a name="startActiveConnection"></a>
 #### `startActiveConnection(token, incomingCallDelegate)`
@@ -229,25 +230,46 @@ if let activeCall = InfobipRTC.getActiveCall() {
 }
 ```
 
-<a name="handleIncomingCall"></a>
-#### `handleIncomingCall(payload, incomingCallDelegate)`
+
+<a name="isIncomingCall"></a>
+#### `isIncomingCall(payload)`
 
 ### Description
-Handle received VoIP Push Notification with InfobipRTC in order to receive Incoming Call Event.
+Check if received VoIP Push Notification is Incoming Call.
 
 ### Parameters
 * `payload: PKPushPayload` - PushKit Push Notification Payload
-* `incomingCallDelegate: IncomingCallDelegate` - Delegate for receiving incoming call event
 
 ### Returns
-* `none`
+* `Bool` - true if Push Notification contains Incoming Call Data, else false.
+
+### Example
+```
+func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
+    if InfobipRTC.isIncomingCall(payload) {
+        InfobipRTC.handleIncomingCall(payload)
+    }
+}
+```
+
+<a name="handleIncomingCall"></a>
+#### `handleIncomingCall(payload)`
+
+### Description
+Handle received VoIP Push Notification with InfobipRTC in order to receive Incoming Call.
+
+### Parameters
+* `payload: PKPushPayload` - PushKit Push Notification Payload
+
+### Returns
+* `IncomingCall?` - Incoming call if any or nil
 
 ### Example
 ```
 func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
     if type == .voIP {
         os_log("Received VoIP Push Notification %@", payload)
-        InfobipRTC.handleIncomingCall(payload, incomingCallDelegate: self)
+        InfobipRTC.handleIncomingCall(payload)
     }
 }
 ```
