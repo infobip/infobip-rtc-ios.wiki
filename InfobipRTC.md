@@ -1,5 +1,4 @@
-* [startActiveConnection(token: String, incomingCallDelegate: IncomingCallDelegate)](#startActiveConnection)
-* [enablePushNotification(token: String, pushCredentials: PKPushCredentials)](#enablePushNotification)
+* [enablePushNotification(token: String, pushCredentials: PKPushCredentials, debug: Bool)](#enablePushNotification)
 * [disablePushNotification(token: String)](#disablePushNotification)
 * [call(callRequest: CallRequest, [callOptions: CallOptions])](#call)
 * [callPhoneNumber(callRequest: CallRequest, [callPhoneNumberOptions: CallPhoneNumberOptions])](#callPhoneNumber)
@@ -10,27 +9,9 @@
 * [isIncomingCall(payload: PKPushPayload)](#isIncomingCall)
 * [handleIncomingCall(payload: PKPushPayload)](#handleIncomingCall)
 
-<a name="startActiveConnection"></a>
-#### `startActiveConnection(token, incomingCallDelegate)`
-
-### Description
-Starts active connection to Infobip RTC platform and keeps it alive for receiving incoming calls. It's recommended to use only on simulator.
-
-### Parameters
-* `token: String` - Infobip RTC token used for authentication
-* `incomigCallDelegate: IncomingCallDelegate` - Delegate for receiving incoming call events
-
-### Returns
-* `none`
-
-### Example
-```
-let token = obtainToken()
-InfobipRTC.startActiveConnection(token, incomingCallDelegate: self)
-```
 
 <a name="enablePushNotification"></a>
-#### `enablePushNotification(token, pushCredentials)`
+#### `enablePushNotification(token, pushCredentials, debug)`
 
 ### Description
 Enable Push Notifications on actual device for receiving incoming call events.
@@ -38,6 +19,7 @@ Enable Push Notifications on actual device for receiving incoming call events.
 ### Parameters
 * `token: String` - Infobip RTC token used for authentication
 * `pushCredentials: PKPushCredentials` - PushKit Push credentials received upon successful PushKit Push Registry init.
+* `debug: Bool` - Used to distinguish Push Notifications environments(sandbox, production). Default false.
 ### Returns
 * `none`
 
@@ -47,7 +29,11 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
     if type == .voIP {
         do {
             let token = obtainToken(
-            try InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials)
+            #if DEBUG
+                try InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials, debug: true)
+            #else
+                try InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials)
+            #endif
         } catch {
             os_log("Failed to enable push notifications: %@", error.localizedDescription)
         }
@@ -269,7 +255,9 @@ Handle received VoIP Push Notification with InfobipRTC in order to receive Incom
 func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
     if type == .voIP {
         os_log("Received VoIP Push Notification %@", payload)
-        InfobipRTC.handleIncomingCall(payload)
+        if let incomingCall = InfobipRTC.handleIncomingCall(payload) {
+            ...
+        }
     }
 }
 ```
