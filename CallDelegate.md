@@ -1,6 +1,8 @@
 * [onEstablished(_ callEstablishedEvent: CallEstablishedEvent)](#onEstablished)
 * [onHangup(_ callHangupEvent: CallHangupEvent)](#onHangup)
 * [onError(_ callErrorEvent: CallErrorEvent)](#onError)
+* [onRinging(_ callRingingEvent: CallRingingEvent)](#onRinging)
+* [onEarlyMedia(_ callEarlyMediaEvent: CallEarlyMediaEvent)](#onEarlyMedia)
 
 <a name="onEstablished"></a>
 #### `onEstablished(callEstablishedEvent)`
@@ -48,5 +50,39 @@ Delegate function executed when call is finished with error.
 ```
 func onError(callErrorEvent: CallErrorEvent) {
     os_log("Call ended, reason: %@", callErrorEvent.reason)
+}
+```
+<a name="onRinging"></a>
+#### `onRinging(callRingingEvent)`
+### Description
+Delegate function executed when outgoing call starts ringing at other party's device.
+
+### Parameters
+* `callRingingEvent: CallRingingEvent`
+
+### Returns
+* `none`
+
+### Example
+```
+func onRinging(callRingingEvent: CallRingingEvent) {
+    os_log("Call is ringing on callee's device!")
+}
+```
+<a name="onEarlyMedia"></a>
+#### `onEarlyMedia(callEarlyMediaEvent)`
+### Description
+Delegate function executed when there is a ringback tone from the other side. It is used for [*phone number*](./InfobipRTC#callPhoneNumber) calls only.
+
+### Parameters
+* `callEarlyMediaEvent: CallEarlyMediaEvent`
+
+### Returns
+* `none`
+
+### Example
+```
+func onEarlyMedia(callEarlyMediaEvent: CallEarlyMediaEvent) {
+    os_log("Ringback tone received!")
 }
 ```
