@@ -2,8 +2,8 @@
 * [disablePushNotification(token: String)](#disablePushNotification)
 * [call(callRequest: CallRequest, [callOptions: CallOptions])](#call)
 * [callPhoneNumber(callRequest: CallRequest, [callPhoneNumberOptions: CallPhoneNumberOptions])](#callPhoneNumber)
-* _BETA_ [callSIP(callRequest: CallRequest, [callPhoneNumberOptions: CallPhoneNumberOptions])](#callSIP)
-* _BETA_ [callDynamicDestination(callDynamicDestinationRequest: CallDynamicDestinationRequest, [callOptions: CallOptions])](#callDynamicDestination)
+* [callSIP(callRequest: CallRequest, [callPhoneNumberOptions: CallPhoneNumberOptions])](#callSIP)
+* [callDynamicDestination(callDynamicDestinationRequest: CallDynamicDestinationRequest, [callOptions: CallOptions])](#callDynamicDestination)
 * [callConversations(callConversationsRequest: CallConversationsRequest, [callOptions: CallOptions])](#callConversations)
 * [getActiveCall()](#getActiveCall)
 * [isIncomingCall(payload: PKPushPayload)](#isIncomingCall)
@@ -108,7 +108,7 @@ let call = infobipRTC.callPhoneNumber(callRequest, CallPhoneNumberOptions(from: 
 
 <a name="callSIP"></a>
 #### `callSIP(callRequest)`
-### `BETA - This method is currently in beta phase, do not use it in production.`
+
 ### Description
 Makes an outgoing call to a SIP server. Pre-requisite is setting up your SIP host on our platform (contact your account manager for this). After setup is completed, you can use this method.  
   
@@ -127,7 +127,7 @@ let call = infobipRTC.callSip(callRequest);
 
 <a name="callDynamicDestination"></a>
 #### `callDynamicDestination(callDynamicDestinationRequest, [callOptions])`
-### `BETA - This method is currently in beta phase, do not use it in production.`
+
 ### Description
 
 Makes an outgoing call to destination specified by client-defined API. Pre-requisite is setting up your API URL on our platform (contact your account manager for this). After setup is completed, you can use this method. Before actual call is made, we will call your API to resolve destination (and source number to be sent to destination). Also, you can control whether call will be placed to another WebRTC user or to actual phone number.  
