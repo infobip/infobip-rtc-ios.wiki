@@ -1,5 +1,6 @@
 * [`init([from: String])`](#init)
-
+\
+\
 <a name="init"></a>
 #### `CallPhoneNumberOptions([from])`
 

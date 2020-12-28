@@ -3,7 +3,9 @@
 * [onError(_ callErrorEvent: CallErrorEvent)](#onError)
 * [onRinging(_ callRingingEvent: CallRingingEvent)](#onRinging)
 * [onEarlyMedia(_ callEarlyMediaEvent: CallEarlyMediaEvent)](#onEarlyMedia)
-
+* [onUpdated(event: CallUpdatedEvent)](#onUpdated)
+\
+\
 <a name="onEstablished"></a>
 #### `onEstablished(callEstablishedEvent)`
 
@@ -15,7 +17,8 @@ Delegate function executed when call is established and media is ready.
 
 ### Returns
 * `none`
-
+\
+\
 <a name="onHangup"></a>
 #### `onHangup(callHangupEvent)`
 
@@ -35,6 +38,8 @@ func onHangup(callHangupEvent: CallHangupEvent) {
     os_log("Call ended with: %@, %@", errorCode.name, errorCode.description)
 }
 ```
+\
+\
 <a name="onError"></a>
 #### `onError(callErrorEvent)`
 ### Description
@@ -52,6 +57,8 @@ func onError(callErrorEvent: CallErrorEvent) {
     os_log("Call ended, reason: %@", callErrorEvent.reason)
 }
 ```
+\
+\
 <a name="onRinging"></a>
 #### `onRinging(callRingingEvent)`
 ### Description
@@ -69,6 +76,8 @@ func onRinging(callRingingEvent: CallRingingEvent) {
     os_log("Call is ringing on callee's device!")
 }
 ```
+\
+\
 <a name="onEarlyMedia"></a>
 #### `onEarlyMedia(callEarlyMediaEvent)`
 ### Description
@@ -86,3 +95,16 @@ func onEarlyMedia(callEarlyMediaEvent: CallEarlyMediaEvent) {
     os_log("Ringback tone received!")
 }
 ```
+\
+\
+<a name="onUpdated"></a>
+#### `onUpdated(event: CallUpdatedEvent)`
+
+### Description
+Delegate function executed when call updated event is received.
+
+### Parameters
+* `callUpdatedEvent`: [*CallUpdatedEvent*](.CallUpdatedEvent)
+
+### Returns
+* `none`

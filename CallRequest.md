@@ -1,5 +1,6 @@
 * [init(token: String, destination: String, callDelegate: CallDelegate)](#init)
-
+\
+\
 <a name="init"></a>
 #### `CallRequest(token, destination, callDelegate)`
 

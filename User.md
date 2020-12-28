@@ -1,5 +1,6 @@
 * [`init(identity: String, displayName: String?)`](#init)
-
+\
+\
 <a name="init"></a>
 #### `User(identity, displayName?)`
 

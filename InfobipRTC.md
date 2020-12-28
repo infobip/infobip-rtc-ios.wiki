@@ -8,8 +8,8 @@
 * [getActiveCall()](#getActiveCall)
 * [isIncomingCall(payload: PKPushPayload)](#isIncomingCall)
 * [handleIncomingCall(payload: PKPushPayload)](#handleIncomingCall)
-
-
+\
+\
 <a name="enablePushNotification"></a>
 #### `enablePushNotification(token, pushCredentials, debug)`
 
@@ -40,7 +40,8 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
     }
 }
 ```
-
+\
+\
 <a name="disablePushNotification"></a>
 #### `disablePushNotification(token)`
 
@@ -66,7 +67,8 @@ func pushRegistry(_ registry: PKPushRegistry, didInvalidatePushTokenFor type: PK
     }    
 }
 ```
-
+\
+\
 <a name="call"></a>
 #### `call(callRequest, [callOptions])`
 
@@ -85,7 +87,8 @@ Makes an outgoing call to another user of Infobip's WebRTC platform. Returns ins
 let token = obtainToken()
 let call = infobipRTC.call(CallRequest("Alice", token, callDelegate: self))
 ```
-
+\
+\
 <a name="callPhoneNumber"></a>
 #### `callPhoneNumber(callRequest, [callPhoneNumberOptions])`
 
@@ -105,7 +108,8 @@ let token = obtainToken()
 let callRequest = CallRequest("41793026727", token, callDelegate: self)
 let call = infobipRTC.callPhoneNumber(callRequest, CallPhoneNumberOptions(from: "33755531044"));
 ```
-
+\
+\
 <a name="callSIP"></a>
 #### `callSIP(callRequest)`
 
@@ -124,7 +128,8 @@ let token = obtainToken()
 let callRequest = CallRequest("41793026727", token, callDelegate: self)
 let call = infobipRTC.callSip(callRequest);
 ```
-
+\
+\
 <a name="callDynamicDestination"></a>
 #### `callDynamicDestination(callDynamicDestinationRequest, [callOptions])`
 
@@ -176,7 +181,8 @@ let token = obtainToken()
 let callDynamicDestinationRequest = CallDynamicDestinationRequest(token, callDelegate: self)
 let call = infobipRTC.callDynamicDestination(callDynamicDestinationRequest);
 ```
-
+\
+\
 <a name="callConversations"></a>
 #### `callConversations(callConversationsRequest, [callOptions])`
 
@@ -196,7 +202,8 @@ let token = obtainToken()
 let callConversationsRequest = CallConversationsRequest(token, callDelegate: self)
 let call = infobipRTC.callConversations(callConversationsRequest)
 ```
-
+\
+\
 <a name="getActiveCall"></a>
 #### `getActiveCall()`
 
@@ -215,8 +222,8 @@ if let activeCall = InfobipRTC.getActiveCall() {
     activeCall.mute(true)
 }
 ```
-
-
+\
+\
 <a name="isIncomingCall"></a>
 #### `isIncomingCall(payload)`
 
@@ -237,7 +244,8 @@ func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload
     }
 }
 ```
-
+\
+\
 <a name="handleIncomingCall"></a>
 #### `handleIncomingCall(payload)`
 

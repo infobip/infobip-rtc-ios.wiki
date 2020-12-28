@@ -4,7 +4,8 @@
 * [`mute(mute: Bool)`](#mute)
 * [`sendDTMF(dtmf: String)`](#sendDTMF)
 * [`speakerphone(speakerphone: Bool)`](#speakerphone)
-
+\
+\
 <a name="delegate"></a>
 #### `delegate: CallDelegate?`
 ### Description
@@ -17,8 +18,8 @@ func onIncomingCall(incomingCallEvent: IncomingCallEvent) {
     incomingCall.delegate = self
 }
 ```
-
-
+\
+\
 <a name="status"></a>
 #### `status`
 ### Description
@@ -31,6 +32,8 @@ Check call status anytime
 ```
 let status = outgoingCall.status
 ```
+\
+\
 <a name="hangup"></a>
 #### `hangup()`
 
@@ -49,8 +52,8 @@ let token = obtainToken()
 let outgoingCall = InfobipRTC.call(CallOptions(token, destination: "Alice", callDelegate: self))
 call.hangup()
 ```
-
-
+\
+\
 <a name="mute"></a>
 #### `mute(mute)`
 
@@ -67,7 +70,8 @@ none
 ```
 outgoingCall.mute(true)
 ```
-
+\
+\
 <a name="sendDTMF"></a>
 #### `sendDTMF(dtmf) -> Bool`
 
@@ -84,7 +88,8 @@ Bool - true if action succeeded or false otherwise
 ```
 outgoingCall.sendDTMF("9")
 ```
-
+\
+\
 <a name="speakerphone"></a>
 #### `speakerphone(speakerphone)`
 
