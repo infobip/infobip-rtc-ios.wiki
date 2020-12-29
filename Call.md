@@ -82,7 +82,7 @@ Returns unique conversation identifier shared for every call leg included in sin
 none
 
 ### Returns
-[`String`](https://developer.apple.com/documentation/swift/string) - Call ID.
+[`String`](https://developer.apple.com/documentation/swift/string) - Correlation ID.
 
 ### Example
 ```
