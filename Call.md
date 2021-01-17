@@ -1,5 +1,6 @@
 * [`delegate: CallDelegate?`](#delegate)
-* [`status: CallStatus?`](#status)
+* [`status: CallStatus`](#status)
+* [`options: CallOptions`](#options)
 * [`id(): String`](#id)
 * [`correlationId(): String`](#correlationId)
 * [`recordingOptions(): RecordingOptions`](#recordingOptions)
@@ -49,6 +50,20 @@ Check call status anytime
 ### Example
 ```
 let status = outgoingCall.status
+```
+\
+\
+<a name="options"></a>
+#### `options`
+### Description
+Getter for call options
+
+### Returns
+* [`CallOptions`](.CallOptions)
+
+### Example
+```
+let options = outgoingCall.options
 ```
 \
 \
