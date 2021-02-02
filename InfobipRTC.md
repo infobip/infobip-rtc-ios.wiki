@@ -1,4 +1,5 @@
 * [enablePushNotification(token: String, pushCredentials: PKPushCredentials, debug: Bool)](#enablePushNotification)
+* [enablePushNotification(token: String, pushCredentials: PKPushCredentials, debug: Bool, completionHandler: (EnablePushNotificationResult) -> Void)](#enablePushNotificationWithCallback)
 * [disablePushNotification(token: String)](#disablePushNotification)
 * [call(callRequest: CallRequest, [callOptions: CallOptions])](#call)
 * [callPhoneNumber(callRequest: CallRequest, [callPhoneNumberOptions: CallPhoneNumberOptions])](#callPhoneNumber)
@@ -36,6 +37,38 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
             #endif
         } catch {
             os_log("Failed to enable push notifications: %@", error.localizedDescription)
+        }
+    }
+}
+```
+\
+\
+<a name="enablePushNotificationWithCallback"></a>
+#### `enablePushNotification(token, pushCredentials, debug, completionHandler)`
+
+### Description
+Enable Push Notifications on actual device for receiving incoming call events with completion handler receiving info about success or failure.
+
+### Parameters
+* `token: String` - Infobip RTC token used for authentication
+* `pushCredentials: PKPushCredentials` - PushKit Push credentials received upon successful PushKit Push Registry init.
+* `debug: Bool` - Used to distinguish Push Notifications environments(sandbox, production). Default false.
+* `completionHandler: (EnablePushNotificationResult) -> Void` - completion handler for [EnablePushNotificationResult](./EnablePushNotificationResult)
+### Returns
+* `none`
+
+### Example
+```
+func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
+    if type == .voIP {
+        let token = obtainToken()
+        let debug = isDebug()
+        InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials, debug: debug) { result in
+            if result.status == .SUCCESS {
+                os_log("Successfully registered for push notifications.")
+            } else {
+                os_log("Failed to register for push notifications: %@", result.message)
+            }
         }
     }
 }
