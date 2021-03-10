@@ -9,6 +9,7 @@
 * [getActiveCall()](#getActiveCall)
 * [isIncomingCall(payload: PKPushPayload)](#isIncomingCall)
 * [handleIncomingCall(payload: PKPushPayload)](#handleIncomingCall)
+* [joinConfernce(conferenceRequest: ConferenceRequest)](#joinConfernce)
 \
 \
 <a name="enablePushNotification"></a>
@@ -301,4 +302,26 @@ func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload
         }
     }
 }
+```
+\
+\
+<a name="joinConference"></a>
+#### `joinConference(conferenceRequest: ConferenceRequest)`
+
+### Description
+Joins a conference call, where user might be alone or with other participants that are in the same conference room.
+The conference call will start as soon as at least one participant joins.
+
+### Parameters
+* `conferenceRequest`: [*ConferenceRequest*](./ConferenceRequest) - Conference data used to configure the conference.
+
+### Returns
+[`Conference`](./Conference) - Instance of `Conference`, which can be used to track the status of your conference call, and do some actions (mute, leave...).
+
+### Example
+```
+let token = obtainToken()
+let conferenceRequest = ConferenceRequest(token, conferenceId: "conference-demo", conferenceDelegate: self)
+let conference = InfobipRTC.joinConference(conferenceRequest)
+os_log("Conference ID: %@", conference.id())
 ```
