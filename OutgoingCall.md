@@ -1,4 +1,5 @@
 * [`delegate: CallDelegate?`](#delegate)
+* [`networkQualityDelegate: NetworkQualityDelegate?`](#networkQualityDelegate)
 * [`status: CallStatus?`](#status)
 * [`hangup()`](#hangup)
 * [`mute(mute: Bool)`](#mute)
@@ -17,6 +18,18 @@ func onIncomingCall(incomingCallEvent: IncomingCallEvent) {
     let incomingCall = incomingCallEvent.incomingCall
     incomingCall.delegate = self
 }
+```
+\
+\
+<a name="networkQualityDelegate"></a>
+#### `networkQualityDelegate: NetworkQualityDelegate?`
+### Description
+Configures delegate for network quality events. 
+
+### Example
+```
+let call = InfobipRTC.getActiveCall()
+call.networkQualityDelegate = self
 ```
 \
 \

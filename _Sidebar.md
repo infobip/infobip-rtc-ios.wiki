@@ -3,6 +3,7 @@
 - [Getting SDK](Getting-SDK)
 - [Authentication](Authentication)
 - [Permissions](Permissions)
+- [Network quality events](NetworkQualityEvents)
 
 ## Reference documentation
 - [InfobipRTC](InfobipRTC)
@@ -30,3 +31,6 @@
 - [CallHangupEvent](CallHangupEvent)
 - [CallErrorEvent](CallErrorEvent)
 - [InfobipSimulator](InfobipSimulator)
+- [NetworkQuality](NetworkQuality)
+- [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
+- [NetworkQualityDelegate](NetworkQualityDelegate)
