@@ -3,7 +3,7 @@
 - [Getting SDK](Getting-SDK)
 - [Authentication](Authentication)
 - [Permissions](Permissions)
-- [Network quality events](NetworkQualityEvents)
+- [Events](Events)
 
 ## Reference documentation
 - [InfobipRTC](InfobipRTC)
