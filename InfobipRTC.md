@@ -9,7 +9,7 @@
 * [getActiveCall()](#getActiveCall)
 * [isIncomingCall(payload: PKPushPayload)](#isIncomingCall)
 * [handleIncomingCall(payload: PKPushPayload)](#handleIncomingCall)
-* [joinConfernce(conferenceRequest: ConferenceRequest)](#joinConfernce)
+* [joinConfernce(conferenceRequest: ConferenceRequest)](#joinConference)
 \
 \
 <a name="enablePushNotification"></a>
