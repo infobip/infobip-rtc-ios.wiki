@@ -6,7 +6,7 @@
 ## `VideoOptions(cameraOrientation: CameraOrientation)`
 
 ### Description
-Creates new instance of `VideoOptions`.
+Creates a new instance of `VideoOptions`.
 
 ### Arguments
 * `cameraOrientation`: [`CameraOrientation`](./CameraOrientation)

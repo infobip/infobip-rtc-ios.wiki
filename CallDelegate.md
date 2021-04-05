@@ -3,7 +3,7 @@
 * [onError(_ callErrorEvent: CallErrorEvent)](#onError)
 * [onRinging(_ callRingingEvent: CallRingingEvent)](#onRinging)
 * [onEarlyMedia(_ callEarlyMediaEvent: CallEarlyMediaEvent)](#onEarlyMedia)
-* [onUpdated(event: CallUpdatedEvent)](#onUpdated)
+* [onUpdated(_ callUpdatedEvent: CallUpdatedEvent)](#onUpdated)
 \
 \
 <a name="onEstablished"></a>
@@ -98,7 +98,7 @@ func onEarlyMedia(callEarlyMediaEvent: CallEarlyMediaEvent) {
 \
 \
 <a name="onUpdated"></a>
-#### `onUpdated(event: CallUpdatedEvent)`
+#### `onUpdated(callUpdatedEvent)`
 
 ### Description
 Delegate function executed when call updated event is received.

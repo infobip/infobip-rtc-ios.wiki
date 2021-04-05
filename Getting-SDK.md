@@ -13,7 +13,7 @@ github "infobip/infobip-rtc-ios" ~> 1.3.0
 binary "https://rtc.cdn.infobip.com/webrtc/ios/releases.json" >= 1.0.31369
 ```
 
-And then use it in your project like this:
+After which you would use it in your project like this:
 
 ```
 import InfobipRTC

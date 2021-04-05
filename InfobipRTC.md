@@ -9,14 +9,14 @@
 * [getActiveCall()](#getActiveCall)
 * [isIncomingCall(payload: PKPushPayload)](#isIncomingCall)
 * [handleIncomingCall(payload: PKPushPayload)](#handleIncomingCall)
-* [joinConfernce(conferenceRequest: ConferenceRequest)](#joinConference)
+* [joinConference(conferenceRequest: ConferenceRequest)](#joinConference)
 \
 \
 <a name="enablePushNotification"></a>
 #### `enablePushNotification(token, pushCredentials, debug)`
 
 ### Description
-Enable Push Notifications on actual device for receiving incoming call events.
+Enable Push Notifications on an actual device for receiving incoming call events.
 
 ### Parameters
 * `token: String` - Infobip RTC token used for authentication
@@ -48,7 +48,7 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
 #### `enablePushNotification(token, pushCredentials, debug, completionHandler)`
 
 ### Description
-Enable Push Notifications on actual device for receiving incoming call events with completion handler receiving info about success or failure.
+Enable Push Notifications on an actual device for receiving incoming call events with completion handler receiving info about success or failure.
 
 ### Parameters
 * `token: String` - Infobip RTC token used for authentication
@@ -80,7 +80,7 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
 #### `disablePushNotification(token)`
 
 ### Description
-Disable Push Notifications for device.
+Disable Push Notifications for the device.
 
 ### Parameters
 * `token: String` - Infobip RTC token used for authentication
@@ -110,7 +110,7 @@ func pushRegistry(_ registry: PKPushRegistry, didInvalidatePushTokenFor type: PK
 Makes an outgoing call to another user of Infobip's WebRTC platform. Returns instance of `OutgoingCall` class, which can be used to configure call delegate and track status of call.
 
 ### Arguments
-* `callRequest`: *CallRequest* - Identity of called user, used to sign in to Infobip's WebRTC platform. If user does not exist on platform, call is hang up with proper reason. Must contain only alphanumeric signs.
+* `callRequest`: *CallRequest* - Identity of called user, used to sign in to Infobip's WebRTC platform. If the user does not exist on our platform, call is hung up with proper reason. Must contain only alphanumeric signs.
 * `[callOptions=CallOptions()]`: *CallOptions* - Object that contains options used to configure outgoing call. Currently, no call options are supported.
 
 ### Returns
@@ -148,7 +148,7 @@ let call = infobipRTC.callPhoneNumber(callRequest, CallPhoneNumberOptions(from: 
 #### `callSIP(callRequest)`
 
 ### Description
-Makes an outgoing call to a SIP server. Pre-requisite is setting up your SIP host on our platform (contact your account manager for this). After setup is completed, you can use this method.  
+Makes an outgoing call to a SIP server. Pre-requisite is setting up your SIP host on our platform (contact your account manager for this). After the setup is completed, you can use this method.  
   
 ### Arguments
 * [`CallRequest`](./CallRequest) - Instance of `CallRequest`, that consist destination, token and call delegate for receiving call events.
@@ -169,9 +169,9 @@ let call = infobipRTC.callSip(callRequest);
 
 ### Description
 
-Makes an outgoing call to destination specified by client-defined API. Pre-requisite is setting up your API URL on our platform (contact your account manager for this). After setup is completed, you can use this method. Before actual call is made, we will call your API to resolve destination (and source number to be sent to destination). Also, you can control whether call will be placed to another WebRTC user or to actual phone number.  
+Makes an outgoing call to destination specified by client-defined API. Pre-requisite is setting up your API URL on our platform (contact your account manager for this). After the setup is completed, you can use this method. Before actual call is made, we will call your API to resolve destination (and source number to be sent to destination). Also, you can control whether call will be placed to another WebRTC user or to actual phone number.  
   
-Request that is being sent to your API will have JSON body with three fields, `source` - original identity of user that is making call and `customData` - JSON serialized object that is set in optional parameter in this function. Also, `Authorization` header will be sent, if Basic auth is configured with your account manager.  
+Request that is being sent to your API will have JSON body with three fields, `source` - original identity of user that is making call and `customData` - JSON serialized object that is set in the optional parameter in this function. Also, `Authorization` header will be sent, if Basic auth is configured with your account manager.  
 Request example:  
 ```
 POST example.com/webrtc HTTP/1.1
@@ -188,7 +188,7 @@ Authorization:  Basic QWxpY2U6QWxpY2U=
 In response, we expect `Content-Type` header to be present with `application/json` value, and JSON body with `action`, `source` and `destination` fields present as `string`s.  
 `action` should contain one of two values; `call` meaning we should place call to another WebRTC user, `call_phone_number` meaning we should place call to actual phone number.  
 `source` should contain value that we will display as caller when placing a call.
-`destination` should contain actual destination where you want call to be placed.  
+`destination` should contain an actual destination where you want the call to be placed.  
 Response example:  
 ```
 HTTP/1.1 200 OK

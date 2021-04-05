@@ -24,7 +24,7 @@ Creating peer connection with remote user.
 ### `RINGING`
 
 #### Description
-Call is ringing on remote device.
+Call is ringing on a remote device.
 \
 \
 <a name="established"></a>

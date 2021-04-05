@@ -5,7 +5,7 @@
 #### `InfobipSimulator(token)`
 
 ### Description
-Creates simulated PKPushRegistry instance used for testing calls on simulator.
+Creates simulated PKPushRegistry instance used for testing calls on a simulator.
 
 ### Arguments
 * `token: String` - Token used for authentication and receiving calls

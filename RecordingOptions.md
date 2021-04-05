@@ -7,7 +7,7 @@
 ## `RecordingOptions(audio: Bool video: Bool)`
 
 ### Description
-Creates new instance of `RecordingOptions`.
+Creates a new instance of `RecordingOptions`.
 
 ### Arguments
 * `audio` : [`Bool`](https://developer.apple.com/documentation/swift/bool) - true if audio should be recorded. Default false.

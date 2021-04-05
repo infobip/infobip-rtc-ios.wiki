@@ -9,13 +9,13 @@
 #### `CallOptions(video: Bool, videoOptions: VideoOptions, recordingOptions: RecordingOptions, customData: [String: String])`
 
 ### Description
-Creates new instance of `CallOptions`.
+Creates a new instance of `CallOptions`.
 
 ### Arguments
 * `video`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - true if local video should be sent, else false. Default false.
 * `videoOptions`: [`VideoOptions`](./VideoOptions) - video options to be used when making a call. If not defined, default video options will be used.
 * `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - recording options to be used when making a call. If not defined, default recording option will be used.
-* `customData`: [`[String: String]`](https://developer.apple.com/documentation/swift/dictionary) - dictionary containining custom data to be sent to destination. Default empty dictionary.
+* `customData`: [`[String: String]`](https://developer.apple.com/documentation/swift/dictionary) - dictionary containing custom data to be sent to destination. Default empty dictionary.
 
 ### Returns
 [`CallOptions`](./CallOptions) - instance of CallOptions.

@@ -43,7 +43,7 @@ func onIncomingCall(incomingCallEvent: IncomingCallEvent) {
 <a name="networkQualityDelegate"></a>
 #### `networkQualityDelegate: NetworkQualityDelegate?`
 ### Description
-Configures delegate for network quality events. 
+Configures a delegate for network quality events. 
 
 ### Example
 ```
@@ -240,7 +240,7 @@ os_log("Establish time: %@", call.establishTime())
 #### `hangup()`
 
 ### Description
-Hangs up call, which ends up in both parties receiving hangup event, after hangup is processed by Infobip WebRTC platform.
+Hangs up call, which ends up in both parties receiving hangup event, after the hangup is processed by Infobip WebRTC platform.
 
 ### Arguments
 none
@@ -296,10 +296,10 @@ outgoingCall.sendDTMF("9")
 #### `speakerphone(speakerphone)`
 
 ### Description
-Toggles whether sound should be played on speakerphone or not. When call is started, it is disabled by default.
+Toggles whether sound should be played on the speakerphone or not. When call is started, it is disabled by default.
 
 ### Arguments
-`speakerphone`: *Bool* - Whether sound should be played on speakerphone or not.
+`speakerphone`: *Bool* - Whether sound should be played on the speakerphone or not.
 
 ### Returns
 none
@@ -428,7 +428,7 @@ call.localVideo(true) // Start sending local video stream to remote peer
 ## `screenShare(screenShare: Bool)`
 
 ### Description
-Starts or stops sharing screen with remote peer. Needs to be called after CallEstablishedEvent is received.
+Starts or stops screen sharing with the remote peer. Needs to be called after CallEstablishedEvent is received.
 
 ### Arguments
 [`Bool`](https://developer.apple.com/documentation/swift/bool) - Start sharing screen if true, else false.

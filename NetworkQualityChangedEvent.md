@@ -6,7 +6,7 @@
 #### `NetworkQualityChangedEvent([networkQuality])`
 
 ### Description
-Creates new instance of `NetworkQualityChangedEvent`
+Creates a new instance of `NetworkQualityChangedEvent`
 
 ### Arguments
 * `networkQuality`: [*NetworkQuality*](./NetworkQuality) - Network quality associated with the event
