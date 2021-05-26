@@ -32,8 +32,8 @@ Getter for the `displayName` field.
 
 ### Returns
 
-* [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `displayName` field representing
-  what should be displayed on other conference room participants devices.
+* [`String?`](https://developer.apple.com/documentation/swift/string) - Value of the `displayName` field representing
+  what should be displayed on other conference room participants devices. `nil` if display name is not set.
 
 ### Example
 

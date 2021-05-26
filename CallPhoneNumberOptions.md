@@ -10,8 +10,8 @@ Creates an instance of `CallPhoneNumberOptions`.
 
 ### Arguments
 
-* `from`: [`String`](https://developer.apple.com/documentation/swift/string) - Representing phone number that will be
-  displayed on the called device as the Caller ID when making phone number calls via
+* `from`: [`String?`](https://developer.apple.com/documentation/swift/string) - Optional value representing phone number
+  that will be displayed on the called device as the Caller ID when making phone number calls via
   [`callPhoneNumber`](./InfobipRTC#callPhoneNumber) method.
 * `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making
   a call.

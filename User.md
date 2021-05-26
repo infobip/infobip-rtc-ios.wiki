@@ -31,8 +31,8 @@ Getter for the `displayName` field.
 
 ### Returns
 
-* [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `displayName` field representing
-  what should be displayed on the device at the call receiving end.
+* [`String?`](https://developer.apple.com/documentation/swift/string) - Value of the `displayName` field representing
+  what should be displayed on the device at the call receiving end. `nil` if display name is not set.
 
 ### Example
 

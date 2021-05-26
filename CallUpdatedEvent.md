@@ -11,7 +11,7 @@ Getter for the `localVideoTrack` field.
 
 ### Returns
 
-* `VideoTrack`: [`VideoTrack`](./VideoTrack) - Value of the `localVideoTrack` field representing local video
+* `VideoTrack?`: [`VideoTrack`](./VideoTrack) - Value of the `localVideoTrack` field representing local video
   stream. `nil` if there is no local video.
 
 ### Example
@@ -37,7 +37,7 @@ Getter for the `remoteVideoTrack` field.
 
 ### Returns
 
-* `VideoTrack`: [`VideoTrack`](./VideoTrack) - Value of the `remoteVideoTrack` field representing remote video
+* `VideoTrack?`: [`VideoTrack`](./VideoTrack) - Value of the `remoteVideoTrack` field representing remote video
   stream. `nil` if there is no remote video.
 
 ### Example
