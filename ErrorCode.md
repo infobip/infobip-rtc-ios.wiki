@@ -1,26 +1,47 @@
-* [`id`](#id)
-* [`name`](#name)
-* [`description`](#description)
-\
-\
-<a name="id"></a>
-### `id: Int`
-### Description
-Error Code ID
-\
-\
-<a name="name"></a>
-### `name: String`
-### Description
-Error Code name
-\
-\
-<a name="description"></a>
-### `description: String`
-### Description
-Error Code description
+* [`id: Int`](#id)
+* [`name: String`](#name)
+* [`description: String`](#description)
 
-## Possible Values
+<a name="id"></a>
+
+## `id`
+
+### Description
+
+Getter for the `id` field.
+
+### Returns
+
+* [`Int`](https://developer.apple.com/documentation/swift/int) - Value of the `id` field representing the error code ID.
+
+<a name="name"></a>
+
+## `name`
+
+### Description
+
+Getter for the `name` field.
+
+### Returns
+
+* [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `name` field representing the error
+  code name.
+
+<a name="description"></a>
+
+## `description`
+
+### Description
+
+Getter for the `description` field.
+
+### Returns
+
+* [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `description` field representing the
+  error code description.
+
+## `Possible Values`
+
 <table>
     <thead>
         <th>ID</th>

@@ -1,28 +1,55 @@
 * [`localVideoTrack: VideoTrack?`](#localVideoTrack)
 * [`remoteVideoTrack: VideoTrack?`](#remoteVideoTrack)
-\
-\
+
 <a name="localVideoTrack"></a>
-## `localVideoTrack: VideoTrack?`
+
+## `localVideoTrack`
 
 ### Description
-Getter for `localVideoTrack` field.
 
-### Arguments
-none
+Getter for the `localVideoTrack` field.
 
 ### Returns
-* `VideoTrack?`: [*VideoTrack*](./VideoTrack) - value of `localVideoTrack` field.
-\
-\
+
+* `VideoTrack`: [`VideoTrack`](./VideoTrack) - Value of the `localVideoTrack` field representing local video
+  stream. `nil` if there is no local video.
+
+### Example
+
+```swift
+func onUpdated(_ callUpdatedEvent: CallUpdatedEvent) {
+    let localVideoTrack = callUpdatedEvent.localVideoTrack
+    if localVideoTrack != nil {
+      if let localView = self.localView {
+        localVideoTrack!.addRenderer(localView)
+      }
+    }
+}
+```
+
 <a name="remoteRTCVideoTrack"></a>
-## `remoteVideoTrack: VideoTrack?`
+
+## `remoteVideoTrack`
 
 ### Description
-Getter for `remoteVideoTrack` field.
 
-### Arguments
-none
+Getter for the `remoteVideoTrack` field.
 
 ### Returns
-* `VideoTrack?`: [*VideoTrack*](./VideoTrack) - value of `remoteVideoTrack` field.
+
+* `VideoTrack`: [`VideoTrack`](./VideoTrack) - Value of the `remoteVideoTrack` field representing remote video
+  stream. `nil` if there is no remote video.
+
+### Example
+
+```swift
+func onUpdated(_ callUpdatedEvent: CallUpdatedEvent) {
+    let remoteVideoTrack = callUpdatedEvent.remoteVideoTrack
+    if remoteVideoTrack != nil {
+      if let remoteView = self.remoteView {
+        remoteVideoTrack!.addRenderer(remoteView)
+      }
+    }
+}
+```
+

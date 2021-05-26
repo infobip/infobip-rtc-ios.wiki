@@ -1,17 +1,20 @@
-* [`init(user: ConferenceUser)`](#init)
-\
-\
-<a name="init"></a>
-#### `UserJoinedEvent(user)`
+* [`user: ConferenceUser`](#user)
+
+<a name="user"></a>
+
+## `user`
 
 ### Description
-Creates UserJoinedEvent instance.
 
-### Arguments
-* `user: ConferenceUser` - Representing user that joined the conference.
+Getter for the `user` field.
+
+### Returns
+
+* [`ConferenceUser`](./ConferenceUser) - Value of the `user` field representing the user who joined the conference room.
 
 ### Example
-```
+
+```swift
 func onUserJoined(userJoinedEvent: UserJoinedEvent) {
     os_log("User %@ joined the conference.", userJoinedEvent.user.identity)
 }

@@ -1,11 +1,13 @@
 ## Tutorials
+
 - [First-time setup](Setup)
-- [Getting SDK](Getting-SDK)
+- [Getting the SDK](Getting-SDK)
 - [Authentication](Authentication)
 - [Permissions](Permissions)
 - [Events](Events)
 
 ## Reference documentation
+
 - [InfobipRTC](InfobipRTC)
 - [Call](Call)
 - [IncomingCall](IncomingCall)
@@ -21,10 +23,10 @@
 - [CallPhoneNumberOptions](CallPhoneNumberOptions)
 - [CallStatus](CallStatus)
 - [CallError](CallError)
+- [DTMFError](DTMFError)
 - [ErrorCode](ErrorCode)
 - [User](User)
 - [CallDelegate](CallDelegate)
-- [IncomingCallEvent](IncomingCallEvent)
 - [CallRingingEvent](CallRingingEvent)
 - [CallEstablishedEvent](CallEstablishedEvent)
 - [CallUpdatedEvent](CallUpdatedEvent)
@@ -34,6 +36,8 @@
 - [Conference](Conference)
 - [ConferenceDelegate](ConferenceDelegate)
 - [ConferenceRequest](ConferenceRequest)
+- [ConferenceStatus](ConferenceStatus)
+- [ConferenceError](ConferenceError)
 - [ConferenceUser](ConferenceUser)
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityChangedEvent](NetworkQualityChangedEvent)

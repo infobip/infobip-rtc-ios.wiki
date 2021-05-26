@@ -1,15 +1,42 @@
-* [`init(identity: String, displayName: String?)`](#init)
-\
-\
-<a name="init"></a>
-#### `User(identity, displayName?)`
+* [`identity: String`](#identity)
+* [`displayName: String?`](#displayName)
+
+<a name="identity"></a>
+
+## `identity`
 
 ### Description
-Creates User instance used for `source()` and `destination()` methods.
 
-### Arguments
-* `identity: String` - Representing identity of the registered User
-* `displayName: String?` - Representing what should be displayed on the device at call receiving end
+Getter for the `identity` field.
+
+### Returns
+
+* [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `identity` field representing the
+  identity of user (source or destination).
 
 ### Example
-let caller = User(identity: "Alice", displayName: "Alice Jones")
+
+```swift
+let source = call.source()
+let identity = source.identity
+```
+
+<a name="displayName"></a>
+
+## `displayName`
+
+### Description
+
+Getter for the `displayName` field.
+
+### Returns
+
+* [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `displayName` field representing
+  what should be displayed on the device at the call receiving end.
+
+### Example
+
+```swift
+let source = call.source()
+let displayName = source.displayName
+```

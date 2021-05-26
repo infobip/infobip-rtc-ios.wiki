@@ -1,28 +1,54 @@
-* [onNetworkQualityChanged(_ networkQualityChangedEvent: NetworkQualityChangedEvent)](#onNetworkQualityChangedEvent)
-* [onRemoteNetworkQualityChangedEvent(_ networkQualityChangedEvent: NetworkQualityChangedEvent)](#onNetworkQualityChangedEvent)
-\
-\
+* [`onNetworkQualityChanged(_ networkQualityChangedEvent: NetworkQualityChangedEvent)`](#onNetworkQualityChangedEvent)
+* [`onRemoteNetworkQualityChanged(_ networkQualityChangedEvent: NetworkQualityChangedEvent)`](#onNetworkQualityChangedEvent)
+
 <a name="onNetworkQualityChangedEvent"></a>
-#### `onNetworkQualityChangedEvent(networkQualityChangedEvent)`
+
+## `onNetworkQualityChangedEvent(_ networkQualityChangedEvent)`
 
 ### Description
-Method that is triggered when the local network quality changes
+
+Delegate function executed when the local network quality changes.
 
 ### Arguments
-* `networkQualityChangedEvent`: [*NetworkQualityChangedEvent*](./NetworkQualityChangedEvent) - Event instance with new local network quality value
+
+* `networkQualityChangedEvent`: [`NetworkQualityChangedEvent`](./NetworkQualityChangedEvent) - Instance of
+  the `NetworkQualityChangedEvent`.
 
 ### Returns
-none
-\
-\
+
+* `none`
+
+### Example
+
+```swift
+func onNetworkQualityChanged(_ networkQualityChangedEvent: NetworkQualityChangedEvent) {
+  let localNetworkQuality = networkQualityChangedEvent.networkQuality
+  os_log("Local network quality changed: %s (%d)", localNetworkQuality.getName(), localNetworkQuality.getScore())
+}
+```
+
 <a name="onRemoteNetworkQualityChanged"></a>
+
 ## `onRemoteNetworkQualityChanged(networkQualityChanged)`
 
 ### Description
-Method that is triggered when the remote network quality changes
+
+Delegate function executed when the remote network quality changes.
 
 ### Arguments
-* `networkQualityChangedEvent`: [*NetworkQualityChangedEvent*](./NetworkQualityChangedEvent) - Event instance with new remote network quality value
+
+* `networkQualityChangedEvent`: [`NetworkQualityChangedEvent`](./NetworkQualityChangedEvent) - Instance of
+  the `NetworkQualityChangedEvent`.
 
 ### Returns
-none
+
+* `none`
+
+### Example
+
+```swift
+func onRemoteNetworkQualityChanged(_ networkQualityChangedEvent: NetworkQualityChangedEvent) {
+  let remoteNetworkQuality = networkQualityChangedEvent.networkQuality
+  os_log("Remote network quality changed: %s (%d)", remoteNetworkQuality.getName(), remoteNetworkQuality.getScore())
+}
+```

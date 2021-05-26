@@ -1,17 +1,20 @@
-* [`init(user: ConferenceUser)`](#init)
-\
-\
-<a name="init"></a>
-#### `UserLeftEvent(user)`
+* [`user: ConferenceUser`](#user)
+
+<a name="user"></a>
+
+## `user`
 
 ### Description
-Creates UserLeftEvent instance.
 
-### Arguments
-* `user: ConferenceUser` - Representing user that left the conference.
+Getter for the `user` field.
+
+### Returns
+
+* [`ConferenceUser`](./ConferenceUser) - Value of the `user` field representing the user who left the conference room.
 
 ### Example
-```
+
+```swift
 func onUserLeft(userLeftEvent: UserLeftEvent) {
     os_log("User %@ left the conference.", userLeftEvent.user.identity)
 }

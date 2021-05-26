@@ -1,18 +1,62 @@
-* [`init(identity: String, displayName: String?, muted: Bool)`](#init)
-\
-\
-<a name="init"></a>
-#### `User(identity, displayName?, muted)`
+* [`identity: String`](#identity)
+* [`displayName: String?`](#displayName)
+* [`muted: Bool`](#muted)
+
+<a name="identity"></a>
+
+## `identity`
 
 ### Description
-Creates ConferenceUser instance used for `JoinedEvent`, `UserJoinedEvent` and `UserLeftEvent` objects.
 
-### Arguments
-* `identity: String` - Representing identity of the conference participant.
-* `displayName: String?` - Representing what should be displayed on a device of other conference participants.
-* `muted: Bool` - Representing information is user muted. It is `false` by default.
+Getter for the `identity` field.
+
+### Returns
+
+* [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `identity` field representing the
+  identity of the conference room participant.
 
 ### Example
+
+```swift
+let user = conference.users()[0]
+let identity = user.identity
 ```
-let conferenceUser = ConferenceUser(identity: "Alice", displayName: "Alice Jones", muted: true)
+
+<a name="displayName"></a>
+
+## `displayName`
+
+### Description
+
+Getter for the `displayName` field.
+
+### Returns
+
+* [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `displayName` field representing
+  what should be displayed on other conference room participants devices.
+
+### Example
+
+```swift
+let user = conference.users()[0]
+let displayName = user.displayName
+```
+
+<a name="muted"></a>
+
+## `muted`
+
+### Description
+
+Getter for the `muted` field.
+
+### Returns
+
+* [`Bool`](https://developer.apple.com/documentation/swift/bool)  - `true` if user's audio is muted, otherwise `false`.
+
+### Example
+
+```swift
+let user = conference.users()[0]
+let isMuted = user.muted
 ```

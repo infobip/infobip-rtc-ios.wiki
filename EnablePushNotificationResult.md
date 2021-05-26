@@ -1,28 +1,35 @@
 * [`status: Status`](#status)
 * [`message: String`](#message)
-\
-\
+
 <a name="status"></a>
-## `status: Status`
+
+## `status`
 
 ### Description
-Getter for `status` field.
+
+Getter for the `status` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-* `Status`: [*Status*](./Status) - value of `status` field.
-\
-\
+
+* [`Status`](./Status) - Value of the `status` field received after executing a method.
+
 <a name="message"></a>
-## `message: String`
+
+## `message`
 
 ### Description
-Getter for `message` field.
+
+Getter for the `message` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-* `Message`: [*String*]("https://developer.apple.com/documentation/swift/string") - value of `message` field.
+
+* [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `message` field representing an
+  error description or success message received after executing a method.

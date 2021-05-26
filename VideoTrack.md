@@ -1,14 +1,17 @@
-* [`addRenderer(view: UIView)`](#addRenderer)
-\
-\
+* [`addRenderer(_ videoView: UIView) -> Void`](#addRenderer)
+
 <a name="addRenderer"></a>
-## `addRenderer(view: UIView)`
+
+## `addRenderer(_ videoView)`
 
 ### Description
-Add renderer view
+
+Add a renderer view.
 
 ### Arguments
-* [`UIView`]("https://developer.apple.com/documentation/uikit/uiview") - UIView used for video rendering
+
+* [`UIView`](https://developer.apple.com/documentation/uikit/uiview) - UIView used for video rendering.
 
 ### Returns
-none
+
+* `none`

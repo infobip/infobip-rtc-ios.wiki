@@ -1,9 +1,21 @@
 * [`errorCode: ErrorCode`](#errorCode)
-\
-\
+
 <a name="errorCode"></a>
 
-### `errorCode`
+## `errorCode`
 
-#### Description
-ErrorCode contains call hangup information like name and description.
+### Description
+
+Getter for the `errorCode` field.
+
+### Returns
+
+* [`ErrorCode`](./ErrorCode) - Value of the `errorCode` field that contains call hangup information.
+
+### Example
+
+```swift
+func onHangup(callHangupEvent: CallHangupEvent) {
+    os_log("Call finished. Status: %@", callHangupEvent.errorCode.name)
+}
+```

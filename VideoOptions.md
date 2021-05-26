@@ -1,38 +1,43 @@
-* [`init(cameraOrientation: CameraOrientation)`](#init)
+* [`init(_ cameraOrientation: CameraOrientation)`](#init)
 * [`cameraOrientation: CameraOrientation`](#cameraOrientation)
-\
-\
+
 <a name="init"></a>
-## `VideoOptions(cameraOrientation: CameraOrientation)`
+
+## `VideoOptions(_ cameraOrientation)`
 
 ### Description
-Creates a new instance of `VideoOptions`.
+
+Creates an instance of the `VideoOptions`.
 
 ### Arguments
-* `cameraOrientation`: [`CameraOrientation`](./CameraOrientation)
+
+* `cameraOrientation`: [`CameraOrientation`](./CameraOrientation) - Optional enum value representing camera facing mode
+  for local video. Default value is `front`.
 
 ### Returns
-[`VideoOptions`](./VideoOptions) - instance of VideoOptions.
+
+* [`VideoOptions`](./VideoOptions) - Instance of the `VideoOptions`.
 
 ### Example
+
+```swift
+let videoOptions = VideoOptions(CameraOrientation.front)
 ```
-let videoOptions = VideoOptions(.front)
-```
-\
-\
+
 <a name="cameraOrientation"></a>
-## `cameraOrientation: CameraOrientation`
+
+## `cameraOrientation`
 
 ### Description
-Getter for `cameraOrientation` field.
 
-### Arguments
-none
+Getter for the `cameraOrientation` field.
 
 ### Returns
-[`CameraOrientation`](./CameraOrientation) - value of `cameraOrientation` field.
+
+* [`CameraOrientation`](./CameraOrientation) - Value of the `cameraOrientation` field representing camera facing mode.
 
 ### Example
-```
+
+```swift
 let cameraOrientation = VideoOptions().cameraOrientation
 ```

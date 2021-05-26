@@ -1,19 +1,21 @@
-* [`init(identity: String)`](#init)
-\
-\
-<a name="init"></a>
+* [`user: ConferenceUser`](#user)
 
-#### `UserUnmutedEvent(identity)`
+<a name="user"></a>
+
+## `user`
 
 ### Description
-Creates UserUnmutedEvent instance.
 
-### Arguments
-* `identity: String` - Representing identity of the user that unmuted his audio.
+Getter for the `user` field.
+
+### Returns
+
+* [`ConferenceUser`](./ConferenceUser) - Value of the `user` field representing the user who unmuted their audio.
 
 ### Example
-```
+
+```swift
 func onUserUnmuted(userUnmutedEvent: UserUnmutedEvent) {
-    os_log("User %@ started sending audio.", userUnmutedEvent.identity)
+    os_log("User %@ unmuted their audio.", userUnmutedEvent.user.identity)
 }
 ```

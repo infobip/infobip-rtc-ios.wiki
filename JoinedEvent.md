@@ -1,18 +1,22 @@
-* [`init(users: [ConferenceUser])`](#init)
-\
-\
-<a name="init"></a>
-#### `JoinedEvent(users: [ConferenceUser])`
+* [`users: [ConferenceUser]`](#users)
+
+<a name="users"></a>
+
+## `users`
 
 ### Description
-Creates JoinedEvent instance.
 
-### Arguments
-* `users: [ConferenceUser]` - Representing list of conference users that are already in the same conference room.
+Getter for the `users` field.
+
+### Returns
+
+* [`[ConferenceUser]`](./ConferenceUser) - Value of the `users` field representing a list of users who joined the
+  conference room.
 
 ### Example
-```
+
+```swift
 func onJoined(joinedEvent: JoinedEvent) {
-    os_log("You have joined the conference with: %@" ,joinedEvent.users);
+    os_log("You have joined the conference. Number of users is: %d", joinedEvent.users.count)
 }
 ```

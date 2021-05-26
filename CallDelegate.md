@@ -1,110 +1,152 @@
-* [onEstablished(_ callEstablishedEvent: CallEstablishedEvent)](#onEstablished)
-* [onHangup(_ callHangupEvent: CallHangupEvent)](#onHangup)
-* [onError(_ callErrorEvent: CallErrorEvent)](#onError)
-* [onRinging(_ callRingingEvent: CallRingingEvent)](#onRinging)
-* [onEarlyMedia(_ callEarlyMediaEvent: CallEarlyMediaEvent)](#onEarlyMedia)
-* [onUpdated(_ callUpdatedEvent: CallUpdatedEvent)](#onUpdated)
-\
-\
-<a name="onEstablished"></a>
-#### `onEstablished(callEstablishedEvent)`
+* [`onRinging(_ callRingingEvent: CallRingingEvent)`](#onRinging)
+* [`onEarlyMedia(_ callEarlyMediaEvent: CallEarlyMediaEvent)`](#onEarlyMedia)
+* [`onEstablished(_ callEstablishedEvent: CallEstablishedEvent)`](#onEstablished)
+* [`onUpdated(_ callUpdatedEvent: CallUpdatedEvent)`](#onUpdated)
+* [`onHangup(_ callHangupEvent: CallHangupEvent)`](#onHangup)
+* [`onError(_ callErrorEvent: CallErrorEvent)`](#onError)
 
-### Description
-Delegate function executed when call is established and media is ready.
-
-### Parameters
-* `callEstablishedEvent: CallEstablishedEvent`
-
-### Returns
-* `none`
-\
-\
-<a name="onHangup"></a>
-#### `onHangup(callHangupEvent)`
-
-### Description
-Delegate function executed when call is finished with hangup.
-
-### Parameters
-* `callHangupEvent: CallHangupEvent`
-
-### Returns
-* `none`
-
-### Example
-```
-func onHangup(callHangupEvent: CallHangupEvent) {
-    let errorCode = callHangupEvent.errorCode
-    os_log("Call ended with: %@, %@", errorCode.name, errorCode.description)
-}
-```
-\
-\
-<a name="onError"></a>
-#### `onError(callErrorEvent)`
-### Description
-Delegate function executed when call is finished with error.
-
-### Parameters
-* `callErrorEvent: CallErrorEvent`
-
-### Returns
-* `none`
-
-### Example
-```
-func onError(callErrorEvent: CallErrorEvent) {
-    os_log("Call ended, reason: %@", callErrorEvent.reason)
-}
-```
-\
-\
 <a name="onRinging"></a>
-#### `onRinging(callRingingEvent)`
-### Description
-Delegate function executed when outgoing call starts ringing at other party's device.
 
-### Parameters
-* `callRingingEvent: CallRingingEvent`
+## `onRinging(_ callRingingEvent)`
+
+### Description
+
+Delegate function executed when an outgoing call starts ringing on the called device.
+
+### Arguments
+
+* `callRingingEvent`: [`CallRingingEvent`](./CallRingingEvent) - Instance of the `CallRingingEvent`.
 
 ### Returns
+
 * `none`
 
 ### Example
-```
-func onRinging(callRingingEvent: CallRingingEvent) {
-    os_log("Call is ringing on callee's device!")
+
+```swift
+func onRinging(_ callRingingEvent: CallRingingEvent) {
+    os_log("Ringing...")
 }
 ```
-\
-\
+
 <a name="onEarlyMedia"></a>
-#### `onEarlyMedia(callEarlyMediaEvent)`
-### Description
-Delegate function executed when there is a ringback tone from the other side. It is used for [*phone number*](./InfobipRTC#callPhoneNumber) calls only.
 
-### Parameters
-* `callEarlyMediaEvent: CallEarlyMediaEvent`
+## `onEarlyMedia(_ callEarlyMediaEvent)`
+
+### Description
+
+Delegate function executed when there is a ringback tone from the other side. It is triggered only when
+the [`callPhoneNumber`](./InfobipRTC#callPhoneNumber) method is used.
+
+### Arguments
+
+* `callEarlyMediaEvent`: [`CallEarlyMediaEvent`](./CallEarlyMediaEvent) - Instance of the `CallEarlyMediaEvent`.
 
 ### Returns
+
 * `none`
 
 ### Example
-```
-func onEarlyMedia(callEarlyMediaEvent: CallEarlyMediaEvent) {
-    os_log("Ringback tone received!")
+
+```swift
+func onEarlyMedia(_ callEarlyMediaEvent: CallEarlyMediaEvent) {
+    os_log("Ringback tone received.")
 }
 ```
-\
-\
-<a name="onUpdated"></a>
-#### `onUpdated(callUpdatedEvent)`
+
+<a name="onEstablished"></a>
+
+## `onEstablished(_ callEstablishedEvent)`
 
 ### Description
-Delegate function executed when call updated event is received.
 
-### Parameters
-* `callUpdatedEvent`: [*CallUpdatedEvent*](.CallUpdatedEvent)
+Delegate function executed when call is established and media is ready to be exchanged.
+
+### Arguments
+
+* `callEstablishedEvent`: [`CallEstablishedEvent`](./CallEstablishedEvent) - Instance of the `CallEstablishedEvent`.
 
 ### Returns
+
 * `none`
+
+### Example
+
+```swift
+func onEstablished(_ callEstablishedEvent: CallEstablishedEvent) {
+    os_log("Call established.")
+}
+```
+
+<a name="onUpdated"></a>
+
+## `onUpdated(_ callUpdatedEvent)`
+
+### Description
+
+Delegate function executed when some changes occurred during the call (e.g. user toggled video or screen share).
+
+### Arguments
+
+* `callUpdatedEvent`: [`CallUpdatedEvent`](.CallUpdatedEvent) - Instance of the `CallUpdatedEvent`.
+
+### Returns
+
+* `none`
+
+### Example
+
+```swift
+func onUpdated(_ callUpdatedEvent: CallUpdatedEvent) {
+    os_log("Call updated.")
+}
+```
+
+<a name="onHangup"></a>
+
+## `onHangup(_ callHangupEvent)`
+
+### Description
+
+Delegate function executed when call is hung up.
+
+### Arguments
+
+* `callHangupEvent`: [`CallHangupEvent`](./CallHangupEvent) - Instance of the `CallHangupEvent`.
+
+### Returns
+
+* `none`
+
+### Example
+
+```swift
+func onHangup(_ callHangupEvent: CallHangupEvent) {
+    os_log("Call finished. Status: %s", callHangupEvent.errorCode.name)
+}
+```
+
+<a name="onError"></a>
+
+## `onError(_ callErrorEvent)`
+
+### Description
+
+Delegate function executed when call is ended due to error.
+
+### Arguments
+
+* `callErrorEvent`: [`CallErrorEvent`](./CallErrorEvent) - Instance of the `CallErrorEvent`.
+
+### Returns
+
+* `none`
+
+### Example
+
+```swift
+func onError(_ callErrorEvent: CallErrorEvent) {
+    os_log("Call ended, reason: %s", callErrorEvent.reason.description)
+}
+```
+
