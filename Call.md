@@ -667,7 +667,7 @@ Returns the current camera facing mode.
 
 ```swift
 let call = InfobipRTC.getActiveCall()
-os_log("Camera facing mode: %s", call.cameraOrientation() == CameraOrientation.front ? "front" : "back")
+os_log("Camera facing mode: %s", call.cameraOrientation().rawValue)
 ```
 
 <a name="recordingOptions"></a>

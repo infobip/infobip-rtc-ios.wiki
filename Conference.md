@@ -1,14 +1,22 @@
 * [`id: String`](#id)
+* [`options: ConferenceOptions`](#options)
 * [`status: ConferenceStatus`](#status)
+* [`cameraOrientation() -> CameraOrientation`](#getCameraOrientation)
+* [`cameraOrientation(_ cameraOrientation: CameraOrientation, _ completionHandler: (VideoTrack?) -> Void)`](#setCameraOrientation)
+* [`cameraVideo(cameraVideo: Bool) -> Void`](#cameraVideo)
+* [`hasCameraVideo() -> Bool`](#hasCameraVideo)
+* [`hasScreenShare() -> Bool`](#hasScreenShare)
+* [`screenShare(screenShare: Bool) -> Void`](#screenShare)
 * [`leave()`](#leave)
 * [`mute(_ shouldMute: Bool)`](#mute)
-* [`muted(): Bool`](#muted)
+* [`muted() -> Bool`](#muted)
 * [`speakerphone(_ speakerphone: Bool)`](#speakerphone)
-* [`speakerphone(): Bool`](#isSpeakerphone)
-* [`users(): [ConferenceUser]`](#users)
-* [`startTime(): Date?`](#startTime)
-* [`joinTime(): Date?`](#joinTime)
-* [`endTime(): Date?`](#endTime)
+* [`speakerphone() -> Bool`](#isSpeakerphone)
+* [`users() -> [ConferenceUser]`](#users)
+* [`remoteVideos() -> [String:RemoteVideo]`](#remoteVideos)
+* [`startTime() -> Date?`](#startTime)
+* [`joinTime() -> Date?`](#joinTime)
+* [`endTime() -> Date?`](#endTime)
 
 <a name="id"></a>
 
@@ -32,6 +40,25 @@ let conference = InfobipRTC.joinConference(conferenceRequest)
 os_log("Conference ID: %s", conference.id)
 ```
 
+<a name="options"></a>
+
+## `options`
+
+### Description
+
+Getter for the `options` field.
+
+### Returns
+
+* [`ConferenceOptions`](.ConferenceOptions) - Value of the `options` field representing additional options used to
+  configure the conference call.
+
+### Example
+
+```swift
+let options = conference.options
+```
+
 <a name="status"></a>
 
 ## `status`
@@ -48,6 +75,155 @@ Getter for the `status` field.
 
 ```swift
 let status = conference.status
+```
+
+<a name="getCameraOrientation"></a>
+
+## `cameraOrientation()`
+
+### Description
+
+Returns the current camera facing mode.
+
+### Arguments
+
+* `none`
+
+### Returns
+
+* [`CameraOrientation`](./CameraOrientation) - Camera facing mode.
+
+### Example
+
+```swift
+let conference = InfobipRTC.getActiveConference()
+os_log("Camera facing mode: %s", conference.cameraOrientation().rawValue)
+```
+
+<a name="setCameraOrientation"></a>
+
+## `cameraOrientation(_ cameraOrientation, _ completionHandler)`
+
+### Description
+
+Change the local camera facing mode. No action will be performed if the current camera facing mode is the same as the
+requested one. Default is `front`.
+
+### Arguments
+
+* `cameraOrientation`: [`CameraOrientation`](./CameraOrientation) - Camera facing mode.
+* `completionHandler`: `(VideoTrack?) -> Void` - Completion handler receiving updated local [`VideoTrack`](./VideoTrack)
+  .
+
+### Returns
+
+* `none`
+
+### Example
+
+```swift
+let conference = InfobipRTC.getActiveConference()
+conference.cameraOrientation(CameraOrientation.front) { localVideoTrack in
+	if let localView = self.localView {
+      localVideoTrack?.addRenderer(localView)
+  }
+}
+```
+
+<a name="cameraVideo"></a>
+
+## `cameraVideo(cameraVideo)`
+
+### Description
+
+Controls whether the local camera video should be enabled.
+
+### Arguments
+
+* `cameraVideo`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if local camera video should be
+  enabled, otherwise `false`.
+
+### Returns
+
+* `none`
+
+### Example
+
+```swift
+let conference = InfobipRTC.getActiveConference()
+conference.cameraVideo(cameraVideo: true)
+```
+
+<a name="hasCameraVideo"></a>
+
+## `hasCameraVideo()`
+
+### Description
+
+Returns information whether the user has local camera video enabled.
+
+### Arguments
+
+* `none`
+
+### Returns
+
+* [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if the user has local camera video enabled,
+  otherwise`false`.
+
+### Example
+
+```swift
+let conference = InfobipRTC.getActiveConference()
+os_log("User has camera video: %@", conference.hasCameraVideo())
+```
+
+<a name="hasScreenShare"></a>
+
+## `hasScreenShare()`
+
+### Description
+
+Returns information whether the user has local screen share video enabled.
+
+### Arguments
+
+* `none`
+
+### Returns
+
+* [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if the user has local screen share video
+  enabled, otherwise`false`.
+
+### Example
+
+```swift
+let conference = InfobipRTC.getActiveConference()
+os_log("User has screen share video: %@", conference.hasScreenShare())
+```
+
+<a name="screenShare"></a>
+
+## `screenShare(screenShare)`
+
+### Description
+
+Controls whether the local screen share video should be enabled.
+
+### Arguments
+
+* `screenShare`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if local screen share video
+  should be enabled, otherwise `false`.
+
+### Returns
+
+* `none`
+
+### Example
+
+```swift
+let conference = InfobipRTC.getActiveConference()
+conference.screenShare(screenShare: true)
 ```
 
 <a name="leave"></a>
@@ -197,6 +373,30 @@ let token = obtainToken()
 let conferenceRequest = ConferenceRequest(token, "conference-demo", self)
 let conference = InfobipRTC.joinConference(conferenceRequest)
 os_log("Number of users in the conference is %d", conference.users().count)
+```
+
+<a name="remoteVideos"></a>
+
+## `remoteVideos()`
+
+### Description
+
+Returns a map of other users' videos who currently have their video(s) enabled in the conference room.
+
+### Arguments
+
+* `none`
+
+### Returns
+
+* [`[String:RemoteVideo]`](./RemoteVideo) - Map that contains remote videos as values and users' identities as keys.
+
+### Example
+
+```swift
+let conference = InfobipRTC.getActiveConference()
+let remoteVideos = conference.remoteVideos()
+os_log("Number of users with video in the conference is %d", remoteVideos.keys.count)
 ```
 
 <a name="startTime"></a>
