@@ -3,8 +3,8 @@
 * [`status: CallStatus`](#status)
 * [`options: CallOptions`](#options)
 * [`id() -> String`](#id)
-* [`source() -> User`](#source)
-* [`destination() -> User`](#destination)
+* [`source() -> RTCUser`](#source)
+* [`destination() -> RTCUser`](#destination)
 * [`correlationId() -> String`](#correlationId)
 * [`startTime() -> Date?`](#startTime)
 * [`establishTime() -> Date?`](#establishTime)
@@ -132,7 +132,7 @@ Returns the user who initiated the call.
 
 ### Returns
 
-* [`User`](./User) - User who initiated the call.
+* [`RTCUser`](./RTCUser) - User who initiated the call.
 
 ### Example
 
@@ -154,7 +154,7 @@ Returns the user who was called.
 
 ### Returns
 
-* [`User`](./User) - User who was called.
+* [`RTCUser`](./RTCUser) - User who was called.
 
 ### Example
 

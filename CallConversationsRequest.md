@@ -6,8 +6,8 @@
 
 ### Description
 
-Creates an instance of `CallConversationsRequest` required for making an outgoing call to Infobip Conversations
-platform via [`callConversations`](./InfobipRTC#callConversations) method.
+Creates an instance of `CallConversationsRequest` required for making an outgoing call to Infobip Conversations platform
+via [`callConversations`](./InfobipRTC#callConversations) method.
 
 ### Arguments
 

@@ -7,7 +7,7 @@ deteriorating network quality, be it locally or remotely.
 To use these events, one must set the [`NetworkQualityDelegate`](./NetworkQualityDelegate). This can be seen in the
 following example:
 
-```
+```swift
 let call = InfobipRTC.getActiveCall()
 call.networkQualityDelegate = self
 ```

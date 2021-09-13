@@ -6,7 +6,7 @@ between a web or an app user and actual phone device.
 We have prepared few tutorials for you to get you started:
 
 - [First-time setup](Setup)
-- [Getting the SDK](Getting-SDK)
+- [Getting the SDK](Getting-the-SDK)
 - [Authentication](Authentication)
 - [Permissions](Permissions)
 - [Events](Events)
@@ -33,7 +33,7 @@ Reference documentation is also available:
 - [CallError](CallError)
 - [DTMFError](DTMFError)
 - [ErrorCode](ErrorCode)
-- [User](User)
+- [RTCUser](RTCUser)
 - [CallDelegate](CallDelegate)
 - [CallRingingEvent](CallRingingEvent)
 - [CallEstablishedEvent](CallEstablishedEvent)

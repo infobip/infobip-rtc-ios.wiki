@@ -1,7 +1,7 @@
 ## Tutorials
 
 - [First-time setup](Setup)
-- [Getting the SDK](Getting-SDK)
+- [Getting the SDK](Getting-the-SDK)
 - [Authentication](Authentication)
 - [Permissions](Permissions)
 - [Events](Events)
@@ -25,7 +25,7 @@
 - [CallError](CallError)
 - [DTMFError](DTMFError)
 - [ErrorCode](ErrorCode)
-- [User](User)
+- [RTCUser](RTCUser)
 - [CallDelegate](CallDelegate)
 - [CallRingingEvent](CallRingingEvent)
 - [CallEstablishedEvent](CallEstablishedEvent)

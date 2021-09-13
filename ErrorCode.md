@@ -42,4 +42,5 @@ Getter for the `description` field.
 
 ## `Possible Values`
 
-[`Response Status and Error Codes`](https://www.infobip.com/docs/essentials/response-status-and-error-codes#webrtc-error-codes) page contains a list of all WebRTC error codes and their descriptions.
+[`Response Status and Error Codes`](https://www.infobip.com/docs/essentials/response-status-and-error-codes#webrtc-error-codes)
+page contains a list of all WebRTC error codes and their descriptions.
