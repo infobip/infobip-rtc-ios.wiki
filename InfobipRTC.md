@@ -197,10 +197,22 @@ Makes an outgoing call to another user of Infobip's WebRTC platform.
 
 ### Example
 
+* Example of initiating audio call
+
 ```swift
 let token = obtainToken()
 let callRequest = CallRequest(token, destination: "Alice", callDelegate: self)
 let callOptions = CallOptions(video: false)
+let call = InfobipRTC.call(callRequest, callOptions)
+```
+
+* Example of initiating video call with recording turned on
+
+```swift
+let token = obtainToken()
+let callRequest = CallRequest(token, destination: "Alice", callDelegate: self)
+let recordingOptions = RecordingOptions(true, true)
+let callOptions = CallOptions(video: true, recordingOptions: recordingOptions)
 let call = InfobipRTC.call(callRequest, callOptions)
 ```
 
@@ -229,11 +241,23 @@ or landline).
 
 ### Example
 
+* Example of initiating call to a phone number
+
 ```swift
 let token = obtainToken()
 let callRequest = CallRequest(token, "41793026727", callDelegate: self)
 let callPhoneNumberOptions = CallPhoneNumberOptions(from: "33755531044")
 let call = InfobipRTC.callPhoneNumber(callRequest, callPhoneNumberOptions)
+```
+
+* Example of initiating call to a phone number with recording turned on
+
+```swift
+let token = obtainToken()
+let callRequest = CallRequest(token, "41793026727", callDelegate: self)
+let recordingOptions = RecordingOptions(true)
+let callPhoneNumberOptions = CallPhoneNumberOptions(from: "33755531044", recordingOptions: recordingOptions)
+let call = InfobipRTC.call(callRequest, callPhoneNumberOptions)
 ```
 
 <a name="callSIP"></a>
@@ -260,10 +284,22 @@ through the Infobip Portal (contact your account manager for this).
 
 ### Example
 
+* Example of initiating a SIP call
+
 ```swift
 let token = obtainToken()
-let callRequest = CallRequest(token, "41793026727", callDelegate: self)
-let call = InfobipRTC.callSip(callRequest)
+let callRequest = CallRequest(token, destination: "Alice", callDelegate: self)
+let call = InfobipRTC.callSIP(callRequest)
+```
+
+* Example of initiating a SIP call with recording turned on
+
+```swift
+let token = obtainToken()
+let callRequest = CallRequest(token, destination: "Alice", callDelegate: self)
+let recordingOptions = RecordingOptions(true)
+let callOptions = CallOptions(recordingOptions: recordingOptions)
+let call = InfobipRTC.callSIP(callRequest, callOptions)
 ```
 
 <a name="callDynamicDestination"></a>
@@ -366,10 +402,22 @@ Makes an outgoing call to Infobip Conversations platform.
 
 ### Example
 
+* Example of initiating a call to Conversations
+
 ```swift
 let token = obtainToken()
 let callConversationsRequest = CallConversationsRequest(token, self)
 let call = infobipRTC.callConversations(callConversationsRequest)
+```
+
+* Example of initiating a call to Conversations with recording turned on
+
+```swift
+let token = obtainToken()
+let callConversationsRequest = CallConversationsRequest(token, self)
+let recordingOptions = RecordingOptions(true, true)
+let callOptions = CallOptions(video: true, recordingOptions: recordingOptions)
+let call = InfobipRTC.call(callConversationsRequest, callOptions)
 ```
 
 <a name="getActiveCall"></a>
