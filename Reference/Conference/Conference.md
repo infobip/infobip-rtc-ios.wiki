@@ -414,8 +414,8 @@ Returns the time when the user started joining the conference room.
 ### Returns
 
 - [`Date?`](https://developer.apple.com/documentation/foundation/date) - Time when
-  the [`joinConference`](./InfobipRTC#joinConference) method is called. `nil` if the user has not initiated the process
-  of joining the conference call yet.
+  the [`joinConference`](./InfobipRTC#joinConference) <img src="https://img.shields.io/badge/-Early_access-yellow" height="15" /> method is called.
+  `nil` if the user has not initiated the process of joining the conference call yet.
 
 ### Example
 

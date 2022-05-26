@@ -1,3 +1,5 @@
+<img src="https://img.shields.io/badge/-Deprecated-lightgrey" />
+
 <a name="init"></a>
 
 ## `CallDynamicDestinationRequest(_ token, _ callDelegate)`

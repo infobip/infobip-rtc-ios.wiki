@@ -1,10 +1,12 @@
 ## Tutorials
 
-- [First-time setup](Setup)
-- [Getting the SDK](Getting-the-SDK)
-- [Authentication](Authentication)
-- [Permissions](Permissions)
+- Prerequisites
+  - [First-time setup](Setup)
+  - [Getting the SDK](Getting-the-SDK)
+  - [Authentication](Authentication)
+  - [Permissions](Permissions)
 - [Events](Events)
+- [Integration with Calls API](Integration-with-Calls-API)
 
 ## Reference documentation
 
@@ -14,7 +16,7 @@
 - [OutgoingCall](OutgoingCall)
 - [CallRequest](CallRequest)
 - [CallConversationsRequest](CallConversationsRequest)
-- [CallDynamicDestinationRequest](CallDynamicDestinationRequest)
+- [CallDynamicDestinationRequest](CallDynamicDestinationRequest) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15"/>
 - [CallOptions](CallOptions)
 - [VideoOptions](VideoOptions)
 - [VideoTrack](VideoTrack)
@@ -42,3 +44,32 @@
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
 - [NetworkQualityDelegate](NetworkQualityDelegate)
+- [ApplicationCall](ApplicationCall) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [CallApplicationRequest](CallApplicationRequest) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [IncomingApplicationCall](IncomingApplicationCall) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ConferenceEventListener](ConferenceEventListener) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [CameraVideoAddedEvent](CameraVideoAddedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [CameraVideoUpdatedEvent](CameraVideoUpdatedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ScreenShareAddedEvent](ScreenShareAddedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ConferenceJoinedEvent](ConferenceJoinedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ConferenceLeftEvent](ConferenceLeftEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantCameraVideoAddedEvent](ParticipantCameraVideoAddedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantCameraVideoRemovedEvent](ParticipantCameraVideoRemovedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantDeafEvent](ParticipantDeafEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantJoinedEvent](ParticipantJoinedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantJoiningEvent](ParticipantJoiningEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantLeftEvent](ParticipantLeftEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantMutedEvent](ParticipantMutedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantScreenShareAddedEvent](ParticipantScreenShareAddedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantScreenShareRemovedEvent](ParticipantScreenShareRemovedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantUndeafEvent](ParticipantUndeafEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantUnmutedEvent](ParticipantUnmutedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [Participant](Participant) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantState](ParticipantState) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantMedia](ParticipantMedia) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [Audio](Audio) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [Endpoint](Endpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [EndpointType](EndpointType) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [WebrtcEndpoint](WebrtcEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [PhoneEndpoint](PhoneEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [SipEndpoint](SipEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />

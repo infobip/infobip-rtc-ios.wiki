@@ -5,7 +5,7 @@
 - [`call(_ callRequest: CallRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#call)
 - [`callPhoneNumber(_ callRequest: CallRequest, _ callPhoneNumberOptions: CallPhoneNumberOptions = CallPhoneNumberOptions()) throws -> OutgoingCall`](#callPhoneNumber)
 - [`callSIP(_ callRequest: CallRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#callSIP)
-- [`callDynamicDestination(_ callDynamicDestinationRequest: CallDynamicDestinationRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#callDynamicDestination)
+- [`callDynamicDestination(_ callDynamicDestinationRequest: CallDynamicDestinationRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#callDynamicDestination) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15"/>
 - [`callConversations(_ callConversationsRequest: CallConversationsRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#callConversations)
 - [`getActiveCall() -> Call?`](#getActiveCall)
 - [`getActiveConference() -> Conference?`](#getActiveConference)
@@ -13,7 +13,12 @@
 - [`isIncomingCall(payload: [AnyHashable: Any]) -> Bool`](#isIncomingCallWithDictionary)
 - [`handleIncomingCall(_ payload: PKPushPayload) -> IncomingCall?`](#handleIncomingCall)
 - [`handleIncomingCall(payload: [AnyHashable: Any]) -> IncomingCall?`](#handleIncomingCallWithDictionary)
-- [`joinConference(_ conferenceRequest: ConferenceRequest) throws -> Conference`](#joinConference)
+- [`joinConference(_ conferenceRequest: ConferenceRequest) throws -> Conference`](#joinConference) <img src="https://img.shields.io/badge/-Early_access-yellow" height="15" />
+
+#### Calls API:
+
+- [`callApplication(_ callApplicationRequest: CallApplicationRequest, _ callOptions: CallOptions = CallOptions()) throws -> ApplicationCall`](#call-application) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [`getActiveApplicationCall() -> ApplicationCall?`](#get-active-application-call) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 
 <a name="enablePushNotification"></a>
 
@@ -304,7 +309,7 @@ let call = InfobipRTC.callSIP(callRequest, callOptions)
 
 <a name="callDynamicDestination"></a>
 
-## `callDynamicDestination(_ callDynamicDestinationRequest, _ callOptions)`
+## `callDynamicDestination(_ callDynamicDestinationRequest, _ callOptions)` <img src="https://img.shields.io/badge/-Deprecated-lightgrey" />
 
 ### Description
 
@@ -588,7 +593,7 @@ func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload
 
 <a name="joinConference"></a>
 
-## `joinConference(_ conferenceRequest)`
+## `joinConference(_ conferenceRequest)` <img src="https://img.shields.io/badge/-Early_access-yellow" />
 
 ### Description
 
@@ -613,4 +618,59 @@ Joins a conference call on Infobip's WebRTC platform.
 let token = obtainToken()
 let conferenceRequest = ConferenceRequest(token, "conference-demo", self)
 let conference = InfobipRTC.joinConference(conferenceRequest)
+```
+
+\
+\
+<a name="call-application"></a>
+
+## `callApplication(_ callApplicationRequest, _ callOptions)` <img src="https://img.shields.io/badge/-Calls-orange" />
+
+### Description
+
+Makes an outgoing call to another user of Infobip's WebRTC platform.
+
+### Arguments
+
+- `callApplicationRequest`: [`CallApplicationRequest`](./CallRequest) - Object containing all information needed to make an application call.
+- `callOptions`: [`CallOptions`](./CallOptions) - Optional additional options used to configure an outgoing call.
+
+### Returns
+
+- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
+
+### Example
+
+```swift
+let token = obtainToken()
+let conferenceEventListener = createConferenceEventListener()
+let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", conferenceEventListener: conferenceEventListener)
+let callOptions = CallOptions(video: false)
+let applicationCall = InfobipRTC.callApplication(callApplicationRequest, callOptions)
+```
+
+\
+\
+<a name="get-active-application-call"></a>
+
+## `getActiveApplicationCall()` <img src="https://img.shields.io/badge/-Calls-orange" />
+
+### Description
+
+Get currently active application call if exists.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`ApplicationCall?`](./ApplicationCall) - Instance of the currently active application call. `nil` if there is no active call.
+
+### Example
+
+```swift
+if let activeApplicationCall = InfobipRTC.getActiveApplicationCall() {
+    activeApplicationCall.mute(true)
+}
 ```
