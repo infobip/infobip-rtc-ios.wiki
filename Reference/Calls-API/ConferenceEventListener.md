@@ -1,31 +1,33 @@
-- [`void onRinging(CallRingingEvent callRingingEvent)`](#on-ringing)
-- [`void onEarlyMedia(CallEarlyMediaEvent callEarlyMediaEvent)`](#on-early-media)
-- [`void onEstablished(CallEstablishedEvent callEstablishedEvent)`](#on-established)
-- [`void onHangup(CallHangupEvent callHangupEvent)`](#on-hangup)
-- [`void onError(ErrorEvent errorEvent)`](#on-error)
-- [`void onCameraVideoAdded(CameraVideoAddedEvent cameraVideoAddedEvent)`](#on-camera-video-added)
-- [`void onCameraVideoUpdated(CameraVideoUpdatedEvent cameraVideoUpdatedEvent)`](#on-camera-video-updated)
-- [`void onCameraVideoRemoved()`](#on-camera-video-removed)
-- [`void onScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`](#on-screen-share-added)
-- [`void onScreenShareRemoved()`](#on-screen-share-removed)
-- [`void onConferenceJoined(ConferenceJoinedEvent conferenceJoinedEvent)`](#on-conference-joined)
-- [`void onConferenceLeft(ConferenceLeftEvent conferenceLeftEvent)`](#on-conference-left)
-- [`void onParticipantJoining(ParticipantJoiningEvent participantJoiningEvent)`](#on-participant-joining)
-- [`void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent)`](#on-participant-joined)
-- [`void onParticipantLeft(ParticipantLeftEvent participantLeftEvent)`](#on-participant-left)
-- [`void onParticipantCameraVideoAdded(ParticipantCameraVideoAddedEvent participantCameraVideoAddedEvent)`](#on-participant-camera-video-added)
-- [`void onParticipantCameraVideoRemoved(ParticipantCameraVideoRemovedEvent participantCameraVideoRemovedEvent)`](#on-participant-camera-video-removed)
-- [`void onParticipantScreenShareAdded(ParticipantScreenShareAddedEvent participantScreenShareAddedEvent)`](#on-participant-screen-share-added)
-- [`void onParticipantScreenShareRemoved(ParticipantScreenShareRemovedEvent participantScreenShareRemovedEvent)`](#on-participant-screen-share-removed)
-- [`void onParticipantMuted(ParticipantMutedEvent participantMutedEvent)`](#on-participant-muted)
-- [`void onParticipantUnmuted(ParticipantUnmutedEvent participantUnmutedEvent)`](#on-participant-unmuted)
-- [`void onParticipantDeaf(ParticipantDeafEvent participantDeafEvent)`](#on-participant-deaf)
-- [`void onParticipantUndeaf(ParticipantUndeafEvent participantUndeafEvent)`](#on-participant-undeaf)
+- [`onRinging(_ callRingingEvent: CallRingingEvent)`](#on-ringing)
+- [`onEarlyMedia(_ callEarlyMediaEvent: CallEarlyMediaEvent)`](#on-early-media)
+- [`onEstablished(_ callEstablishedEvent: CallEstablishedEvent)`](#on-established)
+- [`onHangup(_ callHangupEvent: CallHangupEvent)`](#on-hangup)
+- [`onError(error: ErrorEvent)`](#on-error)
+- [`onCameraVideoAdded(cameraVideoAddedEvent: CameraVideoAddedEvent)`](#on-camera-video-added)
+- [`onCameraVideoUpdated(cameraVideoUpdatedEvent: CameraVideoUpdatedEvent)`](#on-camera-video-updated)
+- [`onCameraVideoRemoved()`](#on-camera-video-removed)
+- [`onScreenShareAdded(screenShareAddedEvent: ScreenShareAddedEvent)`](#on-screen-share-added)
+- [`onScreenShareRemoved()`](#on-screen-share-removed)
+- [`onConferenceJoined(conferenceJoinedEvent: ConferenceJoinedEvent)`](#on-conference-joined)
+- [`onConferenceLeft(conferenceLeftEvent: ConferenceLeftEvent)`](#on-conference-left)
+- [`onParticipantJoining(participantJoiningEvent: ParticipantJoiningEvent)`](#on-participant-joining)
+- [`onParticipantJoined(participantJoinedEvent: ParticipantJoinedEvent)`](#on-participant-joined)
+- [`onParticipantLeft(participantLeftEvent : ParticipantLeftEvent)`](#on-participant-left)
+- [`onParticipantCameraVideoAdded(participantCameraVideoAddedEvent: ParticipantCameraVideoAddedEvent)`](#on-participant-camera-video-added)
+- [`onParticipantCameraVideoRemoved(participantCameraVideoRemovedEvent: ParticipantCameraVideoRemovedEvent)`](#on-participant-camera-video-removed)
+- [`onParticipantScreenShareAdded(participantScreenShareAddedEvent: ParticipantScreenShareAddedEvent)`](#on-participant-screen-share-added)
+- [`onParticipantScreenShareRemoved(participantScreenShareRemovedEvent: ParticipantScreenShareRemovedEvent)`](#on-participant-screen-share-removed)
+- [`onParticipantMuted(participantMutedEvent: ParticipantMutedEvent)`](#on-participant-muted)
+- [`onParticipantUnmuted(participantUnmutedEvent: ParticipantUnmutedEvent)`](#on-participant-unmuted)
+- [`onParticipantDeaf(participantDeafEvent: ParticipantDeafEvent)`](#on-participant-deaf)
+- [`onParticipantUndeaf(participantUndeafEvent: ParticipantUndeafEvent)`](#on-participant-undeaf)
+- [`onParticipantStartedTalking(participantStartedTalkingEvent: ParticipantStartedTalkingEvent)`](#on-participant-started-talking)
+- [`onParticipantStoppedTalking(participantStoppedTalkingEvent: ParticipantStoppedTalkingEvent)`](#on-participant-stopped-talking)
 \
 \
 <a name="on-ringing"></a>
 
-## `void onRinging(CallRingingEvent callRingingEvent)`
+## `onRinging(_ callRingingEvent: CallRingingEvent)`
 
 ### Description
 
@@ -42,7 +44,7 @@ Method that is triggered when a call is ringing
 \
 <a name="on-early-media"></a>
 
-## `void onEarlyMedia(CallEarlyMediaEvent callEarlyMediaEvent)`
+## `onEarlyMedia(_ callEarlyMediaEvent: CallEarlyMediaEvent)`
 
 ### Description
 
@@ -59,7 +61,7 @@ Method that is triggered when there is media to be played before establishing a 
 \
 <a name="on-established"></a>
 
-## `void onEstablished(CallEstablishedEvent callEstablishedEvent)`
+## `onEstablished(_ callEstablishedEvent: CallEstablishedEvent)`
 
 ### Description
 
@@ -76,7 +78,7 @@ Method that is triggered when a call is established.
 \
 <a name="on-hangup"></a>
 
-## `void onHangup(CallHangupEvent callHangupEvent)`
+## `onHangup(_ callHangupEvent: CallHangupEvent)`
 
 ### Description
 
@@ -94,7 +96,7 @@ This covers both normal hang up and when a call has been hung up because of an e
 \
 <a name="on-error"></a>
 
-## `void onError(ErrorEvent errorEvent)`
+## `onError(error: ErrorEvent)`
 
 ### Description
 
@@ -111,7 +113,7 @@ Method that is triggered when a call has encountered an error which does not han
 \
 <a name="on-camera-video-added"></a>
 
-## `void onCameraVideoAdded(CameraVideoAddedEvent cameraVideoAddedEvent)`
+## `onCameraVideoAdded(cameraVideoAddedEvent: CameraVideoAddedEvent)`
 
 ### Description
 
@@ -128,7 +130,7 @@ Method that is triggered when camera video has been added locally on a call.
 \
 <a name="on-camera-video-updated"></a>
 
-## `void onCameraVideoUpdated(CameraVideoUpdatedEvent cameraVideoUpdatedEvent)`
+## `onCameraVideoUpdated(cameraVideoUpdatedEvent: CameraVideoUpdatedEvent)`
 
 ### Description
 
@@ -145,7 +147,7 @@ Method that is triggered when camera video has been updated (in any way changed)
 \
 <a name="on-camera-video-removed"></a>
 
-## `void onCameraVideoRemoved()`
+## `onCameraVideoRemoved()`
 
 ### Description
 
@@ -162,7 +164,7 @@ Method that is triggered when camera video has been removed locally on a call.
 \
 <a name="on-screen-share-added"></a>
 
-## `void onScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`
+## `onScreenShareAdded(screenShareAddedEvent: ScreenShareAddedEvent)`
 
 ### Description
 
@@ -179,7 +181,7 @@ Method that is triggered when screen sharing has been started locally on a call.
 \
 <a name="on-screen-share-removed"></a>
 
-## `void onScreenShareRemoved()`
+## `onScreenShareRemoved()`
 
 ### Description
 
@@ -196,7 +198,7 @@ Method that is triggered when screen sharing has been stopped locally on a call.
 \
 <a name="on-conference-joined"></a>
 
-## `void onConferenceJoined(ConferenceJoinedEvent conferenceJoinedEvent)`
+## `onConferenceJoined(conferenceJoinedEvent: ConferenceJoinedEvent)`
 
 ### Description
 
@@ -213,7 +215,7 @@ Method that is triggered when the call has been added into a conference.
 \
 <a name="on-conference-left"></a>
 
-## `void onConferenceLeft(ConferenceLeftEvent conferenceLeftEvent)`
+## `onConferenceLeft(conferenceLeftEvent: ConferenceLeftEvent)`
 
 ### Description
 
@@ -230,7 +232,7 @@ Method that is triggered when the call has been removed from a conference.
 \
 <a name="on-participant-joining"></a>
 
-## `void onParticipantJoining(ParticipantJoiningEvent participantJoiningEvent)`
+## `onParticipantJoining(participantJoiningEvent: ParticipantJoiningEvent)`
 
 ### Description
 
@@ -247,7 +249,7 @@ Method that is triggered when another participant is being added to the conferen
 \
 <a name="on-participant-joined"></a>
 
-## `void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent)`
+## `onParticipantJoined(participantJoinedEvent: ParticipantJoinedEvent)`
 
 ### Description
 
@@ -264,7 +266,7 @@ Method that is triggered when another participant has been added to the conferen
 \
 <a name="on-participant-left"></a>
 
-## `void onParticipantLeft(ParticipantLeftEvent participantLeftEvent)`
+## `onParticipantLeft(participantLeftEvent : ParticipantLeftEvent)`
 
 ### Description
 
@@ -281,7 +283,7 @@ Method that is triggered when another participant has left the conference.
 \
 <a name="on-participant-camera-video-added"></a>
 
-## `void onParticipantCameraVideoAdded(ParticipantCameraVideoAddedEvent participantCameraVideoAddedEvent)`
+## `onParticipantCameraVideoAdded(participantCameraVideoAddedEvent: ParticipantCameraVideoAddedEvent)`
 
 ### Description
 
@@ -299,7 +301,7 @@ Event instance with all relevant data.
 \
 <a name="on-participant-camera-video-removed"></a>
 
-## `void onParticipantCameraVideoRemoved(ParticipantCameraVideoRemovedEvent participantCameraVideoRemovedEvent)`
+## `onParticipantCameraVideoRemoved(participantCameraVideoRemovedEvent: ParticipantCameraVideoRemovedEvent)`
 
 ### Description
 
@@ -317,7 +319,7 @@ Event instance with all relevant data.
 \
 <a name="on-participant-screen-share-added"></a>
 
-## `void onParticipantScreenShareAdded(ParticipantScreenShareAddedEvent participantScreenShareAddedEvent)`
+## `onParticipantScreenShareAdded(participantScreenShareAddedEvent: ParticipantScreenShareAddedEvent)`
 
 ### Description
 
@@ -335,7 +337,7 @@ Event instance with all relevant data.
 \
 <a name="on-participant-screen-share-removed"></a>
 
-## `void onParticipantScreenShareRemoved(ParticipantScreenShareRemovedEvent participantScreenShareRemovedEvent)`
+## `onParticipantScreenShareRemoved(participantScreenShareRemovedEvent: ParticipantScreenShareRemovedEvent)`
 
 ### Description
 
@@ -353,7 +355,7 @@ Event instance with all relevant data.
 \
 <a name="on-participant-muted"></a>
 
-## `void onParticipantMuted(ParticipantMutedEvent participantMutedEvent)`
+## `onParticipantMuted(participantMutedEvent: ParticipantMutedEvent)`
 
 ### Description
 
@@ -370,7 +372,7 @@ Method that is triggered when another participant has been muted in the conferen
 \
 <a name="on-participant-unmuted"></a>
 
-## `void onParticipantUnmuted(ParticipantUnmutedEvent participantUnmutedEvent)`
+## `onParticipantUnmuted(participantUnmutedEvent: ParticipantUnmutedEvent)`
 
 ### Description
 
@@ -387,7 +389,7 @@ Method that is triggered when another participant has been unmuted in the confer
 \
 <a name="on-participant-deaf"></a>
 
-## `void onParticipantDeaf(ParticipantDeafEvent participantDeafEvent)`
+## `onParticipantDeaf(participantDeafEvent: ParticipantDeafEvent)`
 
 ### Description
 
@@ -404,7 +406,7 @@ Method that is triggered when another participant has been deafened in the confe
 \
 <a name="on-participant-undeaf"></a>
 
-## `void onParticipantUndeaf(ParticipantUndeafEvent participantUndeafEvent)`
+## `onParticipantUndeaf(participantUndeafEvent: ParticipantUndeafEvent)`
 
 ### Description
 
@@ -413,6 +415,40 @@ Method that is triggered when another participant has been undeafened in the con
 ### Arguments
 
 - `participantUndeafEvent`: [`ParticipantUndeafEvent`](./ParticipantUndeafEvent) - Event instance with all relevant data.
+
+### Returns
+
+- `none`
+\
+\
+<a name="on-participant-started-talking"></a>
+
+## `onParticipantStartedTalking(participantStartedTalkingEvent: ParticipantStartedTalkingEvent)`
+
+### Description
+
+Method that is triggered when another participant starts talking in the conference.
+
+### Arguments
+
+- `participantStartedTalkingEvent`: [`ParticipantStartedTalkingEvent`](./ParticipantStartedTalkingEvent) - Event instance with all relevant data.
+
+### Returns
+
+- `none`
+\
+\
+<a name="on-participant-stopped-talking"></a>
+
+## `onParticipantStoppedTalking(participantStoppedTalkingEvent: ParticipantStoppedTalkingEvent)`
+
+### Description
+
+Method that is triggered when another participant stops talking in the conference.
+
+### Arguments
+
+- `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event instance with all relevant data.
 
 ### Returns
 

@@ -65,6 +65,8 @@
 - [ParticipantScreenShareRemovedEvent](ParticipantScreenShareRemovedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ParticipantUndeafEvent](ParticipantUndeafEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ParticipantUnmutedEvent](ParticipantUnmutedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantStartedTalkingEvent](ParticipantStartedTalkingEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantStoppedTalkingEvent](ParticipantStoppedTalkingEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [Participant](Participant) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ParticipantState](ParticipantState) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ParticipantMedia](ParticipantMedia) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
