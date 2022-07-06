@@ -12,6 +12,7 @@
 - [`muted() -> Bool`](#muted)
 - [`speakerphone(_ speakerphone: Bool, _ completionHandler: @escaping (Error?) -> Void)`](#set-speakerphone)
 - [`speakerphone() -> Bool`](#get-speakerphone)
+- [`sendDTMF(_ dtmf: String) throws -> Void`](#send-dtmf)
 - [`cameraVideo(cameraVideo: Bool) throws -> Void`](#camera-video)
 - [`hasCameraVideo() -> Bool`](#has-camera-video)
 - [`screenShare(screenShare: Bool) throws -> Void`](#screen-share)
@@ -361,6 +362,38 @@ Returns information whether speakerphone is enabled or not.
 ```swift
 let applicationCall = InfobipRTC.getActiveApplicationCall()
 applicationCall.speakerphone(!applicationCall.speakerphone())
+```
+
+\
+\
+<a name="sendDTMF"></a>
+
+## `sendDTMF(_ dtmf)`
+
+### Description
+
+Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
+
+### Arguments
+
+- `dtmf`: [`String`](https://developer.apple.com/documentation/swift/string) - One of the allowed DTMF characters:
+    - digits: `0` to `9`
+    - letters: `A` to `D`
+    - symbols: `*` and `#`
+
+### Returns
+
+- `none`
+
+### Throws
+
+- [`DTMFError`](./DTMFError) - Error explaining why sending DTMF failed.
+
+### Example
+
+```swift
+let applicationCall = InfobipRTC.getActiveApplicationCall()
+applicationCall.sendDTMF("9")
 ```
 
 \

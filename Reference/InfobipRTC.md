@@ -18,6 +18,7 @@
 #### Calls API:
 
 - [`callApplication(_ callApplicationRequest: CallApplicationRequest, _ callOptions: CallOptions = CallOptions()) throws -> ApplicationCall`](#call-application) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [`callConversationsApplication(_ callConversationsApplicationRequest: CallConversationsApplicationRequest, _ callOptions: CallOptions = CallOptions()) throws -> ApplicationCall`](#call-conversations-application) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [`getActiveApplicationCall() -> ApplicationCall?`](#get-active-application-call) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 
 <a name="enablePushNotification"></a>
@@ -628,11 +629,11 @@ let conference = InfobipRTC.joinConference(conferenceRequest)
 
 ### Description
 
-Makes an outgoing call to another user of Infobip's WebRTC platform.
+Makes an outgoing application call through Infobip's Calls platform to your application.
 
 ### Arguments
 
-- `callApplicationRequest`: [`CallApplicationRequest`](./CallRequest) - Object containing all information needed to make an application call.
+- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) - Object containing all information needed to make an application call.
 - `callOptions`: [`CallOptions`](./CallOptions) - Optional additional options used to configure an outgoing call.
 
 ### Returns
@@ -647,6 +648,35 @@ let conferenceEventListener = createConferenceEventListener()
 let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", conferenceEventListener: conferenceEventListener)
 let callOptions = CallOptions(video: false)
 let applicationCall = InfobipRTC.callApplication(callApplicationRequest, callOptions)
+```
+
+\
+\
+<a name="call-conversations-application"></a>
+
+## `callConversationsApplication(_ callConversationsApplicationRequest, _ callOptions)` <img src="https://img.shields.io/badge/-Calls-orange" />
+
+### Description
+
+Makes an outgoing application call through Infobip's Calls platform to Infobip Conversations platform.
+
+### Arguments
+
+- `callConversationsApplicationRequest`: [`CallConversationsApplicationRequest`](./CallConversationsApplicationRequest) - Object containing all information needed to make an application call.
+- `callOptions`: [`CallOptions`](./CallOptions) - Optional additional options used to configure an outgoing call.
+
+### Returns
+
+- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
+
+### Example
+
+```swift
+let token = obtainToken()
+let conferenceEventListener = createConferenceEventListener()
+let callConversationsApplicationRequest = CallConversationsApplicationRequest(token, conferenceEventListener: conferenceEventListener)
+let callOptions = CallOptions(video: false)
+let applicationCall = InfobipRTC.callConversationsApplication(callConversationsApplicationRequest, callOptions)
 ```
 
 \
