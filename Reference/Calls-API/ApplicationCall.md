@@ -1,5 +1,5 @@
 - [`status: CallStatus`](#status)
-- [`conferenceEventListener: ConferenceEventListener?`](#conference-event-listener)
+- [`applicationCallEventListener: ApplicationCallEventListener?`](#application-call-event-listener)
 - [`id() -> String`](#id)
 - [`duration() -> Int`](#duration)
 - [`startTime() -> Date?`](#start-time)
@@ -32,7 +32,7 @@ Represents current call status.
 \
 <a name="set-event-listener"></a>
 
-## `conferenceEventListener: ConferenceEventListener?`
+## `applicationCallEventListener: ApplicationCallEventListener?`
 
 Represents event handler for application call events.
 
@@ -58,8 +58,8 @@ Returns a unique call identifier.
 
 ```swift
 let token = obtainToken()
-let conferenceEventListener = createConferenceEventListener()
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628" conferenceEventListener: conferenceEventListener)
+let applicationCallEventListener = createApplicationCallEventListener()
+let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: applicationCallEventListener)
 let applicationCall = infobipRTC.callApplication(callApplicationRequest)
 os_log("Call ID: %s", applicationCall.id())
 ```
@@ -86,8 +86,8 @@ Returns call duration in seconds calculated from the time call was established. 
 
 ```swift
 let token = obtainToken()
-let conferenceEventListener = createConferenceEventListener()
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628" conferenceEventListener: conferenceEventListener)
+let applicationCallEventListener = createApplicationCallEventListener()
+let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: applicationCallEventListener)
 let applicationCall = infobipRTC.callApplication(callApplicationRequest)
 ...
 func onHangup(_ callHangupEvent: CallHangupEvent) {
@@ -117,8 +117,8 @@ Returns time when the call started (but not yet established). Initially, startTi
 
 ```swift
 let token = obtainToken()
-let conferenceEventListener = createConferenceEventListener()
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628" conferenceEventListener: conferenceEventListener)
+let applicationCallEventListener = createApplicationCallEventListener()
+let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: applicationCallEventListener)
 let applicationCall = infobipRTC.callApplication(callApplicationRequest)
 os_log("Start time: %@", applicationCall.startTime())
 ```
@@ -145,8 +145,8 @@ Returns time when the call was established. Initially, establishTime is `null`.
 
 ```swift
 let token = obtainToken()
-let conferenceEventListener = createConferenceEventListener()
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628" conferenceEventListener: conferenceEventListener)
+let applicationCallEventListener = createApplicationCallEventListener()
+let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: applicationCallEventListener)
 let applicationCall = infobipRTC.callApplication(callApplicationRequest)
 ...
 func onEstablished(_ callEstablishedEvent: CallEstablishedEvent) {
@@ -176,8 +176,8 @@ Returns time when the call finished. Initially, endTime is `null`.
 
 ```swift
 let token = obtainToken()
-let conferenceEventListener = createConferenceEventListener()
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628" conferenceEventListener: conferenceEventListener)
+let applicationCallEventListener = createApplicationCallEventListener()
+let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: applicationCallEventListener)
 let applicationCall = infobipRTC.callApplication(callApplicationRequest)
 ...
 func onHangup(_ callHangupEvent: CallHangupEvent) {
@@ -207,8 +207,8 @@ Returns a unique application identifier associated with your backend application
 
 ```swift
 let token = obtainToken()
-let conferenceEventListener = createConferenceEventListener()
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628" conferenceEventListener: conferenceEventListener)
+let applicationCallEventListener = createApplicationCallEventListener()
+let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: applicationCallEventListener)
 let applicationCall = infobipRTC.callApplication(callApplicationRequest)
 os_log("Call ID: %s", applicationCall.applicationId())
 ```
@@ -235,8 +235,8 @@ Returns the list of participants currently connected with this application call.
 
 ```swift
 let token = obtainToken()
-let conferenceEventListener = createConferenceEventListener()
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628" conferenceEventListener: conferenceEventListener)
+let applicationCallEventListener = createApplicationCallEventListener()
+let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: applicationCallEventListener)
 let applicationCall = infobipRTC.callApplication(callApplicationRequest)
 for (_, value) in applicationCall.participants() {
     os_log("Participant name: %s", value.endpoint.displayIdentifier)

@@ -65,8 +65,8 @@ the application using our Javascript SDK should call the [`callApplication`](./I
 
 ```swift
 let token = obtainToken()
-let conferenceEventListener = createConferenceEventListener()
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", conferenceEventListener: conferenceEventListener)
+let applicationCallEventListener = createApplicationCallEventListener()
+let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: applicationCallEventListener)
 let callOptions = CallOptions(video: false)
 let applicationCall = InfobipRTC.callApplication(callApplicationRequest, callOptions)
 ```

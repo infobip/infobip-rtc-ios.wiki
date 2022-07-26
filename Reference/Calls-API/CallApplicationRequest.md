@@ -1,12 +1,12 @@
-- [`init(_ token: String, applicationId: String, conferenceEventListener: ConferenceEventListener)`](#init)
+- [`init(_ token: String, applicationId: String, applicationCallEventListener: ApplicationCallEventListener)`](#init)
 - [`token: String`](#token)
 - [`applicationId: String`](#application-id)
-- [`conferenceEventListener: ConferenceEventListener`](#conference-event-listener)
+- [`applicationCallEventListener: ApplicationCallEventListener`](#application-call-event-listener)
 \
 \
 <a name="init"></a>
 
-## `init(_ token: String, applicationId: String, conferenceEventListener: ConferenceEventListener)`
+## `init(_ token: String, applicationId: String, applicationCallEventListener: ApplicationCallEventListener)`
 
 ### Description
 
@@ -19,7 +19,7 @@ Creates a new instance of `CallApplicationRequest`.
   [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) endpoint.
 - `applicationId`: [`String`](https://developer.apple.com/documentation/swift/string) -
 Represents the application ID of your backend application that's set up earlier through the Calls API.
-- `conferenceEventListener`: [`ConferenceEventListener`](./ConferenceEventListener) -
+- `applicationCallEventListener`: [`ApplicationCallEventListener`](./ApplicationCallEventListener) -
 Interface with event methods that should be implemented, method per application call event to be handled.
 
 ### Returns
@@ -30,8 +30,8 @@ Interface with event methods that should be implemented, method per application 
 
 ```swift
 let token = obtainToken()
-let conferenceEventListener = createConferenceEventListener()
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", conferenceEventListener: conferenceEventListener)
+let applicationCallEventListener = createApplicationCallEventListener()
+let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: applicationCallEventListener)
 ```
 
 \
@@ -54,9 +54,10 @@ Represents the application ID of your backend application that's set up earlier 
 
 \
 \
-<a name="conference-event-listener"></a>
+<a name="application-call-event-listener"></a>
 
-## `conferenceEventListener: ConferenceEventListener`
+## `applicationCallEventListener: ApplicationCallEventListener`
+
 
 ### Description
 
