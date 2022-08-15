@@ -61,7 +61,7 @@ Your use cases can be as simple or as complex as you need them to be.
 any HTTP request you send to the Calls API platform from your application will trigger an event on your web application (through our SDK).
 
 To make a call towards your backend application,
-the application using our Javascript SDK should call the [`callApplication`](./InfobipRTC#call-application) method with the correct `applicationId`.
+the application using our iOS SDK should call the [`callApplication`](./InfobipRTC#call-application) method with the correct `applicationId`.
 
 ```swift
 let token = obtainToken()
@@ -71,17 +71,73 @@ let callOptions = CallOptions(video: false)
 let applicationCall = InfobipRTC.callApplication(callApplicationRequest, callOptions)
 ```
 
+Keep in mind that making and receiving calls on iOS requires you to use [CallKit](https://developer.apple.com/documentation/callkit).
+This enables you to display the system-calling UI and coordinate your calling services with other apps and the system.
+
 When this code is triggered, your backend application will receive the `CALL_RECEIVED` event on its event webhook
 (if you subscribed to this event whilst creating the Calls application).
 With this information, your application can process it, and act accordingly through the Calls API.
 
 You can also use the Calls API to initiate a call to a certain user by using the
 [`/calls/1/calls`](https://www.infobip.com/docs/api#channels/calls/create-call) endpoint.
-When receiving such a call on your web application as an incoming call, you can use the SDKs [`accept`](./IncomingApplicationCall#accept)
-method to answer the call.
+
+In order to be able to receive incoming calls, your application needs to support several things:
+
+- VoIP Background mode enabled - `Xcode Project` > `Capabilites`> `Background Modes` and make sure the following options
+  are checked:
+  - `Voice over IP`
+  - `Background fetch`
+  - `Remote notifications`
+- Push Notifications enabled - `Xcode Project` > `Capabilites` > `Push Notifications`
+- Voip Services Certificate - Log into your Apple developer account, find your app under `Identifiers` option, enable
+  Push Notifications and generate new certificate following the instructions from Apple. Go back to your MacBook and
+  import the generated certificate in your Keychain and then export it as `.p12` file, which will be used later to send
+  push notifications.
+
+Once the configuration is done, your application must register for push notifications, and you have to set up the
+incoming call delegate using following code:
 
 ```swift
-incomingApplicationCall.accept()
+let voipRegistry = PKPushRegistry(queue: DispatchQueue.main)
+voipRegistry.desiredPushTypes = [PKPushType.voIP]
+voipRegistry.delegate = self
+
+class MainController: PKPushRegistryDelegate, NotificationDelegate {
+    func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
+        if type == .voIP {
+            do {
+                let token = obtainToken()
+                #if DEBUG
+                    try InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials, debug: true)
+                #else
+                    try InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials)
+                #endif
+            } catch {
+                os_log("Failed to register for push: %@", error.localizedDescription)
+            }
+        }
+    }
+        
+    func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
+        if type == .voIP {
+            os_log("Received VoIP Push Notification %@", payload)
+            // Don't forget to register this call to CallKit
+            if var incomingApplicationCall = InfobipRTC.handleIncomingApplicationCall(payload) {
+                incomingApplicationCall.delegate = self
+                incomingApplicationCall.accept() // or incomingApplicationCall.decline()
+            }
+        }
+    }
+    
+    func pushRegistry(_ registry: PKPushRegistry, didInvalidatePushTokenFor type: PKPushType) {
+        do {
+            let token = obtainToken()
+            try InfobipRTC.disablePushNotification(token)
+        } catch {
+            os_log("Failed to disable push notifications.")
+        }
+    }
+}
 ```
 
 Shortly after answering the call, you'll receive a `CALL_ESTABLISHED` event on your event webhook (if you subscribed to this event).
