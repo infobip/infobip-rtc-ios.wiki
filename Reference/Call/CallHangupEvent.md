@@ -1,6 +1,6 @@
-- [`errorCode: ErrorCode`](#errorCode)
+- [`errorCode: ErrorCode`](#error-code)
 
-<a name="errorCode"></a>
+<a name="error-code"></a>
 
 ## `errorCode`
 

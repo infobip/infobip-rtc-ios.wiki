@@ -1,12 +1,12 @@
-- [`invalidToken`](#invalidToken)
-- [`expiredToken`](#expiredToken)
-- [`noInternetConnection`](#noInternetConnection)
-- [`invalidDestination`](#invalidDestination)
-- [`invalidCustomData`](#invalidCustomData)
-- [`callInProgress`](#callInProgress)
-- [`missingMicrophonePermission`](#missingMicrophonePermission)
+- [`invalidToken`](#invalid-token)
+- [`expiredToken`](#expired-token)
+- [`noInternetConnection`](#no-internet-connection)
+- [`invalidDestination`](#invalid-destination)
+- [`invalidCustomData`](#invalid-custom-data)
+- [`callInProgress`](#call-in-progress)
+- [`missingMicrophonePermission`](#missing-microphone-permission)
 
-<a name="invalidToken"></a>
+<a name="invalid-token"></a>
 
 ## `invalidToken`
 
@@ -14,7 +14,7 @@
 
 Thrown when the token used for making a call is invalid or missing some mandatory fields.
 
-<a name="expiredToken"></a>
+<a name="expired-token"></a>
 
 ## `expiredToken`
 
@@ -22,7 +22,7 @@ Thrown when the token used for making a call is invalid or missing some mandator
 
 Thrown when the token used for making a call has expired.
 
-<a name="noInternetConnection"></a>
+<a name="no-internet-connection"></a>
 
 ## `noInternetConnection`
 
@@ -30,7 +30,7 @@ Thrown when the token used for making a call has expired.
 
 Thrown when the internet connection is not available.
 
-<a name="invalidCustomData"></a>
+<a name="invalid-custom-data"></a>
 
 ## `invalidCustomData`
 
@@ -38,7 +38,7 @@ Thrown when the internet connection is not available.
 
 Thrown when the custom data JSON used for making a call is invalid or exceeds the maximum size of 256 bytes.
 
-<a name="invalidDestination"></a>
+<a name="invalid-destination"></a>
 
 ## `invalidDestination`
 
@@ -46,7 +46,7 @@ Thrown when the custom data JSON used for making a call is invalid or exceeds th
 
 Thrown when a destination number / identity is invalid (empty or contains illegal characters).
 
-<a name="callInProgress"></a>
+<a name="call-in-progress"></a>
 
 ## `callInProgress`
 
@@ -54,7 +54,7 @@ Thrown when a destination number / identity is invalid (empty or contains illega
 
 Thrown when another call is already in progress.
 
-<a name="missingMicrophonePermission"></a>
+<a name="missing-microphone-permission"></a>
 
 ## `missingMicrophonePermission`
 

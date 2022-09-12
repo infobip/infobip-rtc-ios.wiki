@@ -1,5 +1,5 @@
 - [`identity: String`](#identity)
-- [`displayName: String?`](#displayName)
+- [`displayName: String?`](#display-name)
 
 <a name="identity"></a>
 
@@ -21,7 +21,7 @@ let source = call.source()
 let identity = source.identity
 ```
 
-<a name="displayName"></a>
+<a name="display-name"></a>
 
 ## `displayName`
 

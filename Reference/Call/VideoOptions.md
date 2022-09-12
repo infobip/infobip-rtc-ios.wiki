@@ -1,5 +1,5 @@
 - [`init(_ cameraOrientation: CameraOrientation)`](#init)
-- [`cameraOrientation: CameraOrientation`](#cameraOrientation)
+- [`cameraOrientation: CameraOrientation`](#camera-orientation)
 
 <a name="init"></a>
 
@@ -24,7 +24,7 @@ Creates an instance of the `VideoOptions`.
 let videoOptions = VideoOptions(CameraOrientation.front)
 ```
 
-<a name="cameraOrientation"></a>
+<a name="camera-orientation"></a>
 
 ## `cameraOrientation`
 

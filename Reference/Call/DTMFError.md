@@ -1,8 +1,8 @@
-- [`noPeerConnection`](#noPeerConnection)
-- [`invalidDtmfConfigNoAudioTrack`](#invalidDtmfConfigNoAudioTrack)
-- [`invalidDtmfTone`](#invalidDtmfTone)
+- [`noPeerConnection`](#no-peer-connection)
+- [`invalidDtmfConfigNoAudioTrack`](#invalid-dtmf-config-no-audio-track)
+- [`invalidDtmfTone`](#invalid-dtmf-tone)
 
-<a name="noPeerConnection"></a>
+<a name="no-peer-connection"></a>
 
 ## `noPeerConnection`
 
@@ -10,7 +10,7 @@
 
 Thrown when DTMF sender cannot be created due to peer connection not being created.
 
-<a name="invalidDtmfConfigNoAudioTrack"></a>
+<a name="invalid-dtmf-config-no-audio-track"></a>
 
 ## `invalidDtmfConfigNoAudioTrack`
 
@@ -18,7 +18,7 @@ Thrown when DTMF sender cannot be created due to peer connection not being creat
 
 Thrown when there is no local audio track attached to the peer connection.
 
-<a name="invalidDtmfTone"></a>
+<a name="invalid-dtmf-tone"></a>
 
 ## `invalidDtmfTone`
 

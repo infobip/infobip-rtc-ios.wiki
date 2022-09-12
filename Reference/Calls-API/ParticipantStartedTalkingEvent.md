@@ -8,11 +8,12 @@
 
 ### Description
 
-Creates a new instance of `ParticipantStartedTalkingEvent`.
+Creates a new instance of `ParticipantStartedTalkingEvent` which contains data
+which participant has started talking.
 
 ### Arguments
 
-- `participant`: [`Participant`](./Participant) - Represents the participant associated with this event.
+- `participant`: [`Participant`](./Participant) - Represents the participant that started talking.
 
 ### Returns
 
@@ -24,4 +25,4 @@ Creates a new instance of `ParticipantStartedTalkingEvent`.
 
 ## `participant: Participant`
 
-Represents the participant associated with this event.
+Represents the participant that started talking.

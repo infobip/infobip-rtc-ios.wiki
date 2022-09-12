@@ -1,8 +1,8 @@
 - [`init(video: Bool = false, _ videoOptions: VideoOptions = VideoOptions(), recordingOptions: RecordingOptions = RecordingOptions(), _ customData: [String: Any] = [:])`](#init)
 - [`video: Bool`](#video)
-- [`videoOptions: VideoOptions`](#videoOptions)
-- [`recordingOptions: RecordingOptions`](#recordingOptions)
-- [`customData: [String: Any]`](#customData)
+- [`videoOptions: VideoOptions`](#video-options)
+- [`recordingOptions: RecordingOptions`](#recording-options)
+- [`customData: [String: Any]`](#custom-data)
 
 <a name="init"></a>
 
@@ -57,7 +57,7 @@ Getter for the `video` field.
 let video = CallOptions().video
 ```
 
-<a name="videoOptions"></a>
+<a name="video-options"></a>
 
 ## `videoOptions`
 
@@ -79,7 +79,7 @@ Getter for the `videoOptions` field.
 let videoOptions = CalllOptions().videoOptions
 ```
 
-<a name="recordingOptions"></a>
+<a name="recording-options"></a>
 
 ## `recordingOptions`
 
@@ -101,7 +101,7 @@ Getter for the `recordingOptions` field.
 let recordingOptions = CallOptions().recordingOptions
 ```
 
-<a name="customData"></a>
+<a name="custom-data"></a>
 
 ## `customData`
 

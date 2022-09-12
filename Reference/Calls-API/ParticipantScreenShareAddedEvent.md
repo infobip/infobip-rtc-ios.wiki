@@ -9,12 +9,13 @@
 
 ### Description
 
-Creates a new instance of `ParticipantScreenShareAddedEvent`.
+Creates a new instance of `ParticipantScreenShareAddedEvent` which contains data about the added remote screenshare video
+and which specific participant added it.
 
 ### Arguments
 
-- `participant`: [`Participant`](./Participant) - Represents the participant associated with this event.
-- `track`: [`VideoTrack`](./VideoTrack) - Represents the video track associated with this event.
+- `participant`: [`Participant`](./Participant) - Represents the participant that turned on their screenshare video.
+- `track`: [`VideoTrack`](./VideoTrack) - Represents the participant's screenshare video track that was added.
 
 ### Returns
 
@@ -26,7 +27,7 @@ Creates a new instance of `ParticipantScreenShareAddedEvent`.
 
 ## `participant: Participant`
 
-Represents the participant associated with this event.
+Represents the participant that turned on their screenshare video.
 
 \
 \
@@ -34,4 +35,4 @@ Represents the participant associated with this event.
 
 ## `track: VideoTrack`
 
-Returns the video track associated with this event.
+Represents the participant's screenshare video track that was added.

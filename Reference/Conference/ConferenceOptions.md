@@ -1,7 +1,7 @@
 - [`init(audio: Bool = true, video: Bool = false, _ videoOptions: VideoOptions = VideoOptions())`](#init)
 - [`audio: Bool`](#audio)
 - [`video: Bool`](#video)
-- [`videoOptions: VideoOptions`](#videoOptions)
+- [`videoOptions: VideoOptions`](#video-options)
 
 <a name="init"></a>
 
@@ -76,7 +76,7 @@ let conferenceOptions = ConferenceOptions(audio: false, video: true, VideoOption
 let video = conferenceOptions.video
 ```
 
-<a name="videoOptions"></a>
+<a name="video-options"></a>
 
 ## `videoOptions`
 
@@ -97,4 +97,4 @@ Getter for the `videoOptions` field.
 ```swift
 let conferenceOptions = ConferenceOptions(audio: false, video: true, VideoOptions(CameraOrientation.back))
 let videoOptions = conferenceOptions.videoOptions
-```¬
+```

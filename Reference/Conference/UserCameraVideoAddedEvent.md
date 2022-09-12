@@ -1,5 +1,5 @@
 - [`user: ConferenceUser`](#user)
-- [`videoTrack: VideoTrack`](#videoTrack)
+- [`videoTrack: VideoTrack`](#video-track)
 
 <a name="user"></a>
 
@@ -21,7 +21,7 @@ func onUserCameraVideoAdded(userCameraVideoAddedEvent: UserCameraVideoAddedEvent
 }
 ```
 
-<a name="videoTrack"></a>
+<a name="video-track"></a>
 
 ## `videoTrack`
 
@@ -31,7 +31,7 @@ Getter for the `videoTrack` field.
 
 ### Returns
 
-- `VideoTrack`: [`VideoTrack`](./VideoTrack) - Value of the `videoTrack` field representing user's camera video stream.
+- [`VideoTrack`](./VideoTrack) - Value of the `videoTrack` field representing user's camera video stream.
 
 ### Example
 

@@ -1,11 +1,11 @@
-- [`invalidToken`](#invalidToken)
-- [`expiredToken`](#expiredToken)
-- [`noInternetConnection`](#noInternetConnection)
-- [`callInProgress`](#callInProgress)
-- [`conferenceInProgress`](#conferenceInProgress)
-- [`missingMicrophonePermission`](#missingMicrophonePermission)
+- [`invalidToken`](#invalid-token)
+- [`expiredToken`](#expired-token)
+- [`noInternetConnection`](#no-internet-connection)
+- [`callInProgress`](#call-in-progress)
+- [`conferenceInProgress`](#conference-in-progress)
+- [`missingMicrophonePermission`](#missing-microphone-permission)
 
-<a name="invalidToken"></a>
+<a name="invalid-token"></a>
 
 ## `invalidToken`
 
@@ -13,7 +13,7 @@
 
 Thrown when the token used for joining a conference call is invalid or missing some mandatory fields.
 
-<a name="expiredToken"></a>
+<a name="expired-token"></a>
 
 ## `expiredToken`
 
@@ -21,7 +21,7 @@ Thrown when the token used for joining a conference call is invalid or missing s
 
 Thrown when the token used for joining a conference call has expired.
 
-<a name="noInternetConnection"></a>
+<a name="no-internet-connection"></a>
 
 ## `noInternetConnection`
 
@@ -29,7 +29,7 @@ Thrown when the token used for joining a conference call has expired.
 
 Thrown when the internet connection is not available.
 
-<a name="callInProgress"></a>
+<a name="call-in-progress"></a>
 
 ## `callInProgress`
 
@@ -37,7 +37,7 @@ Thrown when the internet connection is not available.
 
 Thrown when another call is already in progress.
 
-<a name="conferenceInProgress"></a>
+<a name="conference-in-progress"></a>
 
 ## `conferenceInProgress`
 
@@ -45,7 +45,7 @@ Thrown when another call is already in progress.
 
 Thrown when another conference call is already in progress.
 
-<a name="missingMicrophonePermission"></a>
+<a name="missing-microphone-permission"></a>
 
 ## `missingMicrophonePermission`
 

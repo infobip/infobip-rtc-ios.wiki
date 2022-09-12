@@ -1,22 +1,22 @@
 - [`id: String`](#id)
 - [`options: ConferenceOptions`](#options)
 - [`status: ConferenceStatus`](#status)
-- [`cameraOrientation() -> CameraOrientation`](#getCameraOrientation)
-- [`cameraOrientation(_ cameraOrientation: CameraOrientation, _ completionHandler: (VideoTrack?) -> Void)`](#setCameraOrientation)
-- [`cameraVideo(cameraVideo: Bool) -> Void`](#cameraVideo)
-- [`hasCameraVideo() -> Bool`](#hasCameraVideo)
-- [`hasScreenShare() -> Bool`](#hasScreenShare)
-- [`screenShare(screenShare: Bool) -> Void`](#screenShare)
+- [`cameraOrientation() -> CameraOrientation`](#get-camera-orientation)
+- [`cameraOrientation(_ cameraOrientation: CameraOrientation, _ completionHandler: (VideoTrack?) -> Void)`](#set-camera-orientation)
+- [`cameraVideo(cameraVideo: Bool) -> Void`](#camera-video)
+- [`hasCameraVideo() -> Bool`](#has-camera-video)
+- [`hasScreenShare() -> Bool`](#has-screen-share)
+- [`screenShare(screenShare: Bool) -> Void`](#screen-share)
 - [`leave()`](#leave)
 - [`mute(_ shouldMute: Bool)`](#mute)
 - [`muted() -> Bool`](#muted)
 - [`speakerphone(_ speakerphone: Bool)`](#speakerphone)
-- [`speakerphone() -> Bool`](#isSpeakerphone)
+- [`speakerphone() -> Bool`](#is-speakerphone)
 - [`users() -> [ConferenceUser]`](#users)
-- [`remoteVideos() -> [String:RemoteVideo]`](#remoteVideos)
-- [`startTime() -> Date?`](#startTime)
-- [`joinTime() -> Date?`](#joinTime)
-- [`endTime() -> Date?`](#endTime)
+- [`remoteVideos() -> [String:RemoteVideo]`](#remote-videos)
+- [`startTime() -> Date?`](#start-time)
+- [`joinTime() -> Date?`](#join-time)
+- [`endTime() -> Date?`](#end-time)
 
 <a name="id"></a>
 
@@ -77,7 +77,7 @@ Getter for the `status` field.
 let status = conference.status
 ```
 
-<a name="getCameraOrientation"></a>
+<a name="get-camera-orientation"></a>
 
 ## `cameraOrientation()`
 
@@ -100,7 +100,7 @@ let conference = InfobipRTC.getActiveConference()
 os_log("Camera facing mode: %s", conference.cameraOrientation().rawValue)
 ```
 
-<a name="setCameraOrientation"></a>
+<a name="set-camera-orientation"></a>
 
 ## `cameraOrientation(_ cameraOrientation, _ completionHandler)`
 
@@ -130,7 +130,7 @@ conference.cameraOrientation(CameraOrientation.front) { localVideoTrack in
 }
 ```
 
-<a name="cameraVideo"></a>
+<a name="camera-video"></a>
 
 ## `cameraVideo(cameraVideo)`
 
@@ -154,7 +154,7 @@ let conference = InfobipRTC.getActiveConference()
 conference.cameraVideo(cameraVideo: true)
 ```
 
-<a name="hasCameraVideo"></a>
+<a name="has-camera-video"></a>
 
 ## `hasCameraVideo()`
 
@@ -178,7 +178,7 @@ let conference = InfobipRTC.getActiveConference()
 os_log("User has camera video: %@", conference.hasCameraVideo())
 ```
 
-<a name="hasScreenShare"></a>
+<a name="has-screen-share"></a>
 
 ## `hasScreenShare()`
 
@@ -202,7 +202,7 @@ let conference = InfobipRTC.getActiveConference()
 os_log("User has screen share video: %@", conference.hasScreenShare())
 ```
 
-<a name="screenShare"></a>
+<a name="screen-share"></a>
 
 ## `screenShare(screenShare)`
 
@@ -325,7 +325,7 @@ Controls whether the audio should be played on the speakerphone. Disabled by def
 conference.speakerphone(true)
 ```
 
-<a name="isSpeakerphone"></a>
+<a name="is-speakerphone"></a>
 
 ## `speakerphone()`
 
@@ -375,7 +375,7 @@ let conference = InfobipRTC.joinConference(conferenceRequest)
 os_log("Number of users in the conference is %d", conference.users().count)
 ```
 
-<a name="remoteVideos"></a>
+<a name="remote-videos"></a>
 
 ## `remoteVideos()`
 
@@ -399,7 +399,7 @@ let remoteVideos = conference.remoteVideos()
 os_log("Number of users with video in the conference is %d", remoteVideos.keys.count)
 ```
 
-<a name="startTime"></a>
+<a name="start-time"></a>
 
 ## `startTime()`
 
@@ -426,7 +426,7 @@ let conference = InfobipRTC.joinConference(conferenceRequest)
 os_log("Start time: %@", conference.startTime())
 ```
 
-<a name="joinTime"></a>
+<a name="join-time"></a>
 
 ## `joinTime()`
 
@@ -455,7 +455,7 @@ func onJoined(joinedEvent: JoinedEvent) {
 }
 ```
 
-<a name="endTime"></a>
+<a name="end-time"></a>
 
 ## `endTime()`
 

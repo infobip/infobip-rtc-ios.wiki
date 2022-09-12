@@ -8,11 +8,12 @@
 
 ### Description
 
-Creates a new instance of `ParticipantUndeafEvent`.
+Creates a new instance of `ParticipantUndeafEvent` which contains data describing which participant
+has been undeafened.
 
 ### Arguments
 
-- `participant`: [`Participant`](./Participant) - Represents the participant associated with this event.
+- `participant`: [`Participant`](./Participant) - Represents the participant that has been undeafened.
 
 ### Returns
 
@@ -24,4 +25,4 @@ Creates a new instance of `ParticipantUndeafEvent`.
 
 ## `participant: Participant`
 
-Represents the participant associated with this event.
+Represents the participant that has been undeafened.

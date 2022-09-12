@@ -1,20 +1,20 @@
-- [`onJoined(joinedEvent: JoinedEvent)`](#onJoined)
-- [`onLeft(leftEvent: LeftEvent)`](#onLeft)
-- [`onUserJoined(userJoinedEvent: UserJoinedEvent)`](#onUserJoined)
-- [`onUserLeft(userLeftEvent : UserLeftEvent)`](#onUserLeft)
-- [`onUserMuted(userMutedEvent : UserMutedEvent)`](#onUserMuted)
-- [`onUserUnmuted(userUnmutedEvent : UserUnmutedEvent)`](#onUserUnmuted)
-- [`onLocalCameraVideoAdded(localCameraVideoAddedEvent: LocalVideoAddedEvent)`](#onLocalCameraVideoAdded)
-- [`onLocalScreenShareAdded(localScreenShareAddedEvent: LocalVideoAddedEvent)`](#onLocalScreenShareAdded)
-- [`onLocalCameraVideoRemoved()`](#onLocalCameraVideoRemoved)
-- [`onLocalScreenShareRemoved()`](#onLocalScreenShareRemoved)
-- [`onUserCameraVideoAdded(userCameraVideoAddedEvent: UserCameraVideoAddedEvent)`](#onUserCameraVideoAdded)
-- [`onUserCameraVideoRemoved(userCameraVideoRemovedEvent: UserCameraVideoRemovedEvent)`](#onUserCameraVideoRemoved)
-- [`onUserScreenShareAdded(userScreenShareAddedEvent: UserScreenShareAddedEvent)`](#onUserScreenShareAdded)
-- [`onUserScreenShareRemoved(userScreenShareRemovedEvent: UserScreenShareRemovedEvent)`](#onUserScreenShareRemoved)
-- [`onError(errorEvent: ErrorEvent)`](#onError)
+- [`onJoined(joinedEvent: JoinedEvent)`](#on-joined)
+- [`onLeft(leftEvent: LeftEvent)`](#on-left)
+- [`onUserJoined(userJoinedEvent: UserJoinedEvent)`](#on-user-joined)
+- [`onUserLeft(userLeftEvent : UserLeftEvent)`](#on-user-left)
+- [`onUserMuted(userMutedEvent : UserMutedEvent)`](#on-user-muted)
+- [`onUserUnmuted(userUnmutedEvent : UserUnmutedEvent)`](#on-user-unmuted)
+- [`onLocalCameraVideoAdded(localCameraVideoAddedEvent: LocalVideoAddedEvent)`](#on-local-camera-video-added)
+- [`onLocalScreenShareAdded(localScreenShareAddedEvent: LocalVideoAddedEvent)`](#on-local-screen-share-added)
+- [`onLocalCameraVideoRemoved()`](#on-local-camera-video-removed)
+- [`onLocalScreenShareRemoved()`](#on-local-screen-share-removed)
+- [`onUserCameraVideoAdded(userCameraVideoAddedEvent: UserCameraVideoAddedEvent)`](#on-user-camera-video-added)
+- [`onUserCameraVideoRemoved(userCameraVideoRemovedEvent: UserCameraVideoRemovedEvent)`](#on-user-camera-video-removed)
+- [`onUserScreenShareAdded(userScreenShareAddedEvent: UserScreenShareAddedEvent)`](#on-user-screen-share-added)
+- [`onUserScreenShareRemoved(userScreenShareRemovedEvent: UserScreenShareRemovedEvent)`](#on-user-screen-share-removed)
+- [`onError(errorEvent: ErrorEvent)`](#on-error)
 
-<a name="onJoined"></a>
+<a name="on-joined"></a>
 
 ## `onJoined(joinedEvent)`
 
@@ -38,7 +38,7 @@ func onJoined(joinedEvent: JoinedEvent) {
 }
 ```
 
-<a name="onLeft"></a>
+<a name="on-left"></a>
 
 ## `onLeft(leftEvent)`
 
@@ -62,7 +62,7 @@ func onLeft(leftEvent: LeftEvent) {
 }
 ```
 
-<a name="onUserJoined"></a>
+<a name="on-user-joined"></a>
 
 ## `onUserJoined(userJoinedEvent)`
 
@@ -86,7 +86,7 @@ func onUserJoined(userJoinedEvent: UserJoinedEvent) {
 }
 ```
 
-<a name="onUserLeft"></a>
+<a name="on-user-left"></a>
 
 ## `onUserLeft(userLeftEvent)`
 
@@ -110,7 +110,7 @@ func onUserLeft(userLeftEvent: UserLeftEvent) {
 }
 ```
 
-<a name="onUserMuted"></a>
+<a name="on-user-muted"></a>
 
 ## `onUserMuted(userMutedEvent)`
 
@@ -134,7 +134,7 @@ func onUserMuted(userMutedEvent: UserMutedEvent) {
 }
 ```
 
-<a name="onUserUnmuted"></a>
+<a name="on-user-unmuted"></a>
 
 ## `onUserUnmuted(userUnmutedEvent)`
 
@@ -158,7 +158,7 @@ func onUserUnmuted(userUnmutedEvent: UserUnmutedEvent) {
 }
 ```
 
-<a name="onLocalCameraVideoAdded"></a>
+<a name="on-local-camera-video-added"></a>
 
 ## `onLocalCameraVideoAdded(localCameraVideoAddedEvent)`
 
@@ -183,7 +183,7 @@ func onLocalCameraVideoAdded(localCameraVideoAddedEvent: LocalVideoAddedEvent) {
 }
 ```
 
-<a name="onLocalScreenShareAdded"></a>
+<a name="on-local-screen-share-added"></a>
 
 ## `onLocalScreenShareAdded(localScreenShareAddedEvent)`
 
@@ -208,7 +208,7 @@ func onLocalScreenShareAdded(localScreenShareAddedEvent: LocalVideoAddedEvent) {
 }
 ```
 
-<a name="onLocalCameraVideoRemoved"></a>
+<a name="on-local-camera-video-removed"></a>
 
 ## `onLocalCameraVideoRemoved()`
 
@@ -232,7 +232,7 @@ func onLocalCameraVideoRemoved() {
 }
 ```
 
-<a name="onLocalScreenShareRemoved"></a>
+<a name="on-local-screen-share-removed"></a>
 
 ## `onLocalScreenShareRemoved()`
 
@@ -256,7 +256,7 @@ func onLocalScreenShareRemoved() {
 }
 ```
 
-<a name="onUserCameraVideoAdded"></a>
+<a name="on-user-camera-video-added"></a>
 
 ## `onUserCameraVideoAdded(userCameraVideoAddedEvent)`
 
@@ -281,7 +281,7 @@ func onUserCameraVideoAdded(userCameraVideoAddedEvent: UserCameraVideoAddedEvent
 }
 ```
 
-<a name="onUserCameraVideoRemoved"></a>
+<a name="on-user-camera-video-removed"></a>
 
 ## `onUserCameraVideoRemoved(userCameraVideoRemovedEvent)`
 
@@ -306,7 +306,7 @@ func onUserCameraVideoRemoved(userCameraVideoRemovedEvent: UserCameraVideoRemove
 }
 ```
 
-<a name="onUserScreenShareAdded"></a>
+<a name="on-user-screen-share-added"></a>
 
 ## `onUserScreenShareAdded(userScreenShareAddedEvent)`
 
@@ -331,7 +331,7 @@ func onUserScreenShareAdded(userScreenShareAddedEvent: UserScreenShareAddedEvent
 }
 ```
 
-<a name="onUserScreenShareRemoved"></a>
+<a name="on-user-screen-share-removed"></a>
 
 ## `onUserScreenShareRemoved(userScreenShareRemovedEvent)`
 
@@ -356,7 +356,7 @@ func onUserScreenShareRemoved(userScreenShareRemovedEvent: UserCameraVideoRemove
 }
 ```
 
-<a name="onError"></a>
+<a name="on-error"></a>
 
 ## `onError(errorEvent)`
 

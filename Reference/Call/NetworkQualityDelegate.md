@@ -1,7 +1,7 @@
-- [`onNetworkQualityChanged(_ networkQualityChangedEvent: NetworkQualityChangedEvent)`](#onNetworkQualityChangedEvent)
-- [`onRemoteNetworkQualityChanged(_ networkQualityChangedEvent: NetworkQualityChangedEvent)`](#onNetworkQualityChangedEvent)
+- [`onNetworkQualityChanged(_ networkQualityChangedEvent: NetworkQualityChangedEvent)`](#on-network-quality-changed-event)
+- [`onRemoteNetworkQualityChanged(_ networkQualityChangedEvent: NetworkQualityChangedEvent)`](#on-remote-network-quality-changed)
 
-<a name="onNetworkQualityChangedEvent"></a>
+<a name="on-network-quality-changed-event"></a>
 
 ## `onNetworkQualityChangedEvent(_ networkQualityChangedEvent)`
 
@@ -27,7 +27,7 @@ func onNetworkQualityChanged(_ networkQualityChangedEvent: NetworkQualityChanged
 }
 ```
 
-<a name="onRemoteNetworkQualityChanged"></a>
+<a name="on-remote-network-quality-changed"></a>
 
 ## `onRemoteNetworkQualityChanged(networkQualityChanged)`
 

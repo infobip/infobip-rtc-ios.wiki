@@ -1,7 +1,7 @@
-- [`localVideoTrack: VideoTrack?`](#localVideoTrack)
-- [`remoteVideoTrack: VideoTrack?`](#remoteVideoTrack)
+- [`localVideoTrack: VideoTrack?`](#local-video-track)
+- [`remoteVideoTrack: VideoTrack?`](#remote-video-track)
 
-<a name="localVideoTrack"></a>
+<a name="local-video-track"></a>
 
 ## `localVideoTrack`
 
@@ -11,7 +11,7 @@ Getter for the `localVideoTrack` field.
 
 ### Returns
 
-- `VideoTrack?`: [`VideoTrack`](./VideoTrack) - Value of the `localVideoTrack` field representing local video
+- [`VideoTrack?`](./VideoTrack) - Value of the `localVideoTrack` field representing local video
   stream. `nil` if there is no local video.
 
 ### Example
@@ -27,7 +27,7 @@ func onUpdated(_ callUpdatedEvent: CallUpdatedEvent) {
 }
 ```
 
-<a name="remoteRTCVideoTrack"></a>
+<a name="remote-video-track"></a>
 
 ## `remoteVideoTrack`
 
@@ -37,7 +37,7 @@ Getter for the `remoteVideoTrack` field.
 
 ### Returns
 
-- `VideoTrack?`: [`VideoTrack`](./VideoTrack) - Value of the `remoteVideoTrack` field representing remote video
+- [`VideoTrack?`](./VideoTrack) - Value of the `remoteVideoTrack` field representing remote video
   stream. `nil` if there is no remote video.
 
 ### Example

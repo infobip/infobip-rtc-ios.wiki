@@ -8,11 +8,12 @@
 
 ### Description
 
-Creates a new instance of `CameraVideoUpdatedEvent`.
+Creates a new instance of `CameraVideoUpdatedEvent` which contains the updated local camera
+RTC video track.
 
 ### Arguments
 
-- `track`: [`VideoTrack`](./VideoTrack) - Represents the video track associated with this event.
+- `track`: [`VideoTrack`](./VideoTrack) - Represents the updated local camera video track.
 
 ### Returns
 
@@ -24,4 +25,4 @@ Creates a new instance of `CameraVideoUpdatedEvent`.
 
 ## `track: VideoTrack`
 
-Returns the video track associated with this event.
+Represents the updated local camera video track.

@@ -1,5 +1,5 @@
 - [`identity: String`](#identity)
-- [`displayName: String?`](#displayName)
+- [`displayName: String?`](#display-name)
 - [`muted: Bool`](#muted)
 
 <a name="identity"></a>
@@ -22,7 +22,7 @@ let user = conference.users()[0]
 let identity = user.identity
 ```
 
-<a name="displayName"></a>
+<a name="display-name"></a>
 
 ## `displayName`
 

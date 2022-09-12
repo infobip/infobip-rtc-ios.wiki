@@ -8,11 +8,12 @@
 
 ### Description
 
-Creates a new instance of `ParticipantUnmutedEvent`.
+Creates a new instance of `ParticipantUnmutedEvent` which contains data describing which participant
+has been unmuted.
 
 ### Arguments
 
-- `participant`: [`Participant`](./Participant) - Represents the participant associated with this event.
+- `participant`: [`Participant`](./Participant) - Represents the participant that has been unmuted.
 
 ### Returns
 
@@ -24,4 +25,4 @@ Creates a new instance of `ParticipantUnmutedEvent`.
 
 ## `participant: Participant`
 
-Represents the participant associated with this event.
+Represents the participant that has been unmuted.

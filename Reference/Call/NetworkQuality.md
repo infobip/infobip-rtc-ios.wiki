@@ -3,8 +3,8 @@
 - [`FAIR`](#fair)
 - [`GOOD`](#good)
 - [`EXCELLENT`](#excellent)
-- [`getScore(): Int`](#getScore)
-- [`getName(): String`](#getName)
+- [`getScore(): Int`](#get-score)
+- [`getName(): String`](#get-name)
 
 <a name="bad"></a>
 
@@ -46,7 +46,7 @@ The score value of this enum member is 4.
 
 The highest value network quality can have. The score value of this enum member is 5.
 
-<a name="getScore"></a>
+<a name="get-score"></a>
 
 ## `getScore()`
 
@@ -69,11 +69,11 @@ var networkQuality: NetworkQuality = .GOOD
 os_log("Network quality score: %d", networkQuality.getScore())
 ```
 
-<a name="getName"></a>
+<a name="get-name"></a>
 
 ## `getName()`
 
-## Description
+### Description
 
 Returns name of enum member as [`String`](https://developer.apple.com/documentation/swift/string) with possible values:
 

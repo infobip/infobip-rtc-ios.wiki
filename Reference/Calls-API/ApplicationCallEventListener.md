@@ -35,7 +35,8 @@ Method that is triggered when a call is ringing
 
 ### Arguments
 
-- `callRingingEvent`: [`CallRingingEvent`](./CallRingingEvent) - Event instance with all relevant data.
+- `callRingingEvent`: [`CallRingingEvent`](./CallRingingEvent) - Event instance which is used when a call is ringing.
+Does not contain any additional data.
 
 ### Returns
 
@@ -52,7 +53,8 @@ Method that is triggered when there is media to be played before establishing a 
 
 ### Arguments
 
-- `callEarlyMediaEvent`: [`CallEarlyMediaEvent`](./CallEarlyMediaEvent) - Event instance with all relevant data.
+- `callEarlyMediaEvent`: [`CallEarlyMediaEvent`](./CallEarlyMediaEvent) - Event instance which is used when there is media
+to be played before establishing a call. Does not contain any additional data.
 
 ### Returns
 
@@ -69,7 +71,8 @@ Method that is triggered when a call is established.
 
 ### Arguments
 
-- `callEstablishedEvent`: [`CallEstablishedEvent`](./CallEstablishedEvent) - Event instance with all relevant data.
+- `callEstablishedEvent`: [`CallEstablishedEvent`](./CallEstablishedEvent) - Event instance which contains data relevant to
+establishing a call. Contains local and remote RTC video track data.
 
 ### Returns
 
@@ -87,7 +90,8 @@ This covers both normal hang up and when a call has been hung up because of an e
 
 ### Arguments
 
-- `callHangupEvent`: [`CallHangupEvent`](./CallHangupEvent) - Event instance with all relevant data.
+- `callHangupEvent`: [`CallHangupEvent`](./CallHangupEvent) - Event instance which contains data relevant to the hangup.
+Contains data about the hangup error code, which informs if the call ended without an error or with a certain error (depending on the code).
 
 ### Returns
 
@@ -104,7 +108,8 @@ Method that is triggered when a call has encountered an error which does not han
 
 ### Arguments
 
-- `errorEvent`: [`ErrorEvent`](./ErrorEvent) - Event instance with all relevant data.
+- `errorEvent`: [`ErrorEvent`](./ErrorEvent) - Event instance which contains data relevant to the error.
+Contains data about the error code.
 
 ### Returns
 
@@ -121,7 +126,7 @@ Method that is triggered when camera video has been added locally on a call.
 
 ### Arguments
 
-- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event instance with all relevant data.
+- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event instance which contains the local camera RTC video track.
 
 ### Returns
 
@@ -138,7 +143,8 @@ Method that is triggered when camera video has been updated (in any way changed)
 
 ### Arguments
 
-- `cameraVideoUpdatedEvent`: [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent) - Event instance with all relevant data.
+- `cameraVideoUpdatedEvent`: [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent) - Event instance which contains the updated local camera
+RTC video track.
 
 ### Returns
 
@@ -172,7 +178,8 @@ Method that is triggered when screen sharing has been started locally on a call.
 
 ### Arguments
 
-- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event instance with all relevant data.
+- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event instance which contains the local screenshare
+RTC video track.
 
 ### Returns
 
@@ -206,7 +213,8 @@ Method that is triggered when the call has been added into a conference.
 
 ### Arguments
 
-- `conferenceJoinedEvent`: [`ConferenceJoinedEvent`](./ConferenceJoinedEvent) - Event instance with all relevant data.
+- `conferenceJoinedEvent`: [`ConferenceJoinedEvent`](./ConferenceJoinedEvent) - Event instance which contains data about the conference
+that has been joined. Contains data about the conference id, name, and the participants already inside the conference.
 
 ### Returns
 
@@ -223,7 +231,8 @@ Method that is triggered when the call has been removed from a conference.
 
 ### Arguments
 
-- `conferenceLeftEvent`: [`ConferenceLeftEvent`](./ConferenceLeftEvent) - Event instance with all relevant data.
+- `conferenceLeftEvent`: [`ConferenceLeftEvent`](./ConferenceLeftEvent) - Event instance which contains data about the manner in which
+the conference has been left. Contains data about the error code that the conference has been left with, be it no error or other.
 
 ### Returns
 
@@ -240,7 +249,8 @@ Method that is triggered when another participant is being added to the conferen
 
 ### Arguments
 
-- `participantJoiningEvent`: [`ParticipantJoiningEvent`](./ParticipantJoiningEvent) - Event instance with all relevant data.
+- `participantJoiningEvent`: [`ParticipantJoiningEvent`](./ParticipantJoiningEvent) - Event instance which contains data about the participant
+that is currently trying to join the conference.
 
 ### Returns
 
@@ -257,7 +267,8 @@ Method that is triggered when another participant has been added to the conferen
 
 ### Arguments
 
-- `participantJoinedEvent`: [`ParticipantJoinedEvent`](./ParticipantJoinedEvent) - Event instance with all relevant data.
+- `participantJoinedEvent`: [`ParticipantJoinedEvent`](./ParticipantJoinedEvent) - Event instance which contains data about the participant
+that has joined the conference.
 
 ### Returns
 
@@ -274,7 +285,8 @@ Method that is triggered when another participant has left the conference.
 
 ### Arguments
 
-- `participantLeftEvent`: [`ParticipantLeftEvent`](./ParticipantLeftEvent) - Event instance with all relevant data.
+- `participantLeftEvent`: [`ParticipantLeftEvent`](./ParticipantLeftEvent) - Event instance which contains data about the participant
+that has left the conference.
 
 ### Returns
 
@@ -292,7 +304,7 @@ Method that is triggered when another participant has added their camera video t
 ### Arguments
 
 - `participantCameraVideoAddedEvent`: [`ParticipantCameraVideoAddedEvent`](./ParticipantCameraVideoAddedEvent) -
-Event instance with all relevant data.
+Event instance which contains data about the added remote camera video and which specific participant added it.
 
 ### Returns
 
@@ -310,7 +322,7 @@ Method that is triggered when another participant has removed their camera video
 ### Arguments
 
 - `participantCameraVideoRemovedEvent`: [`ParticipantCameraVideoRemovedEvent`](./ParticipantCameraVideoRemovedEvent) -
-Event instance with all relevant data.
+Event instance which contains data describing which participant removed their camera video.
 
 ### Returns
 
@@ -328,7 +340,7 @@ Method that is triggered when another participant has shared their screen to the
 ### Arguments
 
 - `participantScreenShareAddedEvent`: [`ParticipantScreenShareAddedEvent`](./ParticipantScreenShareAddedEvent) -
-Event instance with all relevant data.
+Event instance which contains data about the added remote screenshare video and which specific participant added it.
 
 ### Returns
 
@@ -346,7 +358,7 @@ Method that is triggered when another participant has removed their shared scree
 ### Arguments
 
 - `participantScreenShareRemovedEvent`: [`ParticipantScreenShareRemovedEvent`](./ParticipantScreenShareRemovedEvent) -
-Event instance with all relevant data.
+Event instance which contains data describing which participant removed their screenshare video.
 
 ### Returns
 
@@ -363,7 +375,8 @@ Method that is triggered when another participant has been muted in the conferen
 
 ### Arguments
 
-- `participantMutedEvent`: [`ParticipantMutedEvent`](./ParticipantMutedEvent) - Event instance with all relevant data.
+- `participantMutedEvent`: [`ParticipantMutedEvent`](./ParticipantMutedEvent) - Event instance which contains data describing which participant
+has been muted.
 
 ### Returns
 
@@ -380,7 +393,8 @@ Method that is triggered when another participant has been unmuted in the confer
 
 ### Arguments
 
-- `participantUnmutedEvent`: [`ParticipantUnmutedEvent`](./ParticipantUnmutedEvent) - Event instance with all relevant data.
+- `participantUnmutedEvent`: [`ParticipantUnmutedEvent`](./ParticipantUnmutedEvent) - Event instance which contains data describing which participant
+has been unmuted.
 
 ### Returns
 
@@ -397,7 +411,8 @@ Method that is triggered when another participant has been deafened in the confe
 
 ### Arguments
 
-- `participantDeafEvent`: [`ParticipantDeafEvent`](./ParticipantDeafEvent) - Event instance with all relevant data.
+- `participantDeafEvent`: [`ParticipantDeafEvent`](./ParticipantDeafEvent) - Event instance which contains data describing which participant
+has been deafened.
 
 ### Returns
 
@@ -414,7 +429,8 @@ Method that is triggered when another participant has been undeafened in the con
 
 ### Arguments
 
-- `participantUndeafEvent`: [`ParticipantUndeafEvent`](./ParticipantUndeafEvent) - Event instance with all relevant data.
+- `participantUndeafEvent`: [`ParticipantUndeafEvent`](./ParticipantUndeafEvent) - Event instance which contains data describing which participant
+has been undeafened.
 
 ### Returns
 
@@ -431,7 +447,8 @@ Method that is triggered when another participant starts talking in the conferen
 
 ### Arguments
 
-- `participantStartedTalkingEvent`: [`ParticipantStartedTalkingEvent`](./ParticipantStartedTalkingEvent) - Event instance with all relevant data.
+- `participantStartedTalkingEvent`: [`ParticipantStartedTalkingEvent`](./ParticipantStartedTalkingEvent) - Event instance which contains data
+which participant has started talking.
 
 ### Returns
 
@@ -448,7 +465,8 @@ Method that is triggered when another participant stops talking in the conferenc
 
 ### Arguments
 
-- `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event instance with all relevant data.
+- `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event instance which contains data
+which participant has stopped talking.
 
 ### Returns
 

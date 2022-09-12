@@ -1,26 +1,26 @@
-- [`enablePushNotification(_ token: String, pushCredentials: PKPushCredentials, debug: Bool = false)`](#enablePushNotification)
-- [`enablePushNotification(_ token: String, pushCredentials: PKPushCredentials, debug: Bool = false, _ completionHandler: (EnablePushNotificationResult) -> Void)`](#enablePushNotificationWithCallback)
-- [`enablePushNotification(_ token: String, deviceToken: String, debug: Bool = false)`](#enablePushNotificationWithDeviceToken)
-- [`disablePushNotification(_ token: String)`](#disablePushNotification)
+- [`enablePushNotification(_ token: String, pushCredentials: PKPushCredentials, debug: Bool = false)`](#enable-push-notification)
+- [`enablePushNotification(_ token: String, pushCredentials: PKPushCredentials, debug: Bool = false, _ completionHandler: (EnablePushNotificationResult) -> Void)`](#enable-push-notification-with-callback)
+- [`enablePushNotification(_ token: String, deviceToken: String, debug: Bool = false)`](#enable-push-notification-with-device-token)
+- [`disablePushNotification(_ token: String)`](#disable-push-notification)
 - [`call(_ callRequest: CallRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#call)
-- [`callPhoneNumber(_ callRequest: CallRequest, _ callPhoneNumberOptions: CallPhoneNumberOptions = CallPhoneNumberOptions()) throws -> OutgoingCall`](#callPhoneNumber)
-- [`callSIP(_ callRequest: CallRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#callSIP)
-- [`callDynamicDestination(_ callDynamicDestinationRequest: CallDynamicDestinationRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#callDynamicDestination) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15"/>
-- [`callConversations(_ callConversationsRequest: CallConversationsRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#callConversations)
-- [`getActiveCall() -> Call?`](#getActiveCall)
-- [`getActiveConference() -> Conference?`](#getActiveConference)
-- [`isIncomingCall(_ payload: PKPushPayload) -> Bool`](#isIncomingCall)
-- [`isIncomingCall(payload: [AnyHashable: Any]) -> Bool`](#isIncomingCallWithDictionary)
-- [`handleIncomingCall(_ payload: PKPushPayload) -> IncomingCall?`](#handleIncomingCall)
-- [`handleIncomingCall(payload: [AnyHashable: Any]) -> IncomingCall?`](#handleIncomingCallWithDictionary)
-- [`joinConference(_ conferenceRequest: ConferenceRequest) throws -> Conference`](#joinConference) <img src="https://img.shields.io/badge/-Early_access-yellow" height="15" />
+- [`callPhoneNumber(_ callRequest: CallRequest, _ callPhoneNumberOptions: CallPhoneNumberOptions = CallPhoneNumberOptions()) throws -> OutgoingCall`](#call-phone-number)
+- [`callSIP(_ callRequest: CallRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#call-sip)
+- [`callDynamicDestination(_ callDynamicDestinationRequest: CallDynamicDestinationRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#call-dynamic-destination) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15"/>
+- [`callConversations(_ callConversationsRequest: CallConversationsRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#call-conversations)
+- [`getActiveCall() -> Call?`](#get-active-call)
+- [`getActiveConference() -> Conference?`](#get-active-conference)
+- [`isIncomingCall(_ payload: PKPushPayload) -> Bool`](#is-incoming-call)
+- [`isIncomingCall(payload: [AnyHashable: Any]) -> Bool`](#is-incoming-call-with-dictionary)
+- [`handleIncomingCall(_ payload: PKPushPayload) -> IncomingCall?`](#handle-incoming-call)
+- [`handleIncomingCall(payload: [AnyHashable: Any]) -> IncomingCall?`](#handle-incoming-call-with-dictionary)
+- [`joinConference(_ conferenceRequest: ConferenceRequest) throws -> Conference`](#join-conference) <img src="https://img.shields.io/badge/-Early_access-yellow" height="15" />
 
 #### Calls API:
 
 - [`callApplication(_ callApplicationRequest: CallApplicationRequest, _ callOptions: CallOptions = CallOptions()) throws -> ApplicationCall`](#call-application) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [`getActiveApplicationCall() -> ApplicationCall?`](#get-active-application-call) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 
-<a name="enablePushNotification"></a>
+<a name="enable-push-notification"></a>
 
 ## `enablePushNotification(_ token, pushCredentials, debug)`
 
@@ -61,7 +61,7 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
 }
 ```
 
-<a name="enablePushNotificationWithCallback"></a>
+<a name="enable-push-notification-with-callback"></a>
 
 ## `enablePushNotification(_ token, pushCredentials, debug, _ completionHandler)`
 
@@ -104,7 +104,7 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
 }
 ```
 
-<a name="enablePushNotificationWithDeviceToken"></a>
+<a name="enable-push-notification-with-device-token"></a>
 
 ## `enablePushNotification(_ token, deviceToken, debug)`
 
@@ -146,7 +146,7 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
 }
 ```
 
-<a name="disablePushNotification"></a>
+<a name="disable-push-notification"></a>
 
 ## `disablePushNotification(_ token)`
 
@@ -221,7 +221,7 @@ let callOptions = CallOptions(video: true, recordingOptions: recordingOptions)
 let call = InfobipRTC.call(callRequest, callOptions)
 ```
 
-<a name="callPhoneNumber"></a>
+<a name="call-phone-number"></a>
 
 ## `callPhoneNumber(_ callRequest, _ callPhoneNumberOptions)`
 
@@ -265,7 +265,7 @@ let callPhoneNumberOptions = CallPhoneNumberOptions(from: "33755531044", recordi
 let call = InfobipRTC.call(callRequest, callPhoneNumberOptions)
 ```
 
-<a name="callSIP"></a>
+<a name="call-sip"></a>
 
 ## `callSIP(_ callRequest, _ callOptions)`
 
@@ -307,7 +307,7 @@ let callOptions = CallOptions(recordingOptions: recordingOptions)
 let call = InfobipRTC.callSIP(callRequest, callOptions)
 ```
 
-<a name="callDynamicDestination"></a>
+<a name="call-dynamic-destination"></a>
 
 ## `callDynamicDestination(_ callDynamicDestinationRequest, _ callOptions)` <img src="https://img.shields.io/badge/-Deprecated-lightgrey" />
 
@@ -383,7 +383,7 @@ let callDynamicDestinationRequest = CallDynamicDestinationRequest(token, self)
 let call = InfobipRTC.callDynamicDestination(callDynamicDestinationRequest)
 ```
 
-<a name="callConversations"></a>
+<a name="call-conversations"></a>
 
 ## `callConversations(_ callConversationsRequest, _ callOptions)`
 
@@ -425,7 +425,7 @@ let callOptions = CallOptions(video: true, recordingOptions: recordingOptions)
 let call = InfobipRTC.call(callConversationsRequest, callOptions)
 ```
 
-<a name="getActiveCall"></a>
+<a name="get-active-call"></a>
 
 ## `getActiveCall()`
 
@@ -449,7 +449,7 @@ if let activeCall = InfobipRTC.getActiveCall() {
 }
 ```
 
-<a name="getActiveConference"></a>
+<a name="get-active-conference"></a>
 
 ## `getActiveConference()`
 
@@ -473,7 +473,7 @@ if let activeConference = InfobipRTC.getActiveConference() {
 }
 ```
 
-<a name="isIncomingCall"></a>
+<a name="is-incoming-call"></a>
 
 ## `isIncomingCall(_ payload)`
 
@@ -501,7 +501,7 @@ func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload
 }
 ```
 
-<a name="isIncomingCallWithDictionary"></a>
+<a name="is-incoming-call-with-dictionary"></a>
 
 ## `isIncomingCall(payload)`
 
@@ -530,7 +530,7 @@ func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload
 }
 ```
 
-<a name="handleIncomingCall"></a>
+<a name="handle-incoming-call"></a>
 
 ## `handleIncomingCall(_ payload)`
 
@@ -560,7 +560,7 @@ func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload
 }
 ```
 
-<a name="handleIncomingCallWithDictionary"></a>
+<a name="handle-incoming-call-with-dictionary"></a>
 
 ## `handleIncomingCall(payload)`
 
@@ -591,7 +591,7 @@ func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload
 }
 ```
 
-<a name="joinConference"></a>
+<a name="join-conference"></a>
 
 ## `joinConference(_ conferenceRequest)` <img src="https://img.shields.io/badge/-Early_access-yellow" />
 

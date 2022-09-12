@@ -1,6 +1,6 @@
-- [`networkQuality: NetworkQuality`](#networkQuality)
+- [`networkQuality: NetworkQuality`](#network-quality)
 
-<a name="networkQuality"></a>
+<a name="network-quality"></a>
 
 ## `networkQuality`
 

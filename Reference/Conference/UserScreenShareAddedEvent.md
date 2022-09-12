@@ -1,5 +1,5 @@
 - [`user: ConferenceUser`](#user)
-- [`videoTrack: VideoTrack`](#videoTrack)
+- [`videoTrack: VideoTrack`](#video-track)
 
 <a name="user"></a>
 
@@ -22,7 +22,7 @@ func onUserScreenShareAdded(userScreenShareAddedEvent: UserScreenShareAddedEvent
 }
 ```
 
-<a name="videoTrack"></a>
+<a name="video-track"></a>
 
 ## `videoTrack`
 
@@ -32,7 +32,7 @@ Getter for the `videoTrack` field.
 
 ### Returns
 
-- `VideoTrack`: [`VideoTrack`](./VideoTrack) - Value of the `videoTrack` field representing the user's screen share
+- [`VideoTrack`](./VideoTrack) - Value of the `videoTrack` field representing the user's screen share
   video stream.
 
 ### Example

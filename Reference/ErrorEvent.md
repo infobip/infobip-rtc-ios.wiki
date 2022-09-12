@@ -1,6 +1,6 @@
-- [`errorCode: ErrorCode`](#errorCode)
+- [`errorCode: ErrorCode`](#error-code)
 
-<a name="errorCode"></a>
+<a name="error-code"></a>
 
 ## `errorCode`
 
@@ -12,6 +12,8 @@ Getter for the `errorCode` field.
 
 - [`ErrorCode`](./ErrorCode) - Value of the `errorCode` field that contains the reason why some action during the
   conference call failed with an error.
+
+### Example
 
 ```swift
 func onError(errorEvent: ErrorEvent) {

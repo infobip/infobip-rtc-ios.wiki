@@ -1,11 +1,11 @@
-- [`onRinging(_ callRingingEvent: CallRingingEvent)`](#onRinging)
-- [`onEarlyMedia(_ callEarlyMediaEvent: CallEarlyMediaEvent)`](#onEarlyMedia)
-- [`onEstablished(_ callEstablishedEvent: CallEstablishedEvent)`](#onEstablished)
-- [`onUpdated(_ callUpdatedEvent: CallUpdatedEvent)`](#onUpdated)
-- [`onHangup(_ callHangupEvent: CallHangupEvent)`](#onHangup)
-- [`onError(_ callErrorEvent: CallErrorEvent)`](#onError)
+- [`onRinging(_ callRingingEvent: CallRingingEvent)`](#on-ringing)
+- [`onEarlyMedia(_ callEarlyMediaEvent: CallEarlyMediaEvent)`](#on-early-media)
+- [`onEstablished(_ callEstablishedEvent: CallEstablishedEvent)`](#on-established)
+- [`onUpdated(_ callUpdatedEvent: CallUpdatedEvent)`](#on-updated)
+- [`onHangup(_ callHangupEvent: CallHangupEvent)`](#on-hangup)
+- [`onError(_ callErrorEvent: CallErrorEvent)`](#on-error)
 
-<a name="onRinging"></a>
+<a name="on-ringing"></a>
 
 ## `onRinging(_ callRingingEvent)`
 
@@ -29,7 +29,7 @@ func onRinging(_ callRingingEvent: CallRingingEvent) {
 }
 ```
 
-<a name="onEarlyMedia"></a>
+<a name="on-early-media"></a>
 
 ## `onEarlyMedia(_ callEarlyMediaEvent)`
 
@@ -54,7 +54,7 @@ func onEarlyMedia(_ callEarlyMediaEvent: CallEarlyMediaEvent) {
 }
 ```
 
-<a name="onEstablished"></a>
+<a name="on-established"></a>
 
 ## `onEstablished(_ callEstablishedEvent)`
 
@@ -78,7 +78,7 @@ func onEstablished(_ callEstablishedEvent: CallEstablishedEvent) {
 }
 ```
 
-<a name="onUpdated"></a>
+<a name="on-updated"></a>
 
 ## `onUpdated(_ callUpdatedEvent)`
 
@@ -102,7 +102,7 @@ func onUpdated(_ callUpdatedEvent: CallUpdatedEvent) {
 }
 ```
 
-<a name="onHangup"></a>
+<a name="on-hangup"></a>
 
 ## `onHangup(_ callHangupEvent)`
 
@@ -126,7 +126,7 @@ func onHangup(_ callHangupEvent: CallHangupEvent) {
 }
 ```
 
-<a name="onError"></a>
+<a name="on-error"></a>
 
 ## `onError(_ callErrorEvent)`
 

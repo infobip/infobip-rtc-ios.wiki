@@ -1,5 +1,5 @@
 - [`camera: VideoTrack?`](#camera)
-- [`screenShare: VideoTrack?`](#screenShare)
+- [`screenShare: VideoTrack?`](#screen-share)
 
 <a name="camera"></a>
 
@@ -11,7 +11,7 @@ Getter for the `camera` field.
 
 ### Returns
 
-- `VideoTrack?`: [`VideoTrack`](./VideoTrack) - Value of the `camera` field representing camera video stream. `nil` if
+- [`VideoTrack?`](./VideoTrack) - Value of the `camera` field representing camera video stream. `nil` if
   there is no camera video.
 
 ### Example
@@ -24,7 +24,7 @@ if let cameraVideoTrack = remoteVideo.camera, let remoteView = self.remoteView {
 }
 ```
 
-<a name="screenShare"></a>
+<a name="screen-share"></a>
 
 ## `screenShare`
 
@@ -34,7 +34,7 @@ Getter for the `screenShare` field.
 
 ### Returns
 
-- `VideoTrack?`: [`VideoTrack`](./VideoTrack) - Value of the `screenShare` field representing screen share video
+- [`VideoTrack?`](./VideoTrack) - Value of the `screenShare` field representing screen share video
   stream. `nil` if there is no screen share video.
 
 ### Example

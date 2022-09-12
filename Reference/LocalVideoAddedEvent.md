@@ -1,6 +1,6 @@
-- [`localVideoTrack: VideoTrack`](#localVideoTrack)
+- [`localVideoTrack: VideoTrack`](#local-video-track)
 
-<a name="localVideoTrack"></a>
+<a name="local-video-track"></a>
 
 ## `localVideoTrack`
 
@@ -10,7 +10,7 @@ Getter for the `localVideoTrack` field.
 
 ### Returns
 
-- `VideoTrack`: [`VideoTrack`](./VideoTrack) - Value of the `localVideoTrack` field representing local camera or screen
+- [`VideoTrack`](./VideoTrack) - Value of the `localVideoTrack` field representing local camera or screen
   share video stream.
 
 ### Example

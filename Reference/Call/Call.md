@@ -1,31 +1,31 @@
 - [`delegate: CallDelegate?`](#delegate)
-- [`networkQualityDelegate: NetworkQualityDelegate?`](#networkQualityDelegate)
+- [`networkQualityDelegate: NetworkQualityDelegate?`](#network-quality-delegate)
 - [`status: CallStatus`](#status)
 - [`options: CallOptions`](#options)
 - [`id() -> String`](#id)
 - [`source() -> RTCUser`](#source)
 - [`destination() -> RTCUser`](#destination)
-- [`correlationId() -> String`](#correlationId)
-- [`startTime() -> Date?`](#startTime)
-- [`establishTime() -> Date?`](#establishTime)
-- [`endTime() -> Date?`](#endTime)
+- [`correlationId() -> String`](#correlation-id)
+- [`startTime() -> Date?`](#start-time)
+- [`establishTime() -> Date?`](#establish-time)
+- [`endTime() -> Date?`](#end-time)
 - [`duration() -> Int`](#duration)
 - [`mute(_ shouldMute: Bool)`](#mute)
 - [`muted() -> Bool`](#muted)
 - [`sspeakerphone(_ speakerphone: Bool)`](#speakerphone)
-- [`speakerphone() -> Bool`](#isSpeakerphone)
-- [`sendDTMF(_ dtmf: String) throws -> Void`](#sendDTMF)
-- [`hasLocalVideo() -> Bool`](#hasLocalVideo)
-- [`hasRemoteVideo() -> Bool`](#hasRemoteVideo)
-- [`localVideoTrack() -> VideoTrack?`](#localVideoTrack)
-- [`remoteVideoTrack() -> VideoTrack?`](#remoteVideoTrack)
-- [`localVideo(localVideo: Bool) -> Void`](#localVideo)
-- [`screenShare(screenShare: Bool) -> Void`](#screenShare)
-- [`hasScreenShare() -> Bool`](#hasScreenShare)
+- [`speakerphone() -> Bool`](#is-speakerphone)
+- [`sendDTMF(_ dtmf: String) throws -> Void`](#send-dtmf)
+- [`hasLocalVideo() -> Bool`](#has-local-video)
+- [`hasRemoteVideo() -> Bool`](#has-remote-video)
+- [`localVideoTrack() -> VideoTrack?`](#local-video-track)
+- [`remoteVideoTrack() -> VideoTrack?`](#remote-video-track)
+- [`localVideo(localVideo: Bool) -> Void`](#local-video)
+- [`screenShare(screenShare: Bool) -> Void`](#screen-share)
+- [`hasScreenShare() -> Bool`](#has-screen-share)
 - [`hangup()`](#hangup)
-- [`cameraOrientation(_ cameraOrientation: CameraOrientation, _ completionHandler: (VideoTrack?) -> Void)`](#setCameraOrientation)
-- [`cameraOrientation() -> CameraOrientation`](#getCameraOrientation)
-- [`recordingOptions() -> RecordingOptions`](#recordingOptions)
+- [`cameraOrientation(_ cameraOrientation: CameraOrientation, _ completionHandler: (VideoTrack?) -> Void)`](#set-camera-orientation)
+- [`cameraOrientation() -> CameraOrientation`](#get-camera-orientation)
+- [`recordingOptions() -> RecordingOptions`](#recording-options)
 
 <a name="delegate"></a>
 
@@ -42,7 +42,7 @@ let call = InfobipRTC.getActiveCall()
 call.delegate = self
 ```
 
-<a name="networkQualityDelegate"></a>
+<a name="network-quality-delegate"></a>
 
 ## `networkQualityDelegate`
 
@@ -120,7 +120,7 @@ os_log("Call ID: %s", call.id())
 
 <a name="source"></a>
 
-## `source`
+## `source()`
 
 ### Description
 
@@ -142,7 +142,7 @@ let source = outgoingCall.source()
 
 <a name="destination"></a>
 
-## `destination`
+## `destination()`
 
 ### Description
 
@@ -162,7 +162,7 @@ Returns the user who was called.
 let destination = outgoingCall.destination()
 ```
 
-<a name="correlationId"></a>
+<a name="correlation-id"></a>
 
 ## `correlationId()`
 
@@ -186,7 +186,7 @@ let call = infobipRTC.call(CallRequest(token, destination: "alice", callDelegate
 os_log("CorrelationId ID: %s", call.correlationId())
 ```
 
-<a name="startTime"></a>
+<a name="start-time"></a>
 
 ## `startTime()`
 
@@ -211,7 +211,7 @@ let call = InfobipRTC.call(CallRequest(token, destination: "alice", callDelegate
 os_log("Start time: %@", call.startTime())
 ```
 
-<a name="establishTime"></a>
+<a name="establish-time"></a>
 
 ## `establishTime()`
 
@@ -239,7 +239,7 @@ func onEstablished(_ callEstablishedEvent: CallEstablishedEvent) {
 }
 ```
 
-<a name="endTime"></a>
+<a name="end-time"></a>
 
 ## `endTime()`
 
@@ -365,7 +365,7 @@ Controls whether the audio should be played on the speakerphone. Disabled by def
 call.speakerphone(true)
 ```
 
-<a name="isSpeakerphone"></a>
+<a name="is-speakerphone"></a>
 
 ## `speakerphone()`
 
@@ -390,7 +390,7 @@ let call = InfobipRTC.getActiveCall()
 call.speakerphone(!call.speakerphone())
 ```
 
-<a name="sendDTMF"></a>
+<a name="send-dtmf"></a>
 
 ## `sendDTMF(_ dtmf)`
 
@@ -419,7 +419,7 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 call.sendDTMF("9")
 ```
 
-<a name="hasLocalVideo"></a>
+<a name="has-local-video"></a>
 
 ## `hasLocalVideo()`
 
@@ -443,7 +443,7 @@ let call = InfobipRTC.getActiveCall()
 os_log("Call has local video: %@", call.hasLocalVideo())
 ```
 
-<a name="hasRemoteVideo"></a>
+<a name="has-remote-video"></a>
 
 ## `hasRemoteVideo()`
 
@@ -467,7 +467,7 @@ let call = InfobipRTC.getActiveCall()
 os_log("Call has remote video: %@", call.hasRemoteVideo())
 ```
 
-<a name="localVideoTrack"></a>
+<a name="local-video-track"></a>
 
 ## `localVideoTrack()`
 
@@ -494,7 +494,7 @@ if let localVideoTrack = call.localVideoTrack() {
 }
 ```
 
-<a name="remoteVideoTrack"></a>
+<a name="remote-video-track"></a>
 
 ## `remoteVideoTrack()`
 
@@ -521,7 +521,7 @@ if let remoteVideoTrack = call.remoteVideoTrack() {
 }
 ```
 
-<a name="localVideo"></a>
+<a name="local-video"></a>
 
 ## `localVideo(localVideo)`
 
@@ -545,7 +545,7 @@ let call = InfobipRTC.getActiveCall()
 call.localVideo(localVideo: true)
 ```
 
-<a name="screenShare"></a>
+<a name="screen-share"></a>
 
 ## `screenShare(screenShare)`
 
@@ -569,7 +569,7 @@ let call = InfobipRTC.getActiveCall()
 call.screenShare(screenShare: true)
 ```
 
-<a name="hasScreenShare"></a>
+<a name="has-screen-share"></a>
 
 ## `hasScreenShare()`
 
@@ -617,7 +617,7 @@ let call = InfobipRTC.call(CallRequest(token, destination: "alice", callDelegate
 call.hangup()
 ```
 
-<a name="setCameraOrientation"></a>
+<a name="set-camera-orientation"></a>
 
 ## `cameraOrientation(_ cameraOrientation, _ completionHandler)`
 
@@ -647,7 +647,7 @@ call.cameraOrientation(CameraOrientation.front) { localVideoTrack in
 }
 ```
 
-<a name="getCameraOrientation"></a>
+<a name="get-camera-orientation"></a>
 
 ## `cameraOrientation()`
 
@@ -670,7 +670,7 @@ let call = InfobipRTC.getActiveCall()
 os_log("Camera facing mode: %s", call.cameraOrientation().rawValue)
 ```
 
-<a name="recordingOptions"></a>
+<a name="recording-options"></a>
 
 ## `recordingOptions()`
 

@@ -30,7 +30,7 @@ Represents current call status.
 
 \
 \
-<a name="set-event-listener"></a>
+<a name="application-call-event-listener"></a>
 
 ## `applicationCallEventListener: ApplicationCallEventListener?`
 
@@ -366,7 +366,7 @@ applicationCall.speakerphone(!applicationCall.speakerphone())
 
 \
 \
-<a name="sendDTMF"></a>
+<a name="send-dtmf"></a>
 
 ## `sendDTMF(_ dtmf)`
 
@@ -377,9 +377,9 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 ### Arguments
 
 - `dtmf`: [`String`](https://developer.apple.com/documentation/swift/string) - One of the allowed DTMF characters:
-    - digits: `0` to `9`
-    - letters: `A` to `D`
-    - symbols: `*` and `#`
+  - digits: `0` to `9`
+  - letters: `A` to `D`
+  - symbols: `*` and `#`
 
 ### Returns
 

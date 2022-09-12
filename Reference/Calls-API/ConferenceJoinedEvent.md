@@ -10,13 +10,17 @@
 
 ### Description
 
-Creates a new instance of `ConferenceJoinedEvent`.
+Creates a new instance of `ConferenceJoinedEvent` which contains data about the conference that has been joined.
+Contains data about the conference id, name, and the participants already inside the conference.
 
 ### Arguments
 
-- `id`: [`String`](https://developer.apple.com/documentation/swift/string) - Represents the id associated with this event.
-- `name`: [`String`](https://developer.apple.com/documentation/swift/string) - Represents the name associated with this event.
-- `participants`: [`[Participant]`](./Participant) - Represents the list of participants associated with this event.
+- `id`: [`String`](https://developer.apple.com/documentation/swift/string) - Represents the id of the conference that was joined, for
+which this event has been received.
+- `name`: [`String`](https://developer.apple.com/documentation/swift/string) - Represents the name of the conference that has been
+joined, for which this event has been received.
+- `participants`: [`[Participant]`](./Participant) - Represents the list of participants already inside of the conference,
+for which this event has been received.
 
 ### Returns
 
@@ -28,7 +32,8 @@ Creates a new instance of `ConferenceJoinedEvent`.
 
 ## `id: String`
 
-Represents the id associated with this event.
+Represents the id of the conference that was joined, for
+which this event has been received.
 
 \
 \
@@ -36,7 +41,8 @@ Represents the id associated with this event.
 
 ## `name: String`
 
-Represents the name associated with this event.
+Represents the name of the conference that has been
+joined, for which this event has been received.
 
 \
 \
@@ -44,4 +50,5 @@ Represents the name associated with this event.
 
 ## `participants: [Participant]`
 
-Represents the list of participants associated with this event.
+Represents the list of participants already inside of the conference,
+for which this event has been received.

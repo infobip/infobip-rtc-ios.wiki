@@ -8,11 +8,12 @@
 
 ### Description
 
-Creates a new instance of `ConferenceLeftEvent`.
+Creates a new instance of `ConferenceLeftEvent` which contains data about the manner in which the conference has been left.
+Contains data about the error code that the conference has been left with, be it no error or other.
 
 ### Arguments
 
-- `errorCode`: [`ErrorCode`](./ErrorCode) - Represents the error code associated with this event.
+- `errorCode`: [`ErrorCode`](./ErrorCode) - Represents the error code that the conference was left with.
 
 ### Returns
 
@@ -25,13 +26,4 @@ Creates a new instance of `ConferenceLeftEvent`.
 
 ### Description
 
-Returns the error code associated with this event.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`ErrorCode`](./ErrorCode) - Value of the `errorCode` field containing the information about the status after leaving
-  the conference.
+Represents the error code that the conference was left with.

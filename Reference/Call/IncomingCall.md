@@ -1,5 +1,5 @@
 - [`accept()`](#accept)
-- [`accept(_ callOptions: CallOptions)`](#acceptWithOptions)
+- [`accept(_ callOptions: CallOptions)`](#accept-with-options)
 - [`decline()`](#decline)
 
 <a name="accept"></a>
@@ -25,7 +25,7 @@ Infobip WebRTC platform.
 incomingCall.accept()
 ```
 
-<a name="acceptWithOptions"></a>
+<a name="accept-with-options"></a>
 
 ## `accept(_ callOptions)`
 
@@ -40,7 +40,7 @@ after accept is processed by Infobip WebRTC platform.
 
 ### Returns
 
-`none`
+- `none`
 
 ### Example
 
