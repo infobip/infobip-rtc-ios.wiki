@@ -5,6 +5,7 @@
 - [`accept()`](#accept)
 - [`accept(_ callOptions: CallOptions)`](#accept-with-call-options)
 - [`decline()`](#decline)
+- [`decline(_ declineOptions: DeclineOptions)`](#decline-with-decline-options)
 
 \
 \
@@ -94,4 +95,27 @@ Declines incoming call.
 
 ```swift
 incomingApplicationCall.decline()
+```
+\
+\
+<a name="decline-with-decline-options"></a>
+
+## `decline(_ declineOptions: DeclineOptions)`
+
+### Description
+
+Declines an incoming call, with an option do decline it on all devices.
+
+### Arguments
+
+- `declineOptions`: [`DeclineOptions`](./DeclineOptions) - Optional additional option to decline an incoming call on all devices.
+
+### Returns
+
+- `none`
+
+### Example
+
+```swift
+incomingApplicationCall.decline(DeclineOptions(true))
 ```
