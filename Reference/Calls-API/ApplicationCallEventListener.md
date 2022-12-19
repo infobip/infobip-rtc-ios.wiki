@@ -108,8 +108,7 @@ Method that is triggered when a call has encountered an error which does not han
 
 ### Arguments
 
-- `errorEvent`: [`ErrorEvent`](./ErrorEvent) - Event instance which contains data relevant to the error.
-Contains data about the error code.
+- `error`: [`ErrorEvent`](./ErrorEvent) - Event instance which contains data relevant to the error.
 
 ### Returns
 
