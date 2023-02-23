@@ -17,8 +17,9 @@ Getter for the `camera` field.
 ### Example
 
 ```swift
-let conference = InfobipRTC.getActiveConference()
-let remoteVideo = conference.remoteVideos().values.first
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let roomCall = infobipRTC.getActiveRoomCall()
+let remoteVideo = roomCall.remoteVideos().values.first
 if let cameraVideoTrack = remoteVideo.camera, let remoteView = self.remoteView {
   cameraVideoTrack.addRenderer(remoteView)
 }
@@ -40,8 +41,9 @@ Getter for the `screenShare` field.
 ### Example
 
 ```swift
-let conference = InfobipRTC.getActiveConference()
-let remoteVideo = conference.remoteVideos().values.first
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let roomCall = infobipRTC.getActiveRoomCall()
+let remoteVideo = roomCall.remoteVideos().values.first
 if let screenShareVideoTrack = remoteVideo.screenShare, let remoteView = self.remoteView {
   screenShareVideoTrack.addRenderer(remoteView)
 }¬

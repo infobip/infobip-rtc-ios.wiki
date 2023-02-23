@@ -1,0 +1,497 @@
+- [`onRinging(_ callRingingEvent: CallRingingEvent)`](#on-ringing)
+- [`onEarlyMedia(_ callEarlyMediaEvent: CallEarlyMediaEvent)`](#on-early-media)
+- [`onEstablished(_ callEstablishedEvent: CallEstablishedEvent)`](#on-established)
+- [`onHangup(_ callHangupEvent: CallHangupEvent)`](#on-hangup)
+- [`onError(_ errorEvent: ErrorEvent)`](#on-error)
+- [`onCameraVideoAdded(_ cameraVideoAddedEvent: CameraVideoAddedEvent)`](#on-camera-video-added)
+- [`onCameraVideoUpdated(_ cameraVideoUpdatedEvent: CameraVideoUpdatedEvent)`](#on-camera-video-updated)
+- [`onCameraVideoRemoved()`](#on-camera-video-removed)
+- [`onScreenShareAdded(_ screenShareAddedEvent: ScreenShareAddedEvent)`](#on-screen-share-added)
+- [`onScreenShareRemoved()`](#on-screen-share-removed)
+- [`onConferenceJoined(_ conferenceJoinedEvent: ConferenceJoinedEvent)`](#on-conference-joined)
+- [`onConferenceLeft(_ conferenceLeftEvent: ConferenceLeftEvent)`](#on-conference-left)
+- [`onParticipantJoining(_ participantJoiningEvent: ParticipantJoiningEvent)`](#on-participant-joining)
+- [`onParticipantJoined(_ participantJoinedEvent: ParticipantJoinedEvent)`](#on-participant-joined)
+- [`onParticipantLeft(_ participantLeftEvent : ParticipantLeftEvent)`](#on-participant-left)
+- [`onParticipantCameraVideoAdded(_ participantCameraVideoAddedEvent: ParticipantCameraVideoAddedEvent)`](#on-participant-camera-video-added)
+- [`onParticipantCameraVideoRemoved(_ participantCameraVideoRemovedEvent: ParticipantCameraVideoRemovedEvent)`](#on-participant-camera-video-removed)
+- [`onParticipantScreenShareAdded(_ participantScreenShareAddedEvent: ParticipantScreenShareAddedEvent)`](#on-participant-screen-share-added)
+- [`onParticipantScreenShareRemoved(_ participantScreenShareRemovedEvent: ParticipantScreenShareRemovedEvent)`](#on-participant-screen-share-removed)
+- [`onParticipantMuted(_ participantMutedEvent: ParticipantMutedEvent)`](#on-participant-muted)
+- [`onParticipantUnmuted(_ participantUnmutedEvent: ParticipantUnmutedEvent)`](#on-participant-unmuted)
+- [`onParticipantDeaf(_ participantDeafEvent: ParticipantDeafEvent)`](#on-participant-deaf)
+- [`onParticipantUndeaf(_ participantUndeafEvent: ParticipantUndeafEvent)`](#on-participant-undeaf)
+- [`onParticipantStartedTalking(_ participantStartedTalkingEvent: ParticipantStartedTalkingEvent)`](#on-participant-started-talking)
+- [`onParticipantStoppedTalking(_ participantStoppedTalkingEvent: ParticipantStoppedTalkingEvent)`](#on-participant-stopped-talking)
+
+\
+\
+<a name="on-ringing"></a>
+
+## `onRinging(callRingingEvent)`
+
+### Description
+
+Method that is triggered when a call is ringing
+
+### Arguments
+
+- `callRingingEvent`: [`CallRingingEvent`](./CallRingingEvent) - Event instance which is used when a call is ringing.
+Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-early-media"></a>
+
+## `onEarlyMedia(callEarlyMediaEvent)`
+
+### Description
+
+Method that is triggered when there is media to be played before establishing a call.
+
+### Arguments
+
+- `callEarlyMediaEvent`: [`CallEarlyMediaEvent`](./CallEarlyMediaEvent) - Event instance which is used when there is media
+to be played before establishing a call. Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-established"></a>
+
+## `onEstablished(callEstablishedEvent)`
+
+### Description
+
+Method that is triggered when a call is established.
+
+### Arguments
+
+- `callEstablishedEvent`: [`CallEstablishedEvent`](./CallEstablishedEvent) - Event instance which is used when a call is 
+   established. Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-hangup"></a>
+
+## `onHangup(callHangupEvent)`
+
+### Description
+
+Method that is triggered when a call has been hung up.
+This covers both normal hang up and when a call has been hung up because of an error.
+
+### Arguments
+
+- `callHangupEvent`: [`CallHangupEvent`](./CallHangupEvent) - Event instance which contains data relevant to the hangup.
+Contains data about the hangup error code, which informs if the call ended without an error or with a certain error (depending on the code).
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-error"></a>
+
+## `onError(errorEvent)`
+
+### Description
+
+Method that is triggered when a call has encountered an error which does not hang up the call.
+
+### Arguments
+
+- `error`: [`ErrorEvent`](./ErrorEvent) - Event instance which contains data relevant to the error.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-camera-video-added"></a>
+
+## `onCameraVideoAdded(cameraVideoAddedEvent)`
+
+### Description
+
+Method that is triggered when camera video has been added locally on a call.
+
+### Arguments
+
+- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event instance which contains the local camera RTC video track.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-camera-video-updated"></a>
+
+## `onCameraVideoUpdated(cameraVideoUpdatedEvent)`
+
+### Description
+
+Method that is triggered when camera video has been updated (in any way changed) locally on a call.
+
+### Arguments
+
+- `cameraVideoUpdatedEvent`: [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent) - Event instance which contains the updated local camera
+RTC video track.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-camera-video-removed"></a>
+
+## `onCameraVideoRemoved()`
+
+### Description
+
+Method that is triggered when camera video has been removed locally on a call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-screen-share-added"></a>
+
+## `onScreenShareAdded(screenShareAddedEvent)`
+
+### Description
+
+Method that is triggered when screen sharing has been started locally on a call.
+
+### Arguments
+
+- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event instance which contains the local screenshare
+RTC video track.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-screen-share-removed"></a>
+
+## `onScreenShareRemoved()`
+
+### Description
+
+Method that is triggered when screen sharing has been stopped locally on a call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-conference-joined"></a>
+
+## `onConferenceJoined(conferenceJoinedEvent)`
+
+### Description
+
+Method that is triggered when the call has been added into a conference.
+
+### Arguments
+
+- `conferenceJoinedEvent`: [`ConferenceJoinedEvent`](./ConferenceJoinedEvent) - Event instance which contains data about the conference
+that has been joined. Contains data about the conference id, name, and the participants already inside the conference.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-conference-left"></a>
+
+## `onConferenceLeft(conferenceLeftEvent)`
+
+### Description
+
+Method that is triggered when the call has been removed from a conference.
+
+### Arguments
+
+- `conferenceLeftEvent`: [`ConferenceLeftEvent`](./ConferenceLeftEvent) - Event instance which contains data about the manner in which
+the conference has been left. Contains data about the error code that the conference has been left with, be it no error or other.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-joining"></a>
+
+## `onParticipantJoining(participantJoiningEvent)`
+
+### Description
+
+Method that is triggered when another participant is being added to the conference.
+
+### Arguments
+
+- `participantJoiningEvent`: [`ParticipantJoiningEvent`](./ParticipantJoiningEvent) - Event instance which contains data about the participant
+that is currently trying to join the conference.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-joined"></a>
+
+## `onParticipantJoined(participantJoinedEvent)`
+
+### Description
+
+Method that is triggered when another participant has been added to the conference.
+
+### Arguments
+
+- `participantJoinedEvent`: [`ParticipantJoinedEvent`](./ParticipantJoinedEvent) - Event instance which contains data about the participant
+that has joined the conference.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-left"></a>
+
+## `onParticipantLeft(participantLeftEvent)`
+
+### Description
+
+Method that is triggered when another participant has left the conference.
+
+### Arguments
+
+- `participantLeftEvent`: [`ParticipantLeftEvent`](./ParticipantLeftEvent) - Event instance which contains data about the participant
+that has left the conference.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-camera-video-added"></a>
+
+## `onParticipantCameraVideoAdded(participantCameraVideoAddedEvent)`
+
+### Description
+
+Method that is triggered when another participant has added their camera video to the conference.
+
+### Arguments
+
+- `participantCameraVideoAddedEvent`: [`ParticipantCameraVideoAddedEvent`](./ParticipantCameraVideoAddedEvent) -
+Event instance which contains data about the added remote camera video and which specific participant added it.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-camera-video-removed"></a>
+
+## `onParticipantCameraVideoRemoved(participantCameraVideoRemovedEvent)`
+
+### Description
+
+Method that is triggered when another participant has removed their camera video from the conference.
+
+### Arguments
+
+- `participantCameraVideoRemovedEvent`: [`ParticipantCameraVideoRemovedEvent`](./ParticipantCameraVideoRemovedEvent) -
+Event instance which contains data describing which participant removed their camera video.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-screen-share-added"></a>
+
+## `onParticipantScreenShareAdded(participantScreenShareAddedEvent)`
+
+### Description
+
+Method that is triggered when another participant has shared their screen to the conference.
+
+### Arguments
+
+- `participantScreenShareAddedEvent`: [`ParticipantScreenShareAddedEvent`](./ParticipantScreenShareAddedEvent) -
+Event instance which contains data about the added remote screenshare video and which specific participant added it.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-screen-share-removed"></a>
+
+## `onParticipantScreenShareRemoved(participantScreenShareRemovedEvent)`
+
+### Description
+
+Method that is triggered when another participant has removed their shared screen from the conference.
+
+### Arguments
+
+- `participantScreenShareRemovedEvent`: [`ParticipantScreenShareRemovedEvent`](./ParticipantScreenShareRemovedEvent) -
+Event instance which contains data describing which participant removed their screenshare video.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-muted"></a>
+
+## `onParticipantMuted(participantMutedEvent)`
+
+### Description
+
+Method that is triggered when another participant has been muted in the conference.
+
+### Arguments
+
+- `participantMutedEvent`: [`ParticipantMutedEvent`](./ParticipantMutedEvent) - Event instance which contains data describing which participant
+has been muted.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-unmuted"></a>
+
+## `onParticipantUnmuted(participantUnmutedEvent)`
+
+### Description
+
+Method that is triggered when another participant has been unmuted in the conference.
+
+### Arguments
+
+- `participantUnmutedEvent`: [`ParticipantUnmutedEvent`](./ParticipantUnmutedEvent) - Event instance which contains data describing which participant
+has been unmuted.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-deaf"></a>
+
+## `onParticipantDeaf(participantDeafEvent)`
+
+### Description
+
+Method that is triggered when another participant has been deafened in the conference.
+
+### Arguments
+
+- `participantDeafEvent`: [`ParticipantDeafEvent`](./ParticipantDeafEvent) - Event instance which contains data describing which participant
+has been deafened.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-undeaf"></a>
+
+## `onParticipantUndeaf(participantUndeafEvent)`
+
+### Description
+
+Method that is triggered when another participant has been undeafened in the conference.
+
+### Arguments
+
+- `participantUndeafEvent`: [`ParticipantUndeafEvent`](./ParticipantUndeafEvent) - Event instance which contains data describing which participant
+has been undeafened.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-started-talking"></a>
+
+## `onParticipantStartedTalking(participantStartedTalkingEvent)`
+
+### Description
+
+Method that is triggered when another participant starts talking in the conference.
+
+### Arguments
+
+- `participantStartedTalkingEvent`: [`ParticipantStartedTalkingEvent`](./ParticipantStartedTalkingEvent) - Event instance which contains data
+which participant has started talking.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-stopped-talking"></a>
+
+## `onParticipantStoppedTalking(participantStoppedTalkingEvent)`
+
+### Description
+
+Method that is triggered when another participant stops talking in the conference.
+
+### Arguments
+
+- `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event instance which contains data
+which participant has stopped talking.
+
+### Returns
+
+- `N/A`

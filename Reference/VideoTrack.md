@@ -1,5 +1,7 @@
 - [`addRenderer(_ videoView: UIView) -> Void`](#add-renderer)
 
+\
+\
 <a name="add-renderer"></a>
 
 ## `addRenderer(_ videoView)`
@@ -14,4 +16,4 @@ Add a renderer view.
 
 ### Returns
 
-- `none`
+- `N/A`

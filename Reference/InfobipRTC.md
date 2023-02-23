@@ -2,25 +2,36 @@
 - [`enablePushNotification(_ token: String, pushCredentials: PKPushCredentials, debug: Bool = false, _ completionHandler: (EnablePushNotificationResult) -> Void)`](#enable-push-notification-with-callback)
 - [`enablePushNotification(_ token: String, deviceToken: String, debug: Bool = false)`](#enable-push-notification-with-device-token)
 - [`disablePushNotification(_ token: String)`](#disable-push-notification)
-- [`call(_ callRequest: CallRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#call)
-- [`callPhoneNumber(_ callRequest: CallRequest, _ callPhoneNumberOptions: CallPhoneNumberOptions = CallPhoneNumberOptions()) throws -> OutgoingCall`](#call-phone-number)
-- [`callConversations(_ callConversationsRequest: CallConversationsRequest, _ callOptions: CallOptions = CallOptions()) throws -> OutgoingCall`](#call-conversations)
+
+- [`callWebrtc(_ callWebrtcRequest: CallWebrtcRequest) throws -> WebrtcCall`](#call-webrtc)
+- [`callWebrtc(_ callWebrtcRequest: CallWebrtcRequest, _ webrtcCallOptions: WebrtcCallOptions) throws -> WebrtcCall`](#call-webrtc-with-options)
+- [`callPhone(_ callPhoneRequest: CallPhoneRequest) throws -> PhoneCall`](#call-phone)
+- [`callPhone(_ callPhoneRequest: CallPhoneRequest, _ phoneCallOptions: PhoneCallOptions) throws -> PhoneCall`](#call-phone-with-options)
+- [`callViber(_ callViberRequest: CallViberRequest) throws -> ViberCall`](#call-viber)
+- [`callViber(_ callViberRequest: CallViberRequest, _ viberCallOptions: ViberCallOptions) throws -> ViberCall`](#call-viber-with-options)
+- [`joinRoom(_ roomRequest: RoomRequest) throws -> RoomCall`](#join-room)
+- [`joinRoom(_ roomRequest: RoomRequest, _ roomCallOptions: RoomCallOptions) throws -> RoomCall`](#join-room-with-options)
+- [`callApplication(_ callApplicationRequest: CallApplicationRequest) throws -> ApplicationCall`](#call-application)
+- [`callApplication(_ callApplicationRequest: CallApplicationRequest, _ applicationCallOptions: ApplicationCallOptions) throws -> ApplicationCall`](#call-application-with-options)
+
 - [`getActiveCall() -> Call?`](#get-active-call)
-- [`getActiveConference() -> Conference?`](#get-active-conference)
+- [`getActiveRoomCall() -> RoomCall?`](#get-active-room-call)
+- [`getActiveApplicationCall() -> ApplicationCall?`](#get-active-application-call)
+
 - [`isIncomingCall(_ payload: PKPushPayload) -> Bool`](#is-incoming-call)
 - [`isIncomingCall(payload: [AnyHashable: Any]) -> Bool`](#is-incoming-call-with-dictionary)
-- [`handleIncomingCall(_ payload: PKPushPayload) -> IncomingCall?`](#handle-incoming-call)
-- [`handleIncomingCall(payload: [AnyHashable: Any]) -> IncomingCall?`](#handle-incoming-call-with-dictionary)
-- [`joinConference(_ conferenceRequest: ConferenceRequest) throws -> Conference`](#join-conference) <img src="https://img.shields.io/badge/-Early_access-yellow" height="15" />
+- [`isIncomingApplicationCall(_ payload: PKPushPayload) -> Bool`](#is-incoming-application-call)
+- [`isIncomingApplicationCall(payload: [AnyHashable: Any]) -> Bool`](#is-incoming-application-call-with-dictionary)
 
-#### Calls API:
-
-- [`callApplication(_ callApplicationRequest: CallApplicationRequest, _ callOptions: CallOptions = CallOptions()) throws -> ApplicationCall`](#call-application) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [`getActiveApplicationCall() -> ApplicationCall?`](#get-active-application-call) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-
+- [`handleIncomingCall(_ payload: PKPushPayload, _ incomingCallEventListener: IncomingCallEventListener)`](#handle-incoming-call)
+- [`handleIncomingCall(payload: [AnyHashable: Any], _ incomingCallEventListener: IncomingCallEventListener)`](#handle-incoming-call-with-dictionary)
+- [`handleIncomingApplicationCall(_ payload: PKPushPayload, _ incomingApplicationCallEventListener: IncomingApplicationCallEventListener)`](#handle-incoming-application-call)
+- [`handleIncomingApplicationCall(payload: [AnyHashable: Any], _ incomingApplicationCallEventListener: IncomingApplicationCallEventListener)`](#handle-incoming-application-call-with-dictionary)
+\
+\
 <a name="enable-push-notification"></a>
 
-## `enablePushNotification(_ token, pushCredentials, debug)`
+## `enablePushNotification(token, pushCredentials, debug)`
 
 ### Description
 
@@ -38,19 +49,20 @@ Enable push notifications on a physical device for receiving incoming call event
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
     if type == .voIP {
         do {
             let token = obtainToken()
             #if DEBUG
-                try InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials, debug: true)
+                try infobipRTC.enablePushNotification(token, pushCredentials: pushCredentials, debug: true)
             #else
-                try InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials)
+                try infobipRTC.enablePushNotification(token, pushCredentials: pushCredentials)
             #endif
         } catch {
             os_log("Failed to enable push notifications: %@", error.localizedDescription)
@@ -59,9 +71,11 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
 }
 ```
 
+\
+\
 <a name="enable-push-notification-with-callback"></a>
 
-## `enablePushNotification(_ token, pushCredentials, debug, _ completionHandler)`
+## `enablePushNotification(token, pushCredentials, debug, completionHandler)`
 
 ### Description
 
@@ -82,17 +96,18 @@ is used to observe whether the registration for push notifications was successfu
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
     if type == .voIP {
         let token = obtainToken()
         let debug = isDebug()
-        InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials, debug: debug) { result in
-            if result.status == .SUCCESS {
+        infobipRTC.enablePushNotification(token, pushCredentials: pushCredentials, debug: debug) { result in
+            if result.status == .success {
                 os_log("Successfully registered for push notifications.")
             } else {
                 os_log("Failed to register for push notifications: %@", result.message)
@@ -102,9 +117,11 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
 }
 ```
 
+\
+\
 <a name="enable-push-notification-with-device-token"></a>
 
-## `enablePushNotification(_ token, deviceToken, debug)`
+## `enablePushNotification(token, deviceToken, debug)`
 
 ### Description
 
@@ -122,20 +139,21 @@ Enable push notifications on a physical device for receiving incoming call event
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
     if type == .voIP {
         do {
             let token = obtainToken()
             let deviceToken = pushCredentials.token.reduce("", {$0 - String(format: "%02X", $1)})
             #if DEBUG
-                try InfobipRTC.enablePushNotification(token, deviceToken: deviceToken, debug: true)
+                try infobipRTC.enablePushNotification(token, deviceToken: deviceToken, debug: true)
             #else
-                try InfobipRTC.enablePushNotification(token, deviceToken: deviceToken)
+                try infobipRTC.enablePushNotification(token, deviceToken: deviceToken)
             #endif
         } catch {
             os_log("Failed to enable push notifications: %@", error.localizedDescription)
@@ -144,9 +162,11 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
 }
 ```
 
+\
+\
 <a name="disable-push-notification"></a>
 
-## `disablePushNotification(_ token)`
+## `disablePushNotification(token)`
 
 ### Description
 
@@ -160,16 +180,17 @@ Disable push notifications for the device. After this, the device will no longer
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 func pushRegistry(_ registry: PKPushRegistry, didInvalidatePushTokenFor type: PKPushType) {
     if type == .voIP {
         do {
             let token = obtainToken()
-            try InfobipRTC.disablePushNotification(token)
+            try infobipRTC.disablePushNotification(token)
         } catch {
             os_log("Failed to disable push notifications.")
         }
@@ -177,9 +198,11 @@ func pushRegistry(_ registry: PKPushRegistry, didInvalidatePushTokenFor type: PK
 }
 ```
 
-<a name="call"></a>
+\
+\
+<a name="call-webrtc"></a>
 
-## `call(_ callRequest, _ callOptions)`
+## `callWebrtc(callWebrtcRequest)`
 
 ### Description
 
@@ -187,12 +210,11 @@ Makes an outgoing call to another user of Infobip's WebRTC platform.
 
 ### Arguments
 
-- `callRequest`: [`CallRequest`](./CallRequest) - Object containing all information needed to make an outgoing call.
-- `callOptions`: [`CallOptions`](./CallOptions) - Optional additional options used to configure an outgoing call.
+- `callWebrtcRequest`: [`CallWebrtcRequest`](./CallWebrtcRequest) - Object containing all information needed to make an outgoing call.
 
 ### Returns
 
-- [`OutgoingCall`](./OutgoingCall) - Instance of the `OutgoingCall`.
+- [`WebrtcCall`](./WebrtcCall) - Instance of the `WebrtcCall`.
 
 ### Throws
 
@@ -204,24 +226,52 @@ Makes an outgoing call to another user of Infobip's WebRTC platform.
 
 ```swift
 let token = obtainToken()
-let callRequest = CallRequest(token, destination: "Alice", callDelegate: self)
-let callOptions = CallOptions(video: false)
-let call = InfobipRTC.call(callRequest, callOptions)
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
+let callWebrtcRequest = CallWebrtcRequest(token, destination: "Alice", webrtcCallEventListener: self)
+let webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest)
 ```
 
-- Example of initiating video call with recording turned on
+\
+\
+<a name="call-webrtc-with-options"></a>
+
+## `callWebrtc(callWebrtcRequest, webrtcCallOptions)`
+
+### Description
+
+Makes an outgoing call to another user of Infobip's WebRTC platform, using additional options.
+
+### Arguments
+
+- `callWebrtcRequest`: [`CallWebrtcRequest`](./CallWebrtcRequest) - Object containing all information needed to make an outgoing call.
+- `webrtcCallOptions`: [`WebrtcCallOptions`](./WebrtcCallOptions) - Additional options used to configure an outgoing call.
+
+### Returns
+
+- [`WebrtcCall`](./WebrtcCall) - Instance of the `WebrtcCall`.
+
+### Throws
+
+- [`CallError`](./CallError) - Error explaining why making the call failed.
+
+### Example
+
+- Example of initiating video call
 
 ```swift
 let token = obtainToken()
-let callRequest = CallRequest(token, destination: "Alice", callDelegate: self)
-let recordingOptions = RecordingOptions(true, true)
-let callOptions = CallOptions(video: true, recordingOptions: recordingOptions)
-let call = InfobipRTC.call(callRequest, callOptions)
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
+let callWebrtcRequest = CallWebrtcRequest(token, destination: "Alice", webrtcCallEventListener: self)
+let webrtcCallOptions = WebrtcCallOptions(video: true)
+let webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest, webrtcCallOptions)
 ```
+\
+\
+<a name="call-phone"></a>
 
-<a name="call-phone-number"></a>
-
-## `callPhoneNumber(_ callRequest, _ callPhoneNumberOptions)`
+## `callPhone(callPhoneRequest)`
 
 ### Description
 
@@ -230,13 +280,11 @@ or landline).
 
 ### Arguments
 
-- `callRequest`: [`CallRequest`](./CallRequest) - Object containing all information needed to make an outgoing call.
-- `callPhoneNumberOptions`: [`CallPhoneNumberOptions`](./CallPhoneNumberOptions) - Optional additional options used to
-  configure an outgoing call.
+- `callPhoneRequest`: [`CallPhoneRequest`](./CallPhoneRequest) - Object containing all information needed to make an outgoing call.
 
 ### Returns
 
-- [`OutgoingCall`](./OutgoingCall) - Instance of the `OutgoingCall`.
+- [`PhoneCall`](./PhoneCall) - Instance of the `PhoneCall`.
 
 ### Throws
 
@@ -248,39 +296,31 @@ or landline).
 
 ```swift
 let token = obtainToken()
-let callRequest = CallRequest(token, "41793026727", callDelegate: self)
-let callPhoneNumberOptions = CallPhoneNumberOptions(from: "33755531044")
-let call = InfobipRTC.callPhoneNumber(callRequest, callPhoneNumberOptions)
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
+let callPhoneRequest = CallPhoneRequest(token, destination: "41793026727", phoneCallEventListener: self)
+let call = infobipRTC.callPhone(callPhoneRequest)
 ```
 
-- Example of initiating call to a phone number with recording turned on
+\
+\
+<a name="call-phone-with-options"></a>
 
-```swift
-let token = obtainToken()
-let callRequest = CallRequest(token, "41793026727", callDelegate: self)
-let recordingOptions = RecordingOptions(true)
-let callPhoneNumberOptions = CallPhoneNumberOptions(from: "33755531044", recordingOptions: recordingOptions)
-let call = InfobipRTC.call(callRequest, callPhoneNumberOptions)
-```
-
-
-<a name="call-conversations"></a>
-
-## `callConversations(_ callConversationsRequest, _ callOptions)`
+## `callPhone(callPhoneRequest, callPhoneNumberOptions)`
 
 ### Description
 
-Makes an outgoing call to Infobip Conversations platform.
+Makes an outgoing call to a given phone number (physical device, connected to Public Switched Telephone Network, mobile
+or landline), using additional options.
 
 ### Arguments
 
-- `callConversationsRequest`: [`CallConversationsRequest`](./CallConversationsRequest) - Object containing all
-  information needed to make an outgoing call.
-- `callOptions`: [`CallOptions`](./CallOptions) - Optional additional options used to configure an outgoing call.
+- `callPhoneRequest`: [`CallPhoneRequest`](./CallPhoneRequest) - Object containing all information needed to make an outgoing call.
+- `phoneCallOptions`: [`PhoneCallOptions`](./PhoneCallOptions) - Additional options used to configure an outgoing call.
 
 ### Returns
 
-- [`OutgoingCall`](./OutgoingCall) - Instance of the `OutgoingCall`.
+- [`PhoneCall`](./PhoneCall) - Instance of the `PhoneCall`.
 
 ### Throws
 
@@ -288,24 +328,237 @@ Makes an outgoing call to Infobip Conversations platform.
 
 ### Example
 
-- Example of initiating a call to Conversations
+- Example of initiating call to a phone number, with options
 
 ```swift
 let token = obtainToken()
-let callConversationsRequest = CallConversationsRequest(token, self)
-let call = infobipRTC.callConversations(callConversationsRequest)
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
+let callPhoneRequest = CallPhoneRequest(token, destination: "41793026727", phoneCallEventListener: self)
+let phoneCallOptions = PhoneCallOptions(from: "33712345678")
+let call = infobipRTC.callPhone(callPhoneRequest, phoneCallOptions)
 ```
 
-- Example of initiating a call to Conversations with recording turned on
+\
+\
+<a name="call-viber"></a>
+
+## `callViber(callViberRequest)`
+
+### Description
+
+Makes an outgoing call to a given Viber phone number.
+
+### Arguments
+
+- `callViberRequest`: [`CallViberRequest`](./CallViberRequest) - Object containing all information needed to make an outgoing call.
+
+### Returns
+
+- [`ViberCall`](./ViberCall) - Instance of the `ViberCall`.
+
+### Throws
+
+- [`CallError`](./CallError) - Error explaining why making the call failed.
+
+### Example
+
+- Example of initiating call to a Viber destination
 
 ```swift
 let token = obtainToken()
-let callConversationsRequest = CallConversationsRequest(token, self)
-let recordingOptions = RecordingOptions(true, true)
-let callOptions = CallOptions(video: true, recordingOptions: recordingOptions)
-let call = InfobipRTC.call(callConversationsRequest, callOptions)
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
+let callViberRequest = CallViberRequest(token, destination: "41793026727", from: "41727620397", viberCallEventListener: self)
+let call = infobipRTC.callViber(callViberRequest)
 ```
 
+\
+\
+<a name="call-viber-with-options"></a>
+
+## `callViber(callViberRequest, viberCallOptions)`
+
+### Description
+
+Makes an outgoing call to a given Viber phone number, using additional options.
+
+### Arguments
+
+- `callViberRequest`: [`CallViberRequest`](./CallViberRequest) - Object containing all information needed to make an outgoing call.
+- `viberCallOptions`: [`ViberCallOptions`](./ViberCallOptions) - Additional options used to configure an outgoing call.
+
+### Returns
+
+- [`ViberCall`](./ViberCall) - Instance of the `ViberCall`.
+
+### Throws
+
+- [`CallError`](./CallError) - Error explaining why making the call failed.
+
+### Example
+
+- Example of initiating call to a Viber destination, with options
+
+```swift
+let token = obtainToken()
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
+let callViberRequest = CallViberRequest(token, destination: "41793026727", from: "41727620397", viberCallEventListener: self)
+let viberCallOptions = ViberCallOptions(audio: true)
+let call = infobipRTC.callViber(callViberRequest, viberCallOptions)
+```
+
+\
+\
+<a name="join-room"></a>
+
+## `joinRoom(roomRequest)`
+
+### Description
+
+Joins a room on Infobip's WebRTC platform.
+
+### Arguments
+
+- `roomRequest`: [`RoomRequest`](./RoomRequest) - Object containing all information needed to join a room.
+
+### Returns
+
+- [`RoomCall`](./RoomCall) - Instance of the `RoomCall`.
+
+### Throws
+
+- [`CallError`](./CallError) - Error explaining why joining the room failed.
+
+### Example
+
+```swift
+let token = obtainToken()
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
+let roomRequest = RoomRequest(token, roomName: "room-demo", roomCallEventListener: self)
+let roomCall = infobipRTC.joinRoom(roomRequest)
+```
+
+\
+\
+<a name="join-room-with-options"></a>
+
+## `joinRoom(roomRequest, roomCallOptions)` 
+
+### Description
+
+Joins a room on Infobip's WebRTC platform, using additional options.
+
+### Arguments
+
+- `roomRequest`: [`RoomRequest`](./RoomRequest) - Object containing all information needed to join a room.
+- `roomCallOptions`: [`RoomCallOptions`](./RoomCallOptions) - Additional options used to configure a call.
+
+### Returns
+
+- [`RoomCall`](./RoomCall) - Instance of the `RoomCall`.
+
+### Throws
+
+- [`CallError`](./CallError) - Error explaining why joining the room failed.
+
+### Example
+
+```swift
+let token = obtainToken()
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
+let roomRequest = RoomRequest(token, roomName: "room-demo", roomCallEventListener: self)
+let roomCallOptions = RoomCallOptions(video: true)
+let roomCall = infobipRTC.joinRoom(roomRequest, roomCallOptions)
+```
+
+\
+\
+<a name="call-application"></a>
+
+## `callApplication(callApplicationRequest)`
+
+### Description
+
+Makes an outgoing application call through Infobip's Calls platform to your application.
+
+### Arguments
+
+- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) - Object containing all information needed to make an application call.
+
+### Returns
+
+- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
+
+### Example
+
+- Example of initiating an application call:
+
+```swift
+let token = obtainToken()
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
+let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
+let applicationCall = infobipRTC.callApplication(callApplicationRequest)
+```
+
+- Example of initiating a call towards the Infobip Conversations:
+
+```swift
+let token = obtainToken()
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
+let callApplicationRequest = CallApplicationRequest(token, applicationId: InfobipApplication.conversations.rawValue, applicationCallEventListener: self)
+let applicationCall = infobipRTC.callApplication(callApplicationRequest)
+```
+
+\
+\
+<a name="call-application-with-options"></a>
+
+## `callApplication(callApplicationRequest, applicationCallOptions)`
+
+### Description
+
+Makes an outgoing application call through Infobip's Calls platform to your application, using additional options.
+
+### Arguments
+
+- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) - Object containing all information needed to make an application call.
+- `applicationCallOptions`: [`ApplicationCallOptions`](./ApplicationCallOptions) - Additional options used to configure an outgoing application call.
+
+### Returns
+
+- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
+
+### Example
+
+- Example of initiating a video application call:
+
+```swift
+let token = obtainToken()
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
+let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
+let applicationCallOptions = ApplicationCallOptions(video: false)
+let applicationCall = infobipRTC.callApplication(callApplicationRequest, applicationCallOptions)
+```
+
+- Example of initiating a call towards the Infobip Conversations:
+
+```swift
+let token = obtainToken()
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
+let callApplicationRequest = CallApplicationRequest(token, applicationId: InfobipApplication.conversations.rawValue, applicationCallEventListener: self)
+let applicationCall = infobipRTC.callApplication(callApplicationRequest)
+```
+
+\
+\
 <a name="get-active-call"></a>
 
 ## `getActiveCall()`
@@ -325,18 +578,21 @@ Get currently active call if exists.
 ### Example
 
 ```swift
-if let activeCall = InfobipRTC.getActiveCall() {
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+if let activeCall = infobipRTC.getActiveCall() {
     activeCall.mute(true)
 }
 ```
 
-<a name="get-active-conference"></a>
+\
+\
+<a name="get-active-room-call"></a>
 
-## `getActiveConference()`
+## `getActiveRoomCall()`
 
 ### Description
 
-Get currently active conference if exists.
+Get currently active room call if exists.
 
 ### Arguments
 
@@ -344,19 +600,49 @@ Get currently active conference if exists.
 
 ### Returns
 
-- [`Conference?`](./Conference) - Instance of the currently active conference. `nil` if there is no active conference.
+- [`RoomCall?`](./RoomCall) - Instance of the currently active room call. `nil` if there is no active room call.
 
 ### Example
 
 ```swift
-if let activeConference = InfobipRTC.getActiveConference() {
-    getActiveConference.mute(true)
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+if let activeRoomCall = infobipRTC.getActiveRoomCall() {
+    activeRoomCall.mute(true)
 }
 ```
 
+\
+\
+<a name="get-active-application-call"></a>
+
+## `getActiveApplicationCall()`
+
+### Description
+
+Get currently active application call if exists.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`ApplicationCall?`](./ApplicationCall) - Instance of the currently active application call. `nil` if there is no active applicaion call.
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+if let activeApplicationCall = infobipRTC.getActiveApplicationCall() {
+    activeApplicationCall.mute(true)
+}
+```
+
+\
+\
 <a name="is-incoming-call"></a>
 
-## `isIncomingCall(_ payload)`
+## `isIncomingCall(payload)`
 
 ### Description
 
@@ -375,13 +661,16 @@ Check if received VoIP push notification is incoming call.
 ### Example
 
 ```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
-    if InfobipRTC.isIncomingCall(payload) {
-        InfobipRTC.handleIncomingCall(payload)
+    if infobipRTC.isIncomingCall(payload) {
+        infobipRTC.handleIncomingCall(payload, incomingCallEventListener: self)
     }
 }
 ```
 
+\
+\
 <a name="is-incoming-call-with-dictionary"></a>
 
 ## `isIncomingCall(payload)`
@@ -397,27 +686,30 @@ Check if received VoIP push notification is incoming call.
 
 ### Returns
 
-- [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if VoIP push notification contains incoming
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if VoIP push notification contains incoming 
   call data, otherwise `false`.
 
 ### Example
 
 ```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
     let dictionaryPayload = payload.dictionaryPayload
-    if InfobipRTC.isIncomingCall(payload: dictionaryPayload) {
-        InfobipRTC.handleIncomingCall(payload: dictionaryPayload)
+    if infobipRTC.isIncomingCall(payload: dictionaryPayload) {
+        infobipRTC.handleIncomingCall(payload: dictionaryPayload, incomingCallEventListener: self)
     }
 }
 ```
 
-<a name="handle-incoming-call"></a>
+\
+\
+<a name="is-incoming-application-call"></a>
 
-## `handleIncomingCall(_ payload)`
+## `isIncomingApplicationCall(payload)`
 
 ### Description
 
-Handle received VoIP Push Notification with InfobipRTC in order to receive Incoming Call.
+Check if received VoIP push notification is incoming application call.
 
 ### Arguments
 
@@ -426,28 +718,29 @@ Handle received VoIP Push Notification with InfobipRTC in order to receive Incom
 
 ### Returns
 
-- [`IncomingCall?`](./IncomingCall) - Instance of the incoming call if any or `nil`.
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if VoIP push notification contains incoming
+  application call data, otherwise `false`.
 
 ### Example
 
 ```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
-    if type == .voIP {
-        os_log("Received VoIP Push Notification %@", payload.dictionaryPayload)
-        if let incomingCall = InfobipRTC.handleIncomingCall(payload) {
-            ...
-        }
+    if infobipRTC.isIncomingApplicationCall(payload) {
+        infobipRTC.handleIncomingApplicationCall(payload, incomingApplicationCallEventListener: self)
     }
 }
 ```
 
-<a name="handle-incoming-call-with-dictionary"></a>
+\
+\
+<a name="is-incoming-application-call-with-dictionary"></a>
 
-## `handleIncomingCall(payload)`
+## `isIncomingApplicationCall(payload)`
 
 ### Description
 
-Handle received VoIP Push Notification with InfobipRTC in order to receive Incoming Call.
+Check if received VoIP push notification is incoming application call.
 
 ### Arguments
 
@@ -456,102 +749,141 @@ Handle received VoIP Push Notification with InfobipRTC in order to receive Incom
 
 ### Returns
 
-- [`IncomingCall?`](./IncomingCall) - Instance of the incoming call if any or `nil`.
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if VoIP push notification contains incoming
+  application call data, otherwise `false`.
 
 ### Example
 
 ```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
+    let dictionaryPayload = payload.dictionaryPayload
+    if infobipRTC.isIncomingApplicationCall(payload: dictionaryPayload) {
+        infobipRTC.handleIncomingApplicationCall(payload: dictionaryPayload, incomingApplicationCallEventListener: self)
+    }
+}
+```
+
+\
+\
+<a name="handle-incoming-call"></a>
+
+## `handleIncomingCall(payload, incomingCallEventListener)`
+
+### Description
+
+Handle received VoIP Push Notification with InfobipRTC in order to receive incoming call.
+
+### Arguments
+
+- `payload`: [`PKPushPayload`](https://developer.apple.com/documentation/pushkit/pkpushpayload) - PushKit Push
+  Notification Payload.
+- `incomingCallEventListener`: [`IncomingCallEventListener`](./IncomingCallEventListener) - Instance of the `IncomingCallEventListener`.
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
     if type == .voIP {
-        let dictionaryPayload = payload.dictionaryPayload
-        os_log("Received VoIP Push Notification %@", dictionaryPayload)
-        if let incomingCall = InfobipRTC.handleIncomingCall(payload: dictionaryPayload) {
-            ...
+        os_log("Received VoIP Push Notification %@", payload.dictionaryPayload)
+        if infobipRTC.isIncomingCall(payload) {
+            infobipRTC.handleIncomingCall(payload, incomingCallEventListener: self)
         }
     }
 }
 ```
 
-<a name="join-conference"></a>
+\
+\
+<a name="handle-incoming-call-with-dictionary"></a>
 
-## `joinConference(_ conferenceRequest)` <img src="https://img.shields.io/badge/-Early_access-yellow" />
+## `handleIncomingCall(payload, incomingCallEventListener)`
 
 ### Description
 
-Joins a conference call on Infobip's WebRTC platform.
+Handle received VoIP Push Notification with InfobipRTC in order to receive incoming call.
 
 ### Arguments
 
-- `conferenceRequest`: [`ConferenceRequest`](./ConferenceRequest) - Object containing all information needed to join a
-  conference.
-
-### Returns
-
-- [`Conference`](./Conference) - Instance of the `Conference`.
-
-### Throws
-
-- [`ConferenceError`](./ConferenceError) - Error explaining why joining the conference call failed.
+- `payload`: [`[AnyHashable: Any]`](https://developer.apple.com/documentation/swift/dictionary) - PushKit Push
+  Notification Payload represented as dictionary.
+- `incomingCallEventListener`: [`IncomingCallEventListener`](./IncomingCallEventListener) - Instance of the `IncomingCallEventListener`.
 
 ### Example
 
 ```swift
-let token = obtainToken()
-let conferenceRequest = ConferenceRequest(token, "conference-demo", self)
-let conference = InfobipRTC.joinConference(conferenceRequest)
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
+    if type == .voIP {
+        let dictionaryPayload = payload.dictionaryPayload
+        os_log("Received VoIP Push Notification %@", dictionaryPayload)
+        if infobipRTC.isIncomingCall(payload: dictionaryPayload) {
+            infobipRTC.handleIncomingnCall(payload: dictionaryPayload, incomingCallEventListener: self)
+        }
+    }
+}
 ```
 
 \
 \
-<a name="call-application"></a>
+<a name="handle-incoming-application-call"></a>
 
-## `callApplication(_ callApplicationRequest, _ callOptions)` <img src="https://img.shields.io/badge/-Calls-orange" />
+## `handleIncomingCall(payload, incomingCallEventListener)`
 
 ### Description
 
-Makes an outgoing application call through Infobip's Calls platform to your application.
+Handle received VoIP Push Notification with InfobipRTC in order to receive incoming application call.
 
 ### Arguments
 
-- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) - Object containing all information needed to make an application call.
-- `callOptions`: [`CallOptions`](./CallOptions) - Optional additional options used to configure an outgoing call.
-
-### Returns
-
-- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
+- `payload`: [`PKPushPayload`](https://developer.apple.com/documentation/pushkit/pkpushpayload) - PushKit Push
+  Notification Payload.
+- `incomingApplicationCallEventListener`: [`IncomingApplicationCallEventListener`](./IncomingApplicationCallEventListener) - Instance of the 
+`IncomingApplicationCallEventListener`.
 
 ### Example
 
 ```swift
-let token = obtainToken()
-let applicationCallEventListener = createApplicationCallEventListener()
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: applicationCallEventListener)
-let callOptions = CallOptions(video: false)
-let applicationCall = InfobipRTC.callApplication(callApplicationRequest, callOptions)
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
+    if type == .voIP {
+        os_log("Received VoIP Push Notification %@", payload.dictionaryPayload)
+        if infobipRTC.isIncomingApplicationCall(payload) {
+            infobipRTC.handleIncomingApplicationCall(payload, incomingApplicationCallEventListener: self)
+        }
+    }
+}
 ```
 
 \
 \
-<a name="get-active-application-call"></a>
+<a name="handle-incoming-application-call-with-dictionary"></a>
 
-## `getActiveApplicationCall()` <img src="https://img.shields.io/badge/-Calls-orange" />
+## `handleIncomingCall(payload, incomingCallEventListener)`
 
 ### Description
 
-Get currently active application call if exists.
+Handle received VoIP Push Notification with InfobipRTC in order to receive incoming application call.
 
 ### Arguments
 
-- `none`
-
-### Returns
-
-- [`ApplicationCall?`](./ApplicationCall) - Instance of the currently active application call. `nil` if there is no active call.
+- `payload`: [`[AnyHashable: Any]`](https://developer.apple.com/documentation/swift/dictionary) - PushKit Push
+  Notification Payload represented as dictionary.
+- `incomingApplicationCallEventListener`: [`IncomingApplicationCallEventListener`](./IncomingApplicationCallEventListener) - Instance of the 
+`IncomingApplicationCallEventListener`.
 
 ### Example
 
 ```swift
-if let activeApplicationCall = InfobipRTC.getActiveApplicationCall() {
-    activeApplicationCall.mute(true)
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
+    if type == .voIP {
+        let dictionaryPayload = payload.dictionaryPayload
+        os_log("Received VoIP Push Notification %@", dictionaryPayload)
+        if infobipRTC.isIncomingApplicationCall(payload: dictionaryPayload) {
+            infobipRTC.handleIncomingApplicationCall(payload: dictionaryPayload, incomingApplicationCallEventListener: self)
+        }
+    }
 }
 ```

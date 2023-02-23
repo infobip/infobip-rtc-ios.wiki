@@ -67,9 +67,11 @@ the [`callApplication`](./InfobipRTC#call-application) method with the correct `
 
 ```swift
 let token = obtainToken()
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
 let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
-let callOptions = CallOptions(video: false)
-let applicationCall = InfobipRTC.callApplication(callApplicationRequest, callOptions)
+let applicationCallOptions = ApplicationCallOptions(video: false)
+let applicationCall = infobipRTC.callApplication(callApplicationRequest, applicationCallOptions)
 ```
 
 Keep in mind that making and receiving calls on iOS requires you to
@@ -100,6 +102,7 @@ Once the configuration is done, your application must register for push notifica
 incoming call delegate using following code:
 
 ```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 let voipRegistry = PKPushRegistry(queue: DispatchQueue.main)
 voipRegistry.desiredPushTypes = [PKPushType.voIP]
 voipRegistry.delegate = self
@@ -110,9 +113,9 @@ class MainController: PKPushRegistryDelegate, NotificationDelegate, IncomingAppl
             do {
                 let token = obtainToken()
 #if DEBUG
-                try InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials, debug: true)
+                try infobipRTC.enablePushNotification(token, pushCredentials: pushCredentials, debug: true)
 #else
-                try InfobipRTC.enablePushNotification(token, pushCredentials: pushCredentials)
+                try infobipRTC.enablePushNotification(token, pushCredentials: pushCredentials)
 #endif
             } catch {
                 os_log("Failed to register for push: %@", error.localizedDescription)
@@ -123,8 +126,8 @@ class MainController: PKPushRegistryDelegate, NotificationDelegate, IncomingAppl
     func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
         if type == .voIP {
             os_log("Received VoIP Push Notification %@", payload)
-            if InfobipRTC.isIncomingApplicationCall(payload) {
-                InfobipRTC.handleIncomingApplicationCall(payload, self)
+            if infobipRTC.isIncomingApplicationCall(payload) {
+                infobipRTC.handleIncomingApplicationCall(payload, self)
             }
         }
     }
@@ -132,7 +135,7 @@ class MainController: PKPushRegistryDelegate, NotificationDelegate, IncomingAppl
     func pushRegistry(_ registry: PKPushRegistry, didInvalidatePushTokenFor type: PKPushType) {
         do {
             let token = obtainToken()
-            try InfobipRTC.disablePushNotification(token)
+            try infobipRTC.disablePushNotification(token)
         } catch {
             os_log("Failed to disable push notifications.")
         }
@@ -170,7 +173,8 @@ has been hung up.
 From the SDK side, you can use the [`hangup`](./ApplicationCall#hangup) method to perform the hangup action.
 
 ```swift
-let applicationCall = InfobipRTC.getActiveApplicationCall()
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let applicationCall = infobipRTC.getActiveApplicationCall()
 applicationCall.hangup()
 ```
 

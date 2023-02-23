@@ -1,17 +1,21 @@
-- [`SUCCESS`](#success)
-- [`FAILURE`](#failure)
+- [`success`](#success)
+- [`failure`](#failure)
 
+\
+\
 <a name="success"></a>
 
-## `SUCCESS`
+## `success`
 
 ### Description
 
 Action finished with success.
 
+\
+\
 <a name="failure"></a>
 
-## `FAILURE`
+## `failure`
 
 ### Description
 
