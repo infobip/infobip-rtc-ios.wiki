@@ -1,6 +1,6 @@
 ## `extends` [`CallOptions`](./CallOptions)
 
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = EmptyCustomData`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = EmptyCustomData`](#init)
 - [`video: Bool`](#video)
 - [`videoOptions: VideoOptions`](#video-options)
 - [`customData: CustomData`](#custom-data)
@@ -9,7 +9,7 @@
 \
 <a name="init"></a>
 
-## `WebrtcCallOptions(audio, audioOptions, video, videoOptions, customData)`
+## `WebrtcCallOptions(audio, audioOptions, recordingOptions, video, videoOptions, customData)`
 
 ### Description
 
@@ -20,6 +20,7 @@ Creates an instance of `WebrtcCallOptions`.
 - `audio`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the local audio
   should be enabled for the call. Enabled by default.
 - `audioOptions`: [`AudioOptions`](./AudioOptions) - Optional audio configuration to be used when making a call.
+- `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making a call.
 - `video`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the local video
   should be enabled for the call. Disabled by default.
 - `videoOptions`: [`VideoOptions`](./VideoOptions) - Optional video configuration to be used when making a call.

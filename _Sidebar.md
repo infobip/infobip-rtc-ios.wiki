@@ -55,6 +55,8 @@
 - [VideoOptions](VideoOptions)
 - [DeclineOptions](DeclineOptions)
 - [CameraOrientation](CameraOrientation)
+- [RecordingOptions](RecordingOptions)
+- [RecordingType](RecordingType)
 
 - [CallRingingEvent](CallRingingEvent)
 - [CallEstablishedEvent](CallEstablishedEvent)

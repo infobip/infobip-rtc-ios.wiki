@@ -1,14 +1,15 @@
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions()`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), recordingOptions: RecordingOptions = RecordingOptions()`](#init)
 - [`audio: Bool`](#audio)
 - [`audioOptions: AudioOptions`](#audio-options)
 - [`video: Bool`](#video)
 - [`videoOptions: VideoOptions`](#video-options)
+- [`recordingOptions: RecordingOptions`](#recording-options)
 
 \
 \
 <a name="init"></a>
 
-## `RoomCallOptions(audio, audioOptions, video, videoOptions)`
+## `RoomCallOptions(audio, audioOptions, video, videoOptions, recordingOptions)`
 
 ### Description
 
@@ -22,6 +23,7 @@ Creates an instance of `RoomCallOptions`.
 - `video`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the local video
   should be enabled for the call. Disabled by default.
 - `videoOptions`: [`VideoOptions`](./VideoOptions) - Optional video configuration to be used when making a call.
+- `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making a call.
 
 ### Returns
 
@@ -129,4 +131,28 @@ Getter for the `videoOptions` field.
 
 ```swift
 let videoOptions = RoomCallOptions().videoOptions
+```
+
+\
+\
+<a name="recording-options"></a>
+
+## `recordingOptions`
+
+### Description
+
+Getter for the `recordingOptions` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`RecordingOptions`](./RecordingOptions) - Value of the `recordingOptions` field containing recording configuration.
+
+### Example
+
+```swift
+let recordingOptions = RoomCallOptions().recordingOptions
 ```

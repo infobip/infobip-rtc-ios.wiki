@@ -1,12 +1,13 @@
-- [`init(audio: Bool = false, audioOptions: AudioOptions = AudioOptions())`](#init)
+- [`init(audio: Bool = false, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions())`](#init)
 - [`audio: Bool`](#audio)
 - [`audioOptions: AudioOptions`](#audio-options)
+- [`recordingOptions: RecordingOptions`](#recording-options)
 
 \
 \
 <a name="init"></a>
 
-## `CallOptions(audio, audioOptions)`
+## `CallOptions(audio, audioOptions, recordingOptions)`
 
 ### Description
 
@@ -17,6 +18,7 @@ Creates an instance of `CallOptions`.
 - `audio`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the local audio
   should be enabled for the call. Enabled by default.
 - `audioOptions`: [`AudioOptions`](./AudioOptions) - Optional audio configuration to be used when making a call.
+- `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making a call.
 
 ### Returns
 
@@ -25,7 +27,7 @@ Creates an instance of `CallOptions`.
 ### Example
 
 ```swift
-let callOptions = CallOptions(audio: true, audioOptions: AudioOptions())
+let callOptions = CallOptions(audio: true, audioOptions: AudioOptions(), recordingOptions: RecordingOptions())
 ```
 
 \
@@ -75,4 +77,28 @@ Getter for the `audioOptions` field.
 
 ```swift
 let audioOptions = CallOptions().audioOptions
+```
+
+\
+\
+<a name="recording-options"></a>
+
+## `recordingOptions`
+
+### Description
+
+Getter for the `recordingOptions` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`RecordingOptions`](./RecordingOptions) - Value of the `recordingOptions` field containing recording configuration.
+
+### Example
+
+```swift
+let recordingOptions = CallOptions().recordingOptions
 ```
