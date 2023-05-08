@@ -15,6 +15,8 @@
 - [`remoteScreenShareTrack() -> VideoTrack?`](#remote-screen-share-track)
 - [`cameraOrientation(_ cameraOrientation: CameraOrientation) -> Void)`](#set-camera-orientation)
 - [`cameraOrientation() -> CameraOrientation`](#get-camera-orientation)
+- [`pauseIncomingVideo() throws -> Void`](#pause-incoming-video)
+- [`resumeIncomingVideo() throws -> Void`](#resume-incoming-video)
 
 \
 \
@@ -439,5 +441,59 @@ Returns the current camera facing mode.
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 if let call = infobipRTC.getActiveCall() as? WebrtcCall {
   os_log("Camera facing mode: %s", call.cameraOrientation().rawValue)
+}
+```
+
+\
+\
+<a name="pause-incoming-video"></a>
+
+## `pauseIncomingVideo()`
+
+### Description
+
+Pauses incoming video media.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+if let call = infobipRTC.getActiveCall() as? WebrtcCall {
+   call.pauseIncomingVideo()
+}
+```
+
+\
+\
+<a name="resume-incoming-video"></a>
+
+## `resumeIncomingVideo()`
+
+### Description
+
+Resumes incoming video media.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+if let call = infobipRTC.getActiveCall() as? WebrtcCall {
+   call.resumeIncomingVideo()
 }
 ```

@@ -23,6 +23,8 @@
 - [`localScreenShareTrack() -> VideoTrack?`](#local-screen-share-track)
 - [`cameraOrientation(_ cameraOrientation: CameraOrientation) -> Void`](#set-camera-orientation)
 - [`cameraOrientation() -> CameraOrientation`](#get-camera-orientation)
+- [`pauseIncomingVideo() throws -> Void`](#pause-incoming-video)
+- [`resumeIncomingVideo() throws -> Void`](#resume-incoming-video)
 - [`hangup()`](#hangup)
 
 \
@@ -707,6 +709,58 @@ Get current camera orientation.
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 let applicationCall = infobipRTC.getActiveApplicationCall()
 os_log("Camera orientation: %s", applicationCall.cameraOrientation())
+```
+
+\
+\
+<a name="pause-incoming-video"></a>
+
+## `pauseIncomingVideo()`
+
+### Description
+
+Pauses incoming video media.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let applicationCall = infobipRTC.getActiveApplicationCall()
+applicationCall.pauseIncomingVideo()
+```
+
+\
+\
+<a name="resume-incoming-video"></a>
+
+## `resumeIncomingVideo()`
+
+### Description
+
+Resumes incoming video media.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let applicationCall = infobipRTC.getActiveApplicationCall()
+applicationCall.resumeIncomingVideo()
 ```
 
 \

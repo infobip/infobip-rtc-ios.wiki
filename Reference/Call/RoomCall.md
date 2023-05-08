@@ -21,6 +21,8 @@
 - [`localScreenShareTrack() -> VideoTrack?`](#local-screen-share-track)
 - [`cameraOrientation() -> CameraOrientation`](#get-camera-orientation)
 - [`cameraOrientation(_ cameraOrientation: CameraOrientation)`](#set-camera-orientation)
+- [`pauseIncomingVideo() throws -> Void`](#pause-incoming-video)
+- [`resumeIncomingVideo() throws -> Void`](#resume-incoming-video)
 - [`leave()`](#leave)
 
 \
@@ -651,6 +653,58 @@ requested one. Default is `front`.
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 let roomCall = infobipRTC.getActiveRoomCall()
 roomCall.cameraOrientation(CameraOrientation.front) 
+```
+
+\
+\
+<a name="pause-incoming-video"></a>
+
+## `pauseIncomingVideo()`
+
+### Description
+
+Pauses incoming video media.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let roomCall = infobipRTC.getActiveRoomCall()
+roomCall.pauseIncomingVideo()
+```
+
+\
+\
+<a name="resume-incoming-video"></a>
+
+## `resumeIncomingVideo()`
+
+### Description
+
+Resumes incoming video media.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let roomCall = infobipRTC.getActiveRoomCall()
+roomCall.resumeIncomingVideo()
 ```
 
 \
