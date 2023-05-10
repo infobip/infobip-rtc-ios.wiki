@@ -11,6 +11,7 @@ We have prepared few tutorials for you to get you started:
     - [Authentication](Authentication)
     - [Permissions](Permissions)
 - [Integration with Calls API](Integration-with-Calls-API)
+- [Network quality events](Network-Quality-Events)
 
 There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-ios) that will give you everything
 you need to start building awesome RTC-enabled apps.
@@ -102,6 +103,10 @@ Reference documentation is also available:
 - [WebrtcEndpoint](WebrtcEndpoint)
 - [PhoneEndpoint](PhoneEndpoint)
 - [SipEndpoint](SipEndpoint)
+
+- [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
+- [NetworkQuality](NetworkQuality)
+- [NetworkQualityEventListener](NetworkQualityEventListener)
 
 - [Audio](Audio)
 - [VideoTrack](VideoTrack)

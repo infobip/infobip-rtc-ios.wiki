@@ -1,4 +1,5 @@
 - [`roomCallEventListener: RoomCallEventListener?`](#room-call-event-listener)
+- [`networkQualityEventListener: NetworkQualityEventListener?`](#network-quality-event-listener)
 - [`options: RoomCallOptions`](#options)
 - [`status: CallStatus`](#status)
 - [`id() -> String`](#id)
@@ -46,6 +47,20 @@ Getter for the `roomCallEventListener` field.
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 let roomCall = infobipRTC.getActiveRoomCall()
 let roomCallEventListener = roomCall.roomCallEventListener
+```
+
+\
+\
+<a name="network-quality-event-listener"></a>
+## `networkQualityEventListener`
+
+### Description
+Configures event handler for network quality events.
+
+### Example
+```swift
+let call = InfobipRTC.getActiveRoomCall()
+call.networkQualityEventListener = self
 ```
 
 \

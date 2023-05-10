@@ -6,6 +6,7 @@
     - [Authentication](Authentication)
     - [Permissions](Permissions)
 - [Integration with Calls API](Integration-with-Calls-API)
+- [Network quality events](Network-Quality-Events)
 
 ## Migration guides
 
@@ -93,6 +94,10 @@
 - [WebrtcEndpoint](WebrtcEndpoint)
 - [PhoneEndpoint](PhoneEndpoint)
 - [SipEndpoint](SipEndpoint)
+
+- [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
+- [NetworkQuality](NetworkQuality)
+- [NetworkQualityEventListener](NetworkQualityEventListener)
 
 - [Audio](Audio)
 - [VideoTrack](VideoTrack)

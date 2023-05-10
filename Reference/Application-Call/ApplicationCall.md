@@ -1,4 +1,5 @@
 - [`applicationCallEventListener: ApplicationCallEventListener?`](#application-call-event-listener)
+- [`networkQualityEventListener: NetworkQualityEventListener?`](#network-quality-event-listener)
 - [`options: ApplicationCallOptions`](#options)
 - [`status: CallStatus`](#status)
 - [`id() -> String`](#id)
@@ -48,6 +49,20 @@ Getter for the `applicationCallEventListener` field.
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 let applicationCall = infobipRTC.getActiveApplicationCall()
 let applicationCallEventListener = applicationCall.applicationCallEventListener
+```
+
+\
+\
+<a name="network-quality-event-listener"></a>
+## `networkQualityEventListener`
+
+### Description
+Configures event handler for network quality events.
+
+### Example
+```swift
+let call = InfobipRTC.getActiveApplicationCall()
+call.networkQualityEventListener = self
 ```
 
 \

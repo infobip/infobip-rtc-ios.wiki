@@ -1,4 +1,5 @@
 - [`status: CallStatus`](#status)
+- [`networkQualityEventListener: NetworkQualityEventListener?`](#network-quality-event-listener)
 - [`id() -> String`](#id)
 - [`duration() -> Int`](#duration)
 - [`startTime() -> Date?`](#start-time)
@@ -34,6 +35,20 @@ Getter for the `status` field.
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 let call = infobipRTC.getActiveCall()
 os_log("Call status: %s", call.status)
+```
+
+\
+\
+<a name="network-quality-event-listener"></a>
+## `networkQualityEventListener`
+
+### Description
+Configures event handler for network quality events.
+
+### Example
+```swift
+let call = InfobipRTC.getActiveCall()
+call.networkQualityEventListener = self
 ```
 
 \
