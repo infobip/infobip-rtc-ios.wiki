@@ -11,11 +11,7 @@
 
 ### Description
 
-Getter for the `options` field.
-
-### Returns
-
-- [`ViberCallOptions`](./ViberCallOptions) - Value of the `options` field representing the call options with which the call was started.
+Read-only property representing the [call options](./ViberCallOptions) with which the call was started.
 
 ### Example
 
@@ -34,12 +30,8 @@ if let call = infobipRTC.getActiveCall() as? ViberCall {
 
 ### Description
 
-Getter for the `viberCallEventListener` field.
-
-### Returns
-
-- [`ViberCallEventListener`](./ViberCallEventListener) - Value of the `viberCallEventListener` field representing the
-  event handler for Viber call events.
+Writable property representing the
+[event handler](./ViberCallEventListener) for Viber call events.
 
 ### Example
 

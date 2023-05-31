@@ -42,13 +42,9 @@ let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2g
 
 ### Description
 
-Getter for the `token` field.
-
-### Returns
-
-- `token`: [`String`](https://developer.apple.com/documentation/swift/string) - Represents authentication token generated 
-  by client's app via Infobip's [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) 
-  endpoint.
+Read-only [string](https://developer.apple.com/documentation/swift/string) property representing the authentication token generated
+by client's app via Infobip's [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token)
+endpoint.
 
 \
 \
@@ -58,13 +54,9 @@ Getter for the `token` field.
 
 ### Description
 
-Getter for the `applicationId` field.
-
-### Returns
-
-- `applicationId`: [`String`](https://developer.apple.com/documentation/swift/string) - Represents the application ID of 
-  your backend application that's set up earlier through the Calls API or the applicationId corresponding to the value 
-  of chosen [`InfobipApplication`](./InfobipApplication).
+Read-only [string](https://developer.apple.com/documentation/swift/string) property representing the application ID of
+your backend application that's set up earlier through the Calls API or the applicationId corresponding to the value
+of chosen [`InfobipApplication`](./InfobipApplication).
 
 \
 \
@@ -74,9 +66,4 @@ Getter for the `applicationId` field.
 
 ### Description
 
-Getter for the `applicationCallEventListener` field.
-
-### Returns
-
-- [`ApplicationCallEventListener`](./ApplicationCallEventListener) - Value of the `applicationCallEventListener` field 
-  representing the event handler for application call events.
+Read-only [event listener](./ApplicationCallEventListener) property representing the event handler for application call events.

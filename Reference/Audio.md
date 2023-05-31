@@ -36,12 +36,7 @@ os_log("Audio muted: %@, audio deafened: %@", audio.muted, audio.deaf);
 
 ### Description
 
-Getter for the `muted` field.
-
-### Returns
-
-- `muted`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Represents the status of the participant
-  being muted.
+Read-only [`boolean`](https://developer.apple.com/documentation/swift/bool) property representing the mute status of a participant.
 
 \
 \
@@ -51,10 +46,4 @@ Getter for the `muted` field.
 
 ### Description
 
-Getter for the `deaf` field.
-
-### Returns
-
-- `deaf`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Represents the status of the participant's 
-  audio being deafened.
-
+Read-only [`boolean`](https://developer.apple.com/documentation/swift/bool) property representing the deaf status of a participant.

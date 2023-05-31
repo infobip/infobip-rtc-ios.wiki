@@ -8,11 +8,7 @@
 
 ### Description
 
-Getter for the `id` field.
-
-### Returns
-
-- [`Int`](https://developer.apple.com/documentation/swift/int) - Value of the `id` field representing the error code ID.
+Read-only [`int`](https://developer.apple.com/documentation/swift/int) property containing the error code ID.
 
 <a name="name"></a>
 
@@ -20,12 +16,7 @@ Getter for the `id` field.
 
 ### Description
 
-Getter for the `name` field.
-
-### Returns
-
-- [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `name` field representing the error
-  code name.
+Read-only [`string`](https://developer.apple.com/documentation/swift/string) property containing the error code name.
 
 <a name="description"></a>
 
@@ -33,12 +24,7 @@ Getter for the `name` field.
 
 ### Description
 
-Getter for the `description` field.
-
-### Returns
-
-- [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `description` field representing the
-  error code description.
+Read-only [`string`](https://developer.apple.com/documentation/swift/string) property containing the error code description.
 
 ## `Possible Values`
 

@@ -7,15 +7,7 @@
 
 ### Description
 
-Getter for the `status` field.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`Status`](./Status) - Value of the `status` field received after executing a method.
+Read-only property representing the [status](./Status) received after executing a method.
 
 <a name="message"></a>
 
@@ -23,13 +15,5 @@ Getter for the `status` field.
 
 ### Description
 
-Getter for the `message` field.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `message` field representing an
-  error description or success message received after executing a method.
+Read-only [string](https://developer.apple.com/documentation/swift/string) property representing the message received after executing a method.
+The contained value is the error description or success message received after executing a method.

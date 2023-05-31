@@ -96,7 +96,7 @@ There are no changes to the payload of the `CallHangupEvent`
 
 `ErrorEvent` was introduced instead of the previous
 [`CallErrorEvent`](https://github.com/infobip/infobip-rtc-ios-1.x-deprecated/wiki/CallErrorEvent), and you should now
-use `errorCode` instead of the previous `reason` getter. Note that the type of these fields stayed the same, they both
+use `errorCode` instead of the previous `reason` property. Note that the type of these fields stayed the same, they both
 provide you with an appropriate [`ErrorCode`](./ErrorCode).
 
 When using SDK 2.0, you may encounter

@@ -1,5 +1,6 @@
 - [`status: CallStatus`](#status)
 - [`networkQualityEventListener: NetworkQualityEventListener?`](#network-quality-event-listener)
+- [`audioDeviceManager: AudioDeviceManager`](#audio-device-manager)
 - [`id() -> String`](#id)
 - [`duration() -> Int`](#duration)
 - [`startTime() -> Date?`](#start-time)
@@ -23,11 +24,7 @@
 
 ### Description
 
-Getter for the `status` field.
-
-### Returns
-
-- [`CallStatus`](./CallStatus) - Value of the `status` field representing the status of the call.
+Read-only property representing the [status](./CallStatus) of the call.
 
 ### Example
 
@@ -49,6 +46,25 @@ Configures event handler for network quality events.
 ```swift
 let call = InfobipRTC.getActiveCall()
 call.networkQualityEventListener = self
+```
+
+\
+\
+<a name="audio-device-manager"></a>
+
+## `audioDeviceManager`
+
+### Description
+
+Read-only property representing the [audio device manager](./AudioDeviceManager) which is responsible for
+handling audio devices during the call.
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let call = infobipRTC.getActiveCall()
+let audioDeviceManager = call.audioDeviceManager
 ```
 
 \

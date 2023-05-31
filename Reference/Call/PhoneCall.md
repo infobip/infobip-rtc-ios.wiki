@@ -11,12 +11,7 @@
 
 ### Description
 
-Getter for the `options` field.
-
-### Returns
-
-- [`PhoneCallOptions`](./PhoneCallOptions) - Value of the `options` field representing the call options which the call
-  was started with.
+Read-only property representing the [call options](./PhoneCallOptions) with which the call was started.
 
 ### Example
 

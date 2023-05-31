@@ -26,11 +26,7 @@
 
 ### Description
 
-Getter for the `options` field.
-
-### Returns
-
-- [`WebrtcCallOptions`](./WebrtcCallOptions) - Value of the `options` field representing the call options with which the call was started.
+Read-only property representing the [call options](./WebrtcCallOptions) with which the call was started.
 
 ### Example
 

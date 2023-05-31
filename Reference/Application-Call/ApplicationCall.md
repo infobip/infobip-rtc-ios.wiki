@@ -1,5 +1,6 @@
 - [`applicationCallEventListener: ApplicationCallEventListener?`](#application-call-event-listener)
 - [`networkQualityEventListener: NetworkQualityEventListener?`](#network-quality-event-listener)
+- [`audioDeviceManager: AudioDeviceManager`](#audio-device-manager)
 - [`options: ApplicationCallOptions`](#options)
 - [`status: CallStatus`](#status)
 - [`id() -> String`](#id)
@@ -36,12 +37,7 @@
 
 ### Description
 
-Getter for the `applicationCallEventListener` field.
-
-### Returns
-
-- [`ApplicationCallEventListener?`](./ApplicationCallEventListener) - Value of the `applicationCallEventListener` field representing the
-  event handler for application call events.
+Writable property representing the [call event listener](./ApplicationCallEventListener) which will receive application call events.
 
 ### Example
 
@@ -57,12 +53,32 @@ let applicationCallEventListener = applicationCall.applicationCallEventListener
 ## `networkQualityEventListener`
 
 ### Description
-Configures event handler for network quality events.
+Writable property representing the [event listener](./NetworkQualityEventListener) for network quality events.
 
 ### Example
 ```swift
 let call = InfobipRTC.getActiveApplicationCall()
 call.networkQualityEventListener = self
+```
+
+\
+\
+<a name="audio-device-manager"></a>
+
+## `audioDeviceManager`
+
+### Description
+
+Read-only property representing the [audio device manager](./AudioDeviceManager) which is responsible for
+handling audio devices during the call.
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+if let call = infobipRTC.getActiveApplicationCall() {
+  let audioDeviceManager = call.audioDeviceManager
+}
 ```
 
 \
@@ -73,12 +89,8 @@ call.networkQualityEventListener = self
 
 ### Description
 
-Getter for the `options` field.
+Read-only property representing the [call options](./ApplicationCallOptions) which the call was started with.
 
-### Returns
-
-- [`ApplicationCallOptions`](./ApplicationCallOptions) - Value of the `options` field representing the call options 
-  which the call was started with.
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
@@ -94,11 +106,7 @@ let options = applicationCall.options
 
 ### Description
 
-Getter for the `status` field.
-
-### Returns
-
-- [`CallStatus`](./CallStatus) - Value of the `status` field representing the status of the call.
+Read-only property representing the [status](./CallStatus) of the call.
 
 ### Example
 
@@ -145,15 +153,7 @@ os_log("Call ID: %s", applicationCall.id())
 
 ### Description
 
-Getter for the `customData` field.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`CustomData`] - Value of the `customData` field that is defined as an object of key-value string pairs.
+Read-only property containing custom data. The value is defined as an object of key-value string pairs.
 
 ### Example
 

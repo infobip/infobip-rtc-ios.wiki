@@ -7,12 +7,7 @@
 
 ### Description
 
-Getter for the `camera` field.
-
-### Returns
-
-- [`VideoTrack?`](./VideoTrack) - Value of the `camera` field representing camera video stream. `nil` if
-  there is no camera video.
+Read-only property containing the camera [video track](./VideoTrack). `nil` if there is no camera video.
 
 ### Example
 
@@ -31,12 +26,7 @@ if let cameraVideoTrack = remoteVideo.camera, let remoteView = self.remoteView {
 
 ### Description
 
-Getter for the `screenShare` field.
-
-### Returns
-
-- [`VideoTrack?`](./VideoTrack) - Value of the `screenShare` field representing screen share video
-  stream. `nil` if there is no screen share video.
+Read-only property containing the screen share [video track](./VideoTrack). `nil` if there is no screen share video.
 
 ### Example
 

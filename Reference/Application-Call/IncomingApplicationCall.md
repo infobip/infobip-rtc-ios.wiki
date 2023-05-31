@@ -15,12 +15,8 @@
 
 ### Description
 
-Getter for the `from` field.
-
-### Returns
-
-- `from`: [`String`](https://developer.apple.com/documentation/swift/string) - Represents the identifier of the caller 
-  that made the call.
+Read-only [string](https://developer.apple.com/documentation/swift/string) property containing the identifier of the caller
+that made the call.
 
 \
 \
@@ -30,12 +26,8 @@ Getter for the `from` field.
 
 ### Description
 
-Getter for the `fromDisplayName` field.
-
-### Returns
-
-- `fromDisplayName`: [`String?`](https://developer.apple.com/documentation/swift/string) - Represents an optional display 
-  identifier of the caller that made the call.
+Read-only [string](https://developer.apple.com/documentation/swift/string) property containing an optional display
+identifier of the caller that made the call.
 
 \
 \

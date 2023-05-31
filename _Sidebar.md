@@ -106,3 +106,7 @@
 - [DTMFError](DTMFError)
 - [ErrorCode](ErrorCode)
 - [InfobipSimulator](InfobipSimulator)
+
+- [AudioDeviceEventListener](AudioDeviceEventListener)
+- [AudioDeviceIdentifier](AudioDeviceIdentifier)
+- [AudioDeviceManager](AudioDeviceManager)

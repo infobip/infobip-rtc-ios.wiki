@@ -1,5 +1,6 @@
 - [`roomCallEventListener: RoomCallEventListener?`](#room-call-event-listener)
 - [`networkQualityEventListener: NetworkQualityEventListener?`](#network-quality-event-listener)
+- [`audioDeviceManager: AudioDeviceManager`](#audio-device-manager)
 - [`options: RoomCallOptions`](#options)
 - [`status: CallStatus`](#status)
 - [`id() -> String`](#id)
@@ -34,12 +35,8 @@
 
 ### Description
 
-Getter for the `roomCallEventListener` field.
-
-### Returns
-
-- [`RoomCallEventListener`](./RoomCallEventListener) - Value of the `roomCallEventListener` field representing the
-  event handler for room call events.
+Writable property representing the
+[event handler](./RoomCallEventListener) for room call events.
 
 ### Example
 
@@ -65,18 +62,33 @@ call.networkQualityEventListener = self
 
 \
 \
+<a name="audio-device-manager"></a>
+
+## `audioDeviceManager`
+
+### Description
+
+Read-only property representing the [audio device manager](./AudioDeviceManager) which is responsible for
+handling audio devices during the call.
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let call = infobipRTC.getActiveRoomCall()
+let availableDevices = call.audioDeviceManager.availableAudioDevices
+```
+
+\
+\
 <a name="options"></a>
 
 ## `options`
 
 ### Description
 
-Getter for the `options` field.
-
-### Returns
-
-- [`RoomCallOptions`](./RoomCallOptions) - Value of the `options` field representing the call options with which the 
-  room is joined.
+Read-only property representing the [call options](./RoomCallOptions) with which the
+room is joined.
 
 ### Example
 
@@ -94,11 +106,7 @@ let options = roomCall.options
 
 ### Description
 
-Getter for the `status` field.
-
-### Returns
-
-- [`CallStatus`](./CallStatus) - Value of the `status` field representing the status of the call.
+Read-only property representing the [status](./CallStatus) of the call.
 
 ### Example
 
