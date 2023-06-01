@@ -1,5 +1,6 @@
-- [`init(_ cameraOrientation: CameraOrientation)`](#init)
+- [`init(_ cameraOrientation: CameraOrientation, _ videoMode: VideoMode)`](#init)
 - [`cameraOrientation: CameraOrientation`](#camera-orientation)
+- [`videoMode: VideoMode`](#video-mode)
 
 \
 \
@@ -15,6 +16,8 @@ Creates an instance of the `VideoOptions`.
 
 - `cameraOrientation`: [`CameraOrientation`](./CameraOrientation) - Optional enum value representing camera facing mode
   for local video. Default value is `front`.
+- `videoMode`: [`VideoMode`](./VideoMode) - Optional enum value representing video mode of the call. Default value is 
+  `presentation`.
 
 ### Returns
 
@@ -23,7 +26,7 @@ Creates an instance of the `VideoOptions`.
 ### Example
 
 ```swift
-let videoOptions = VideoOptions(CameraOrientation.front)
+let videoOptions = VideoOptions(CameraOrientation.front, VideoMode.presentation)
 ```
 
 \
@@ -34,14 +37,30 @@ let videoOptions = VideoOptions(CameraOrientation.front)
 
 ### Description
 
-Getter for the `cameraOrientation` field.
-
-### Returns
-
-- [`CameraOrientation`](./CameraOrientation) - Value of the `cameraOrientation` field representing camera facing mode.
+Writable property representing the [camera facing mode](./CameraOrientation).
 
 ### Example
 
 ```swift
 let cameraOrientation = VideoOptions().cameraOrientation
+```
+
+\
+\
+<a name="video-mode"></a>
+
+## `videoMode`
+
+### Description
+
+Writable property representing the [video mode](./VideoMode) of the call.
+
+### Returns
+
+- [`VideoMode`](./VideoMode) - Value of the `videoMode` field.
+
+### Example
+
+```swift
+let videoMode = VideoOptions().videoMode
 ```

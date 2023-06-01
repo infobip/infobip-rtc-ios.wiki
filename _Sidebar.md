@@ -5,6 +5,7 @@
     - [Getting the SDK](Getting-the-SDK)
     - [Authentication](Authentication)
     - [Permissions](Permissions)
+- [Video Distribution](Video-distribution)
 - [Integration with Calls API](Integration-with-Calls-API)
 - [Network quality events](Network-Quality-Events)
 
@@ -54,6 +55,7 @@
 
 - [AudioOptions](AudioOptions)
 - [VideoOptions](VideoOptions)
+- [VideoMode](VideoMode)
 - [DeclineOptions](DeclineOptions)
 - [CameraOrientation](CameraOrientation)
 - [RecordingOptions](RecordingOptions)
