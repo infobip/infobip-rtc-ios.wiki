@@ -110,5 +110,7 @@
 - [InfobipSimulator](InfobipSimulator)
 
 - [AudioDeviceEventListener](AudioDeviceEventListener)
-- [AudioDeviceIdentifier](AudioDeviceIdentifier)
+- [ActiveAudioDeviceChangedEvent](ActiveAudioDeviceChangedEvent)
+- [AvailableAudioDevicesChangedEvent](AvailableAudioDevicesChangedEvent)
+- [AudioDevice](AudioDevice)
 - [AudioDeviceManager](AudioDeviceManager)
