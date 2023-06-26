@@ -87,6 +87,10 @@
 - [ParticipantStartedTalkingEvent](ParticipantStartedTalkingEvent)
 - [ParticipantStoppedTalkingEvent](ParticipantStoppedTalkingEvent)
 
+- [AudioStats](AudioStats)
+- [TotalMediaStats](TotalMediaStats)
+- [CurrentMediaStats](CurrentMediaStats)
+
 - [Participant](Participant)
 - [ParticipantState](ParticipantState)
 - [ParticipantMedia](ParticipantMedia)
