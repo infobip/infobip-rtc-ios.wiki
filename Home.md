@@ -95,6 +95,8 @@ Reference documentation is also available:
 - [ParticipantLeftEvent](ParticipantLeftEvent)
 - [ParticipantStartedTalkingEvent](ParticipantStartedTalkingEvent)
 - [ParticipantStoppedTalkingEvent](ParticipantStoppedTalkingEvent)
+- [DialogJoinedEvent](DialogJoinedEvent)
+- [DialogLeftEvent](DialogLeftEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)
