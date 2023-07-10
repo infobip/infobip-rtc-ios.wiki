@@ -8,7 +8,7 @@ before the end of service date.
 
 ## Before you start
 
-Start your migration process by updating **InfobipRTC** dependency to version 2.0.0 or newer. As before, we publish it
+Start your migration process by updating **InfobipRTC** dependency to version 2.1.0 or newer. As before, we publish it
 on CocoaPods and Carthage.
 
 ## RTC SDK 2.0 changes and deprecations

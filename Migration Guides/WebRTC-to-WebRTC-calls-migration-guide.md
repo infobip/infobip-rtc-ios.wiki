@@ -1,6 +1,6 @@
 > **Note**
 >
-> Before you start with the migration, you need to upgrade the **InfobipRTC** dependency to version 2.0.0 or newer.
+> Before you start with the migration, you need to upgrade the **InfobipRTC** dependency to version 2.1.0 or newer.
 > As before, we publish it on CocoaPods and Carthage.
 
 ## [`callWebrtc(_ callWebrtcRequest: CallWebrtcRequest, _ webrtcCallOptions: WebrtcCallOptions) throws -> WebrtcCall`](./InfobipRTC#call-webrtc-with-options)
@@ -217,16 +217,17 @@ func onIncomingWebrtcCall(incomingWebrtcCallEvent: IncomingWebrtcCallEvent) {
 
 ## Recording
 
-If you already have [Recording add-on](https://www.infobip.com/docs/voice-and-video/add-ons#recording) enabled on
-account level, you can continue controlling recordings of your audio/audio-video calls via `ALWAYS` and `DISABLED`
-recording flag when
-[generating the token](https://www.infobip.com/docs/api#programmable-communications/webrtc/generate-webrtc-token)
+If you already have [Recording add-on](https://www.infobip.com/docs/voice-and-video/add-ons#recording) enabled on account
+level, you can set the recording preferences under `Channels & Numbers > WebRTC > Recording` or control it via `ALWAYS`,
+`ON_DEMAND` and `DISABLED` recording flag when [generating the token](https://www.infobip.com/docs/api#programmable-communications/webrtc/generate-webrtc-token)
 for the session.
 
-Note that the option of turning the recording on and off for each individual call is not supported at the moment,
-meaning that setting the recording flag to `ON_DEMAND` when
-[generating the token](https://www.infobip.com/docs/api#programmable-communications/webrtc/generate-webrtc-token) for
-the session is not effective. Similarly, [`WebrtcCallOptions`](./WebrtcCallOptions) do not support passing
-previously available
-[`RecordingOptions`](https://github.com/infobip/infobip-rtc-ios-1.x-deprecated/wiki/RecordingOptions) at the moment,
-however, this should be reimplemented shortly after the release.
+When `ON_DEMAND` flag is used, [`RecordingOptions`](./RecordingOptions) should be passed via
+[`WebrtcCallOptions`](./WebrtcCallOptions). Note that [`RecordingOptions`](./RecordingOptions) are different from the previously
+available [`RecordingOptions`](https://github.com/infobip/infobip-rtc-ios-1.x-deprecated/wiki/RecordingOptions) (1.x).
+
+To determine the expected behaviour when combining any of these three elements, consult the
+[`Outcome of the recording`](https://www.infobip.com/docs/voice-and-video/webrtc#recordwebrtc-calls-features) table.
+
+To access recording files, use the available [`API`](https://www.infobip.com/docs/api/channels/voice/calls/files-and-recordings/get-dialogs-recordings)
+or [`Portal`](https://portal.infobip.com/apps/voice/recording/dialogs), passing [`call identifier`](./Call#id) as the `callId` parameter.
