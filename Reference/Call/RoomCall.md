@@ -25,6 +25,7 @@
 - [`cameraOrientation(_ cameraOrientation: CameraOrientation)`](#set-camera-orientation)
 - [`pauseIncomingVideo() throws -> Void`](#pause-incoming-video)
 - [`resumeIncomingVideo() throws -> Void`](#resume-incoming-video)
+- [`lowDataMode(_ enabled: Bool) -> Void`](#low-data-mode)
 - [`leave()`](#leave)
 
 \
@@ -728,6 +729,33 @@ Resumes incoming video media.
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 let roomCall = infobipRTC.getActiveRoomCall()
 roomCall.resumeIncomingVideo()
+```
+
+\
+\
+<a name="low-data-mode"></a>
+
+## `lowDataMode(enabled)`
+
+### Description
+
+Sets data consumption for audio calls based on the `enabled` argument.
+If `enabled` is set to `true`, audio quality will worsen, as data consumption will be lower.
+
+### Arguments
+
+- `enabled`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Bool value which sets the data consumption mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let roomCall = infobipRTC.getActiveRoomCall()
+roomCall.lowDataMode(true)
 ```
 
 \

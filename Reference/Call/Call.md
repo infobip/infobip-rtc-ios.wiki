@@ -14,6 +14,7 @@
 - [`speakerphone(_ speakerphone: Bool)`](#speakerphone)
 - [`speakerphone() -> Bool`](#is-speakerphone)
 - [`sendDTMF(_ dtmf: String) throws -> Void`](#send-dtmf)
+- [`lowDataMode(_ enabled: Bool) -> Void`](#low-data-mode)
 - [`hangup()`](#hangup)
 
 \
@@ -436,6 +437,33 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 let call = infobipRTC.getActiveCall()
 call.sendDTMF("9")
+```
+
+\
+\
+<a name="low-data-mode"></a>
+
+## `lowDataMode(enabled)`
+
+### Description
+
+Sets data consumption for audio calls based on the `enabled` argument.
+If `enabled` is set to `true`, audio quality will worsen, as data consumption will be lower.
+
+### Arguments
+
+- `enabled`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Bool value which sets the data consumption mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let call = infobipRTC.getActiveCall()
+call.lowDataMode(true)
 ```
 
 \
