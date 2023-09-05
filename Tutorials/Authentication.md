@@ -6,7 +6,7 @@ subscriber's identity, we can generate a token assigned to that specific subscri
 are able to connect to our platform (using Infobip RTC SDK).
 
 To generate these tokens for your subscribers, you need to call our
-[`/webrtc/1/token`](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) HTTP API endpoint using
+[`/webrtc/1/token`](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/generate-webrtc-token) HTTP API endpoint using
 proper parameters. After you successfully authenticated your subscribers against Infobip platform, we can relate their
 token to your application. Typically, generating a token occurs after your subscribers are authenticated inside your
 application. You will receive the token in the response that you will use to make and receive calls via  

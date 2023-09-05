@@ -102,24 +102,26 @@ Once the configuration is done, your application must register for push notifica
 incoming call delegate using following code:
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let voipRegistry = PKPushRegistry(queue: DispatchQueue.main)
-voipRegistry.desiredPushTypes = [PKPushType.voIP]
-voipRegistry.delegate = self
-
-class MainController: PKPushRegistryDelegate, NotificationDelegate, IncomingApplicationCallEventListener {
+class MainController: PKPushRegistryDelegate, IncomingApplicationCallEventListener {
+    private var voipRegistry: PKPushRegistry
+    
+    init() {
+        voipRegistry = PKPushRegistry(queue: DispatchQueue.main)
+        voipRegistry.desiredPushTypes = [PKPushType.voIP]
+        voipRegistry.delegate = self
+    }
+    
+    var infobipRTC: InfobipRTC {
+        get {
+            return getInfobipRTCInstance()
+        }
+    }
+    
     func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
         if type == .voIP {
-            do {
-                let token = obtainToken()
-#if DEBUG
-                try infobipRTC.enablePushNotification(token, pushCredentials: pushCredentials, debug: true)
-#else
-                try infobipRTC.enablePushNotification(token, pushCredentials: pushCredentials)
-#endif
-            } catch {
-                os_log("Failed to register for push: %@", error.localizedDescription)
-            }
+            let token = obtainToken()
+            let debug = isDebug()
+            infobipRTC.enablePushNotification(token, pushCredentials: pushCredentials, debug: debug, pushConfigId: "454d142b-a1ad-239a-d231-227fa335aadc3")
         }
     }
     
@@ -133,19 +135,23 @@ class MainController: PKPushRegistryDelegate, NotificationDelegate, IncomingAppl
     }
     
     func pushRegistry(_ registry: PKPushRegistry, didInvalidatePushTokenFor type: PKPushType) {
-        do {
-            let token = obtainToken()
-            try infobipRTC.disablePushNotification(token)
-        } catch {
-            os_log("Failed to disable push notifications.")
-        }
+        let token = obtainToken()
+        infobipRTC.disablePushNotification(token)
     }
     
-    func onIncomingApplicationCall(incomingApplicationCallEvent: IncomingApplicationCallEvent) {
+    func onIncomingApplicationCall(_ incomingApplicationCallEvent: IncomingApplicationCallEvent) {
         let incomingApplicationCall = incomingApplicationCallEvent.incomingApplicationCall
         // Don't forget to register this call to CallKit
         incomingApplicationCall.applicationCallEventListener = ApplicationCallListener(incomingApplicationCall)
         incomingApplicationCall.accept() // or incomingApplicationCall.decline()
+    }
+    
+    func isDebug() -> Bool {
+#if DEBUG
+        return true
+#else
+        return false
+#endif
     }
 }
 
@@ -155,7 +161,6 @@ class ApplicationCallListener: ApplicationCallEventListener {
     init(_ applicationCall: ApplicationCall) {
         self.applicationCall = applicationCall
     }
-    
     ...
 }
 ```
