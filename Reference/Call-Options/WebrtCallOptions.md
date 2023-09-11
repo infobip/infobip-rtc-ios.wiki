@@ -3,7 +3,6 @@
 - [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = EmptyCustomData`](#init)
 - [`video: Bool`](#video)
 - [`videoOptions: VideoOptions`](#video-options)
-- [`customData: CustomData`](#custom-data)
 
 \
 \
@@ -20,12 +19,14 @@ Creates an instance of `WebrtcCallOptions`.
 - `audio`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the local audio
   should be enabled for the call. Enabled by default.
 - `audioOptions`: [`AudioOptions`](./AudioOptions) - Optional audio configuration to be used when making a call.
-- `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making a call.
+- `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making
+  a call.
 - `video`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the local video
   should be enabled for the call. Disabled by default.
 - `videoOptions`: [`VideoOptions`](./VideoOptions) - Optional video configuration to be used when making a call.
-- `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information. 
-   [`EmptyCustomData`](./EmptyCustomData) by default. This object will be forwarded to the remote endpoint in the incoming call event.
+- `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information.
+  [`EmptyCustomData`](./EmptyCustomData) by default. This object will be forwarded to the remote endpoint in the
+  incoming call event.
 
 ### Returns
 
@@ -85,28 +86,4 @@ Getter for the `videoOptions` field.
 
 ```swift
 let videoOptions = WebrtcCallOptions().videoOptions
-```
-
-\
-\
-<a name="custom-data"></a>
-
-## `customData`
-
-### Description
-
-Getter for the `customData` field.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`CustomData`](./CustomData) - Value of the `customData` field containing custom additional information.
-
-### Example
-
-```swift
-let customData = WebrtcCallOptions().customData
 ```

@@ -1,13 +1,14 @@
-- [`init(audio: Bool = false, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions())`](#init)
+- [`init(audio: Bool = false, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = EmptyCustomData)`](#init)
 - [`audio: Bool`](#audio)
 - [`audioOptions: AudioOptions`](#audio-options)
 - [`recordingOptions: RecordingOptions`](#recording-options)
+- [`customData: CustomData`](#custom-data)
 
 \
 \
 <a name="init"></a>
 
-## `CallOptions(audio, audioOptions, recordingOptions)`
+## `CallOptions(audio, audioOptions, recordingOptions, customData)`
 
 ### Description
 
@@ -18,7 +19,10 @@ Creates an instance of `CallOptions`.
 - `audio`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the local audio
   should be enabled for the call. Enabled by default.
 - `audioOptions`: [`AudioOptions`](./AudioOptions) - Optional audio configuration to be used when making a call.
-- `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making a call.
+- `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making
+  a call.
+- `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information.
+  [`EmptyCustomData`](./EmptyCustomData) by default.
 
 ### Returns
 
@@ -27,7 +31,8 @@ Creates an instance of `CallOptions`.
 ### Example
 
 ```swift
-let callOptions = CallOptions(audio: true, audioOptions: AudioOptions(), recordingOptions: RecordingOptions())
+let customData = ["userId": "bgxy-as45-ddf3"]
+let callOptions = CallOptions(audio: false, customData: customData)
 ```
 
 \
@@ -101,4 +106,28 @@ Getter for the `recordingOptions` field.
 
 ```swift
 let recordingOptions = CallOptions().recordingOptions
+```
+
+\
+\
+<a name="custom-data"></a>
+
+## `customData`
+
+### Description
+
+Getter for the `customData` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`CustomData`](./CustomData) - Value of the `customData` field containing custom additional information.
+
+### Example
+
+```swift
+let customData = CallOptions().customData
 ```

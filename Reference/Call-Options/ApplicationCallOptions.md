@@ -23,8 +23,8 @@ Creates an instance of `ApplicationCallOptions`.
 - `video`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the local video
   should be enabled for the call. Disabled by default.
 - `videoOptions`: [`VideoOptions`](./VideoOptions) - Optional video configuration to be used when making a call.
-- `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information. 
-  [`EmptyCustomData`](./EmptyCustomData) by default. This object will be forwarded to the remote endpoint in the incoming call event.
+- `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information.
+  [`EmptyCustomData`](./EmptyCustomData) by default. This object will be forwarded to the backend application.
 
 ### Returns
 

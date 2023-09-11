@@ -1,15 +1,16 @@
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), recordingOptions: RecordingOptions = RecordingOptions()`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = EmptyCustomData)`](#init)
 - [`audio: Bool`](#audio)
 - [`audioOptions: AudioOptions`](#audio-options)
 - [`video: Bool`](#video)
 - [`videoOptions: VideoOptions`](#video-options)
 - [`recordingOptions: RecordingOptions`](#recording-options)
+- [`customData: CustomData`](#custom-data)
 
 \
 \
 <a name="init"></a>
 
-## `RoomCallOptions(audio, audioOptions, video, videoOptions, recordingOptions)`
+## `RoomCallOptions(audio, audioOptions, video, videoOptions, recordingOptions, customData)`
 
 ### Description
 
@@ -23,7 +24,10 @@ Creates an instance of `RoomCallOptions`.
 - `video`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the local video
   should be enabled for the call. Disabled by default.
 - `videoOptions`: [`VideoOptions`](./VideoOptions) - Optional video configuration to be used when making a call.
-- `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making a call.
+- `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making
+  a call.
+- `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information related to the
+  outgoing call. [`EmptyCustomData`](./EmptyCustomData) by default.
 
 ### Returns
 
@@ -32,7 +36,8 @@ Creates an instance of `RoomCallOptions`.
 ### Example
 
 ```swift
-let roomCallOptions = RoomCallOptions(video: true, videoOptions: VideoOptions(CameraOrientation.back))
+let customData = ["userId": "bgxy-as45-ddf3"]
+let roomCallOptions = RoomCallOptions(video: true, videoOptions: VideoOptions(CameraOrientation.back), customData: customData)
 ```
 
 \
@@ -155,4 +160,28 @@ Getter for the `recordingOptions` field.
 
 ```swift
 let recordingOptions = RoomCallOptions().recordingOptions
+```
+
+\
+\
+<a name="custom-data"></a>
+
+## `customData`
+
+### Description
+
+Getter for the `customData` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`CustomData`](./CustomData) - Value of the `customData` field containing custom additional information.
+
+### Example
+
+```swift
+let customData = RoomCallOptions().customData
 ```
