@@ -19,6 +19,8 @@
 - [`onParticipantUndeaf(_ participantUndeafEvent: ParticipantUndeafEvent)`](#on-participant-undeaf)
 - [`onParticipantStartedTalking(_ participantStartedTalkingEvent: ParticipantStartedTalkingEvent)`](#on-participant-started-talking)
 - [`onParticipantStoppedTalking(_ participantStoppedTalkingEvent: ParticipantStoppedTalkingEvent)`](#on-participant-stopped-talking)
+- [`onRoomRejoining(_ roomRejoiningEvent: RoomRejoiningEvent)`](#on-room-rejoining)
+- [`onRoomRejoined(_ roomRejoinedEvent: RoomRejoinedEvent)`](#on-room-rejoined)
 
 \
 \
@@ -410,6 +412,44 @@ Method that is triggered when another participant stops talking in the room.
 
 - `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event instance which contains data
   which participant has stopped talking.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-room-rejoining"></a>
+
+## `onRoomRejoining(roomRejoiningEvent)`
+
+### Description
+
+Method that is triggered when the room call initiates rejoining process.
+
+### Arguments
+
+- `roomRejoiningEvent`: [`RoomRejoiningEvent`](./RoomRejoiningEvent) - Event instance which is used when the room call
+  initiates the rejoining process. Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-room-rejoined"></a>
+
+## `onRoomRejoined(roomRejoinedEvent)`
+
+### Description
+
+Method that is triggered when the room call has been successfully rejoined.
+
+### Arguments
+
+- `roomRejoinedEvent`: [`RoomRejoinedEvent`](./RoomRejoinedEvent) - Event instance which contains data about the room
+  that has been rejoined. Contains data about the room id, name, and the participants already inside the room.
 
 ### Returns
 

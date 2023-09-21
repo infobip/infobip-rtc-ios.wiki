@@ -25,6 +25,8 @@
 - [`onParticipantStoppedTalking(_ participantStoppedTalkingEvent: ParticipantStoppedTalkingEvent)`](#on-participant-stopped-talking)
 - [`onDialogJoined(_ dialogJoinedEvent: DialogJoinedEvent)`](#on-dialog-joined)
 - [`onDialogLeft(_ dialogLeftEvent: DialogLeftEvent)`](#on-dialog-left)
+- [`onReconnecting(_ callReconnectingEvent: CallReconnectingEvent)`](#on-reconnecting)
+- [`onReconnected(_ callReconnectedEvent: CallReconnectedEvent)`](#on-reconnected)
 
 \
 \
@@ -530,6 +532,44 @@ Method that is triggered when the call leaves the dialog.
 
 - `dialogLeftEvent`: [`DialogLeftEvent`](./DialogLeftEvent) - Event instance which contains data about the manner in which
   the dialog has been left, including the error code that the dialog has been left with, be it no error or other.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-reconnecting"></a>
+
+## `onReconnecting(callReconnectingEvent)`
+
+### Description
+
+Method that is triggered when the call initiates reconnecting process.
+
+### Arguments
+
+- `callReconnectingEvent`: [`CallReconnectingEvent`](./CallReconnectingEvent) - Event instance which is used when the
+  call initiates the reconnecting process. Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-reconnected"></a>
+
+## `onReconnected(callReconnectedEvent)`
+
+### Description
+
+Method that is triggered when the call has been successfully reconnected.
+
+### Arguments
+
+- `callReconnectedEvent`: [`CallReconnectedEvent`](./CallReconnectedEvent) - Event instance which is used when the
+  call has been reconnected. Does not contain any additional data.
 
 ### Returns
 

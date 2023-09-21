@@ -129,3 +129,5 @@ Reference documentation is also available:
 - [AvailableAudioDevicesChangedEvent](AvailableAudioDevicesChangedEvent)
 - [AudioDevice](AudioDevice)
 - [AudioDeviceManager](AudioDeviceManager)
+
+- [ReconnectHandler](ReconnectHandler)

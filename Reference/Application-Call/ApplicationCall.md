@@ -1,5 +1,6 @@
 - [`applicationCallEventListener: ApplicationCallEventListener?`](#application-call-event-listener)
 - [`networkQualityEventListener: NetworkQualityEventListener?`](#network-quality-event-listener)
+- [`reconnectHandler: ReconnectHandler?`](#reconnect-handler)
 - [`audioDeviceManager: AudioDeviceManager`](#audio-device-manager)
 - [`options: ApplicationCallOptions`](#options)
 - [`status: CallStatus`](#status)
@@ -60,6 +61,26 @@ Writable property representing the [event listener](./NetworkQualityEventListene
 ```swift
 let call = InfobipRTC.getActiveApplicationCall()
 call.networkQualityEventListener = self
+```
+
+\
+\
+<a name="reconnect-handler"></a>
+
+## `reconnectHandler`
+
+### Description
+
+Writable property representing the [`ReconnectHandler`](./ReconnectHandler). If you want to 
+receive [`CallReconnectingEvent`](./CallReconnectingEvent) and [`CallReconnectedEvent`](./CallReconnectedEvent), you
+**must** set this property with your custom implementation of the [`ReconnectHandler`](./ReconnectHandler).
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let applicationCall = infobipRTC.getActiveApplicationCall()
+let reconnectHandler = applicationCall.reconnectHandler
 ```
 
 \

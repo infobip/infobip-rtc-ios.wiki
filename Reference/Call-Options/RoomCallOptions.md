@@ -5,6 +5,7 @@
 - [`videoOptions: VideoOptions`](#video-options)
 - [`recordingOptions: RecordingOptions`](#recording-options)
 - [`customData: CustomData`](#custom-data)
+- [`autoRejoin: Bool`](#auto-rejoin)
 
 \
 \
@@ -28,6 +29,8 @@ Creates an instance of `RoomCallOptions`.
   a call.
 - `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information related to the
   outgoing call. [`EmptyCustomData`](./EmptyCustomData) by default.
+- `autoRejoin`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the room call 
+  should initiate rejoining process when connection is lost.
 
 ### Returns
 
@@ -184,4 +187,29 @@ Getter for the `customData` field.
 
 ```swift
 let customData = RoomCallOptions().customData
+```
+
+\
+\
+<a name="auto-rejoin"></a>
+
+## `autoRejoin`
+
+### Description
+
+Getter for the `autoRejoin` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `autoRejoin` field indicating whether 
+  the call should initiate rejoining process when the connection is lost.
+
+### Example
+
+```swift
+let isAutoRejoin = RoomCallOptions().autoRejoin
 ```
