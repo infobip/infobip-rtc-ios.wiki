@@ -1,14 +1,15 @@
 ## `extends` [`CallOptions`](./CallOptions)
 
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = EmptyCustomData`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = EmptyCustomData, dataChannel: Bool = false`](#init)
 - [`video: Bool`](#video)
 - [`videoOptions: VideoOptions`](#video-options)
+- [`dataChannel: Bool`](#data-channel)
 
 \
 \
 <a name="init"></a>
 
-## `WebrtcCallOptions(audio, audioOptions, recordingOptions, video, videoOptions, customData)`
+## `WebrtcCallOptions(audio, audioOptions, recordingOptions, video, videoOptions, customData, dataChannel)`
 
 ### Description
 
@@ -27,6 +28,8 @@ Creates an instance of `WebrtcCallOptions`.
 - `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information.
   [`EmptyCustomData`](./EmptyCustomData) by default. This object will be forwarded to the remote endpoint in the
   incoming call event.
+- `dataChannel`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the data
+  channel should be created for the call. Disabled by default.
 
 ### Returns
 
@@ -86,4 +89,29 @@ Getter for the `videoOptions` field.
 
 ```swift
 let videoOptions = WebrtcCallOptions().videoOptions
+```
+
+\
+\
+<a name="data-channel"></a>
+
+## `dataChannel`
+
+### Description
+
+Getter for the `dataChannel` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `dataChannel` field indicating whether the
+  data channel should be created for a call.
+
+### Example
+
+```swift
+let dataChannel = WebrtcCallOptions().dataChannel
 ```

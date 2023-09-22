@@ -12,7 +12,7 @@ Getter for the `participant` field.
 
 ### Returns
 
-- `participant`: [`Participant`](./Participant) - Represents the participant that has been undeafened.
+- [`Participant`](./Participant) - Represents the participant that has been undeafened.
 
 ### Example
 

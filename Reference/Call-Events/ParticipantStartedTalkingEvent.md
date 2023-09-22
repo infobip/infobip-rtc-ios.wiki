@@ -12,7 +12,7 @@ Getter for the `participant` field.
 
 ### Returns
 
-- `participant`: [`Participant`](./Participant) - Represents the participant that started talking.
+- [`Participant`](./Participant) - Represents the participant that started talking.
 
 ### Example
 

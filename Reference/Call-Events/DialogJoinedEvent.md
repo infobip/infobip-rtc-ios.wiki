@@ -13,7 +13,7 @@ Read-only property that represents the dialog `id`.
 
 ### Returns
 
-- `id`: [`String`](https://developer.apple.com/documentation/swift/string) - Represents the id of the dialog that
+- [`String`](https://developer.apple.com/documentation/swift/string) - Represents the id of the dialog that
   was joined, for which this event has been received.
 
 ### Example
@@ -36,7 +36,7 @@ Read-only property that represents the `remote` participant of the dialog.
 
 ### Returns
 
-- `remote`: [`Participant`](./Participant) - Represents the remote participant of the dialog,
+- [`Participant`](./Participant) - Represents the remote participant of the dialog,
   for which this event has been received.
 
 ### Example

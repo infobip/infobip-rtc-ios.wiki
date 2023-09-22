@@ -17,6 +17,7 @@
 - [`cameraOrientation() -> CameraOrientation`](#get-camera-orientation)
 - [`pauseIncomingVideo() throws -> Void`](#pause-incoming-video)
 - [`resumeIncomingVideo() throws -> Void`](#resume-incoming-video)
+- [`dataChannel() -> DataChannel?`](#get-data-channel)
 
 \
 \
@@ -491,5 +492,35 @@ Resumes incoming video media.
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 if let call = infobipRTC.getActiveCall() as? WebrtcCall {
    call.resumeIncomingVideo()
+}
+```
+
+\
+\
+<a name="get-data-channel"></a>
+
+## `dataChannel()`
+
+### Description
+
+Returns an instance of the data channel used to send data.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`DataChannel?`](./DataChannel) - Instance of the data channel. `nil` if the data channel usage is not enabled.
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+
+if let call = infobipRTC.getActiveCall() as? WebrtcCall {
+  if let dataChannel = call.dataChannel() {
+    //send text
+  }
 }
 ```

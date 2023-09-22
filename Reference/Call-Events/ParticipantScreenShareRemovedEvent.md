@@ -12,7 +12,7 @@ Getter for the `participant` field.
 
 ### Returns
 
-- `participant`: [`Participant`](./Participant) - Represents the participant that removed their screen share video.
+- [`Participant`](./Participant) - Represents the participant that removed their screen share video.
 
 ### Example
 

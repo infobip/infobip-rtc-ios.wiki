@@ -1,15 +1,16 @@
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = EmptyCustomData)`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = EmptyCustomData, dataChannel: Bool = false)`](#init)
 - [`audio: Bool`](#audio)
 - [`audioOptions: AudioOptions`](#audio-options)
 - [`video: Bool`](#video)
 - [`videoOptions: VideoOptions`](#video-options)
 - [`customData: CustomData`](#custom-data)
+- [`dataChannel: Bool`](#data-channel)
 
 \
 \
 <a name="init"></a>
 
-## `ApplicationCallOptions(audio, audioOptions, video, videoOptions, customData)`
+## `ApplicationCallOptions(audio, audioOptions, video, videoOptions, customData, dataChannel)`
 
 ### Description
 
@@ -25,6 +26,8 @@ Creates an instance of `ApplicationCallOptions`.
 - `videoOptions`: [`VideoOptions`](./VideoOptions) - Optional video configuration to be used when making a call.
 - `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information.
   [`EmptyCustomData`](./EmptyCustomData) by default. This object will be forwarded to the backend application.
+- `dataChannel`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the data 
+  channel should be created for the call. Disabled by default.
 
 ### Returns
 
@@ -157,4 +160,29 @@ Getter for the `customData` field.
 
 ```swift
 let customData = ApplicationCallOptions().customData
+```
+
+\
+\
+<a name="data-channel"></a>
+
+## `dataChannel`
+
+### Description
+
+Getter for the `dataChannel` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `dataChannel` field indicating whether the
+  data channel should be created for a call.
+
+### Example
+
+```swift
+let dataChannel = ApplicationCallOptions().dataChannel
 ```

@@ -11,7 +11,7 @@
 - [`counterpart() -> Endpoint`](#counterpart)
 - [`mute(_ shouldMute: Bool)`](#mute)
 - [`muted() -> Bool`](#muted)
-- [`speakerphone(_ speakerphone: Bool)`](#speakerphone)
+- [`speakerphone(_ speakerphone: Bool, _ completionHandler: @escaping (Error?) -> Void)`](#speakerphone)
 - [`speakerphone() -> Bool`](#is-speakerphone)
 - [`sendDTMF(_ dtmf: String) throws -> Void`](#send-dtmf)
 - [`lowDataMode(_ enabled: Bool) -> Void`](#low-data-mode)
@@ -355,7 +355,7 @@ call.mute(!call.muted())
 \
 <a name="speakerphone"></a>
 
-## `speakerphone(_ speakerphone)`
+## `speakerphone(_ speakerphone, _ completionHandler)`
 
 ### Description
 
@@ -365,6 +365,7 @@ Controls whether the audio should be played on the speakerphone. Disabled by def
 
 - `speakerphone`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if the audio should be played
   on speakerphone, otherwise `false`.
+- `completionHandler`: `(Error?) -> Void` - Completion handler receiving error if setting speakerphone fails
 
 ### Returns
 
@@ -375,7 +376,11 @@ Controls whether the audio should be played on the speakerphone. Disabled by def
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 let call = infobipRTC.getActiveCall()
-call.speakerphone(true)
+call.speakerphone(true) { error in
+    if let error = error {
+        print("An error has occurred: \(e.description)")
+    }
+}
 ```
 
 \

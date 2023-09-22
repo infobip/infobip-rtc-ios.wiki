@@ -12,7 +12,7 @@ Getter for the `participant` field.
 
 ### Returns
 
-- `participant`: [`Participant`](./Participant) - Represents the participant that left the conference.
+- [`Participant`](./Participant) - Represents the participant that left the conference.
 
 ### Example
 

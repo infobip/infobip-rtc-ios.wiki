@@ -29,6 +29,7 @@
 - [`pauseIncomingVideo() throws -> Void`](#pause-incoming-video)
 - [`resumeIncomingVideo() throws -> Void`](#resume-incoming-video)
 - [`lowDataMode(_ enabled: Bool) -> Void`](#low-data-mode)
+- [`dataChannel() -> DataChannel?`](#get-data-channel)
 - [`hangup()`](#hangup)
 
 \
@@ -458,7 +459,8 @@ Toggles whether sound should be played on the speakerphone or not. When call is 
 
 ### Arguments
 
-- `enabled`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Whether sound should be played on the speakerphone or not.
+- `speakerphone`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if the audio should be played
+  on speakerphone, otherwise `false`.
 - `completionHandler`: `(Error?) -> Void` - Completion handler receiving error if setting speakerphone fails
 
 ### Returns
@@ -470,7 +472,11 @@ Toggles whether sound should be played on the speakerphone or not. When call is 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.speakerphone(true)
+applicationCall.speakerphone(true) { error in
+    if let error = error {
+        print("An error has occurred: \(e.description)")
+    }
+}
 ```
 
 \
@@ -825,6 +831,34 @@ If `enabled` is set to `true`, audio quality will worsen, as less data will be c
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 let applicationCall = infobipRTC.getActiveApplicationCall()
 applicationCall.lowDataMode(true)
+```
+
+\
+\
+<a name="get-data-channel"></a>
+
+## `dataChannel()`
+
+### Description
+
+Returns an instance of the data channel used to send data.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`DataChannel?`](./DataChannel) - Instance of the data channel. `nil` if the data channel usage is not enabled.
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let applicationCall = infobipRTC.getActiveApplicationCall()
+if let dataChannel = applicationCall.dataChannel() {
+  //send text
+}
 ```
 
 \

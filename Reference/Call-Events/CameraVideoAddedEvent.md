@@ -12,7 +12,7 @@ Getter for the `track` field.
 
 ### Returns
 
-- `track`: [`VideoTrack`](./VideoTrack) - Represents the local camera video track.
+- [`VideoTrack`](./VideoTrack) - Represents the local camera video track.
 
 ### Example
 

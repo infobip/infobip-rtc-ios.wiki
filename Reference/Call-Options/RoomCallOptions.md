@@ -1,17 +1,18 @@
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = EmptyCustomData)`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = EmptyCustomData, dataChannel: Bool = false, autoRejoin: Bool = false`](#init)
 - [`audio: Bool`](#audio)
 - [`audioOptions: AudioOptions`](#audio-options)
 - [`video: Bool`](#video)
 - [`videoOptions: VideoOptions`](#video-options)
 - [`recordingOptions: RecordingOptions`](#recording-options)
 - [`customData: CustomData`](#custom-data)
+- [`dataChannel: Bool`](#data-channel)
 - [`autoRejoin: Bool`](#auto-rejoin)
 
 \
 \
 <a name="init"></a>
 
-## `RoomCallOptions(audio, audioOptions, video, videoOptions, recordingOptions, customData)`
+## `RoomCallOptions(audio, audioOptions, video, videoOptions, recordingOptions, customData, dataChannel, autoRejoin)`
 
 ### Description
 
@@ -29,6 +30,8 @@ Creates an instance of `RoomCallOptions`.
   a call.
 - `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information related to the
   outgoing call. [`EmptyCustomData`](./EmptyCustomData) by default.
+- `dataChannel`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the data
+  channel should be created for the call. Disabled by default.
 - `autoRejoin`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the room call 
   should initiate rejoining process when connection is lost.
 
@@ -187,6 +190,31 @@ Getter for the `customData` field.
 
 ```swift
 let customData = RoomCallOptions().customData
+```
+
+\
+\
+<a name="data-channel"></a>
+
+## `dataChannel`
+
+### Description
+
+Getter for the `dataChannel` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `dataChannel` field indicating whether the
+  data channel should be created for a call.
+
+### Example
+
+```swift
+let dataChannel = RoomCallOptions().dataChannel
 ```
 
 \

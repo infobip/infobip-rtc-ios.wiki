@@ -26,6 +26,7 @@
 - [`pauseIncomingVideo() throws -> Void`](#pause-incoming-video)
 - [`resumeIncomingVideo() throws -> Void`](#resume-incoming-video)
 - [`lowDataMode(_ enabled: Bool) -> Void`](#low-data-mode)
+- [`dataChannel() -> DataChannel?`](#get-data-channel)
 - [`leave()`](#leave)
 
 \
@@ -756,6 +757,34 @@ If `enabled` is set to `true`, audio quality will worsen, as data consumption wi
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 let roomCall = infobipRTC.getActiveRoomCall()
 roomCall.lowDataMode(true)
+```
+
+\
+\
+<a name="get-data-channel"></a>
+
+## `dataChannel()`
+
+### Description
+
+Returns an instance of the data channel used to send data.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`DataChannel?`](./DataChannel) - Instance of the data channel. `nil` if the data channel usage is not enabled.
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let roomCall = infobipRTC.getActiveRoomCall()
+if let dataChannel = roomCall.dataChannel() {
+  //send text
+}
 ```
 
 \

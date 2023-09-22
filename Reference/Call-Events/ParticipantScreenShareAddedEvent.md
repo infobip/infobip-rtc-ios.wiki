@@ -13,7 +13,7 @@ Getter for the `participant` field.
 
 ### Returns
 
-- `participant`: [`Participant`](./Participant) - Represents the participant that turned on their screen share video.
+- [`Participant`](./Participant) - Represents the participant that turned on their screen share video.
 
 ### Example
 
@@ -35,7 +35,7 @@ Getter for the `track` field.
 
 ### Returns
 
-- `track`: [`VideoTrack`](./VideoTrack) - Represents the participant's screen share track that was added.
+- [`VideoTrack`](./VideoTrack) - Represents the participant's screen share track that was added.
 
 ### Example
 

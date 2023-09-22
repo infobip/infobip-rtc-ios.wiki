@@ -13,7 +13,7 @@ Getter for the `incomingApplicationCall` field.
 
 ### Returns
 
-- `incomingApplicationCall`: [`IncomingApplicationCall`](./IncomingApplicationCall) - The incoming call object for this
+- [`IncomingApplicationCall`](./IncomingApplicationCall) - The incoming call object for this
   event.
 
 ### Example
@@ -38,7 +38,7 @@ Getter for the `customData` field.
 
 ### Returns
 
-- `customData`: [`CustomData`](./CustomData) - Value of the `customData` field, defined as an object of key-value string pairs, containing custom
+- [`CustomData`](./CustomData) - Value of the `customData` field, defined as an object of key-value string pairs, containing custom
   additional information received with the incoming application call.
 
 ### Example

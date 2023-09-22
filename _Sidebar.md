@@ -5,6 +5,7 @@
     - [Getting the SDK](Getting-the-SDK)
     - [Authentication](Authentication)
     - [Permissions](Permissions)
+    - [Getting-InfobipRTC-Client](Getting-InfobipRTC-Client)
 - [Video Distribution](Video-distribution)
 - [Integration with Calls API](Integration-with-Calls-API)
 - [Network quality events](Network-Quality-Events)
@@ -61,6 +62,9 @@
 - [RecordingOptions](RecordingOptions)
 - [RecordingType](RecordingType)
 
+- [DataChannel](DataChannel)
+- [DataChannelEventListener](DataChannelEventListener)
+
 - [CallRingingEvent](CallRingingEvent)
 - [CallEstablishedEvent](CallEstablishedEvent)
 - [CallHangupEvent](CallHangupEvent)
@@ -88,6 +92,8 @@
 - [ParticipantStoppedTalkingEvent](ParticipantStoppedTalkingEvent)
 - [DialogJoinedEvent](DialogJoinedEvent)
 - [DialogLeftEvent](DialogLeftEvent)
+- [TextDeliveredEvent](TextDeliveredEvent)
+- [TextReceivedEvent](TextReceivedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)

@@ -59,7 +59,7 @@ Getter for the `roomName` field.
 
 ### Returns
 
-- `roomName`: [`String`](https://developer.apple.com/documentation/swift/string) - Represents a name of the room which 
+- [`String`](https://developer.apple.com/documentation/swift/string) - Represents a name of the room which 
   user wants to join.
 
 \

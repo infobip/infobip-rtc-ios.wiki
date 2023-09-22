@@ -12,7 +12,7 @@ Getter for the `track` field.
 
 ### Returns
 
-- `track`: [`VideoTrack`](./VideoTrack) - Represents the local screen share video track.
+- [`VideoTrack`](./VideoTrack) - Represents the local screen share video track.
 
 ### Example
 
