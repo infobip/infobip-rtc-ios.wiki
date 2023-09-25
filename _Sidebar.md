@@ -77,6 +77,8 @@
 - [ConferenceLeftEvent](ConferenceLeftEvent)
 - [RoomJoinedEvent](RoomJoinedEvent)
 - [RoomLeftEvent](RoomLeftEvent)
+- [RoomRejoiningEvent](RoomRejoiningEvent)
+- [RoomRejoinedEvent](RoomRejoinedEvent)
 - [ParticipantCameraVideoAddedEvent](ParticipantCameraVideoAddedEvent)
 - [ParticipantCameraVideoRemovedEvent](ParticipantCameraVideoRemovedEvent)
 - [ParticipantScreenShareAddedEvent](ParticipantScreenShareAddedEvent)
@@ -113,6 +115,10 @@
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityEventListener](NetworkQualityEventListener)
 
+- [ReconnectHandler](ReconnectHandler)
+- [CallReconnectingEvent](CallReconnectingEvent)
+- [CallReconnectedEvent](CallReconnectedEvent)
+
 - [Audio](Audio)
 - [VideoTrack](VideoTrack)
 - [CallStatus](CallStatus)
@@ -126,5 +132,3 @@
 - [AvailableAudioDevicesChangedEvent](AvailableAudioDevicesChangedEvent)
 - [AudioDevice](AudioDevice)
 - [AudioDeviceManager](AudioDeviceManager)
-
-- [ReconnectHandler](ReconnectHandler)

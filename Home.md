@@ -86,6 +86,8 @@ Reference documentation is also available:
 - [ConferenceLeftEvent](ConferenceLeftEvent)
 - [RoomJoinedEvent](RoomJoinedEvent)
 - [RoomLeftEvent](RoomLeftEvent)
+- [RoomRejoiningEvent](RoomRejoiningEvent)
+- [RoomRejoinedEvent](RoomRejoinedEvent)
 - [ParticipantCameraVideoAddedEvent](ParticipantCameraVideoAddedEvent)
 - [ParticipantCameraVideoRemovedEvent](ParticipantCameraVideoRemovedEvent)
 - [ParticipantScreenShareAddedEvent](ParticipantScreenShareAddedEvent)
@@ -122,6 +124,10 @@ Reference documentation is also available:
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityEventListener](NetworkQualityEventListener)
 
+- [ReconnectHandler](ReconnectHandler)
+- [CallReconnectingEvent](CallReconnectingEvent)
+- [CallReconnectedEvent](CallReconnectedEvent)
+
 - [Audio](Audio)
 - [VideoTrack](VideoTrack)
 - [CallStatus](CallStatus)
@@ -135,5 +141,3 @@ Reference documentation is also available:
 - [AvailableAudioDevicesChangedEvent](AvailableAudioDevicesChangedEvent)
 - [AudioDevice](AudioDevice)
 - [AudioDeviceManager](AudioDeviceManager)
-
-- [ReconnectHandler](ReconnectHandler)
