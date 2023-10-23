@@ -81,12 +81,11 @@ func onTextReceived(_ textReceivedEvent: TextReceivedEvent) {
 
 ### Description
 
-Read-only property that represents the `date` of receiving the text.
+Read-only property that represents the `date` when the text was received.
 
 ### Returns
 
-- [`Date`](https://developer.apple.com/documentation/foundation/date) - Represents the date and time of receiving 
-  the text.
+- [`Date`](https://developer.apple.com/documentation/foundation/date) - Represents the date and time when the text was received.
 
 ### Example
 
