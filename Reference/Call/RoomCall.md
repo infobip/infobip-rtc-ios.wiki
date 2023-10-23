@@ -1,5 +1,6 @@
 - [`roomCallEventListener: RoomCallEventListener?`](#room-call-event-listener)
 - [`networkQualityEventListener: NetworkQualityEventListener?`](#network-quality-event-listener)
+- [`participantNetworkQualityEventListener: ParticipantNetworkQualityEventListener?`](#participant-network-quality-event-listener)
 - [`audioDeviceManager: AudioDeviceManager`](#audio-device-manager)
 - [`options: RoomCallOptions`](#options)
 - [`status: CallStatus`](#status)
@@ -51,15 +52,38 @@ let roomCallEventListener = roomCall.roomCallEventListener
 \
 \
 <a name="network-quality-event-listener"></a>
+
 ## `networkQualityEventListener`
 
 ### Description
-Configures event handler for network quality events.
+
+Writable property representing the [event listener](./NetworkQualityEventListener) for local network quality events.
 
 ### Example
+
 ```swift
-let call = InfobipRTC.getActiveRoomCall()
-call.networkQualityEventListener = self
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let roomCall = infobipRTC.getActiveRoomCall()
+roomCall.networkQualityEventListener = self
+```
+
+\
+\
+<a name="participant-network-quality-event-listener"></a>
+
+## `participantNetworkQualityEventListener`
+
+### Description
+
+Writable property representing the [event listener](./ParticipantNetworkQualityEventListener) for other participant's
+network quality events.
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let roomCall = infobipRTC.getActiveRoomCall()
+roomCall.participantNetworkQualityEventListener = self
 ```
 
 \
@@ -70,15 +94,15 @@ call.networkQualityEventListener = self
 
 ### Description
 
-Read-only property representing the [audio device manager](./AudioDeviceManager) which is responsible for
-handling audio devices during the call.
+Read-only property representing the [audio device manager](./AudioDeviceManager) which is responsible for handling audio
+devices during the call.
 
 ### Example
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveRoomCall()
-let availableDevices = call.audioDeviceManager.availableAudioDevices
+let roomCall = infobipRTC.getActiveRoomCall()
+let availableDevices = roomCall.audioDeviceManager.availableAudioDevices
 ```
 
 \
@@ -153,8 +177,8 @@ Returns a room name.
 
 ### Returns
 
-- [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `name` field representing a room 
-name chosen by a room creator.
+- [`String`](https://developer.apple.com/documentation/swift/string) - Value of the `name` field representing a room
+  name chosen by a room creator.
 
 ### Example
 
@@ -304,7 +328,8 @@ Returns a map of other participants' videos who currently have their video(s) en
 
 ### Returns
 
-- [`[String:RemoteVideo]`](./RemoteVideo) - Map that contains remote videos as values and participants' identifiers as keys.
+- [`[String:RemoteVideo]`](./RemoteVideo) - Map that contains remote videos as values and participants' identifiers as
+  keys.
 
 ### Example
 
@@ -437,9 +462,9 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 ### Arguments
 
 - `dtmf`: [`String`](https://developer.apple.com/documentation/swift/string) - One of the allowed DTMF characters:
-  - digits: `0` to `9`
-  - letters: `A` to `D`
-  - symbols: `*` and `#`
+    - digits: `0` to `9`
+    - letters: `A` to `D`
+    - symbols: `*` and `#`
 
 ### Returns
 
@@ -612,7 +637,8 @@ Returns local screen share track.
 
 ### Returns
 
-- [`VideoTrack?`](./VideoTrack) - Video track representing local screen share stream. `nil` if there is no local screen share.
+- [`VideoTrack?`](./VideoTrack) - Video track representing local screen share stream. `nil` if there is no local screen
+  share.
 
 ### Example
 
@@ -745,7 +771,8 @@ If `enabled` is set to `true`, audio quality will worsen, as data consumption wi
 
 ### Arguments
 
-- `enabled`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Bool value which sets the data consumption mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
+- `enabled`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Bool value which sets the data consumption
+  mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
 
 ### Returns
 
@@ -798,8 +825,8 @@ if let dataChannel = roomCall.dataChannel() {
 Leaves the room, which results in the following events:
 
 - user who left the room receives the [`RoomLeftEvent`](./RoomLeftEvent)
-- all the other participants who remained in the room receive the [`ParticipantLeftEvent`](./ParticipantLeftEvent) 
-referencing the participant who left the room
+- all the other participants who remained in the room receive the [`ParticipantLeftEvent`](./ParticipantLeftEvent)
+  referencing the participant who left the room
 
 ### Arguments
 

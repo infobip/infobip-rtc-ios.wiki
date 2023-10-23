@@ -2,6 +2,7 @@
 
 - [`options: WebrtcCallOptions`](#options)
 - [`webrtcCallEventListener: WebrtcCallEventListener?`](#webrtc-call-event-listener)
+- [`remoteNetworkQualityEventListener: RemoteNetworkQualityEventListener?`](#remote-network-quality-event-listener)
 - [`customData() -> CustomData`](#custom-data)
 - [`cameraVideo(cameraVideo: Bool) -> Void`](#camera-video)
 - [`screenShare(screenShare: Bool) -> Void`](#screen-share)
@@ -33,8 +34,8 @@ Read-only property representing the [call options](./WebrtcCallOptions) with whi
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-    let options = call.options
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  let options = webrtcCall.options
 }
 ```
 
@@ -50,15 +51,35 @@ Getter for the `webrtcCallEventListener` field.
 
 ### Returns
 
-- [`WebrtcCallEventListener`](./WebrtcCallEventListener) - Value of the `webrtcCallEventListener` field representing the 
+- [`WebrtcCallEventListener`](./WebrtcCallEventListener) - Value of the `webrtcCallEventListener` field representing the
   event handler for WebRTC call events.
 
 ### Example
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-    let webrtcCallEventListener = call.webrtcCallEventListener
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  webrtcCall.webrtcCallEventListener = self
+}
+```
+
+\
+\
+<a name="remote-network-quality-event-listener"></a>
+
+## `remoteNetworkQualityEventListener`
+
+### Description
+
+Writable property representing the [event listener](./RemoteNetworkQualityEventListener) for remote participant's
+network quality events.
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  webrtcCall.remoteNetworkQualityEventListener = self
 }
 ```
 
@@ -84,8 +105,8 @@ Getter for the `customData` field.
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  os_log("Custom data: %d", call.customData())
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  os_log("Custom data: %d", webrtcCall.customData())
 }
 ```
 
@@ -112,8 +133,8 @@ Controls whether camera video should be shared with the remote peer. When making
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  call.cameraVideo(cameraVideo: true)
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  webrtcCall.cameraVideo(cameraVideo: true)
 }
 ```
 
@@ -140,8 +161,8 @@ Controls whether the screen should be shared with the remote peer. This method i
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  call.screenShare(screenShare: true)
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  webrtcCall.screenShare(screenShare: true)
 }
 ```
 
@@ -168,8 +189,8 @@ Returns information whether the call has local camera video.
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  os_log("Call has local camera video: %@", call.hasLocalVideo())
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  os_log("Call has local camera video: %@", webrtcCall.hasLocalVideo())
 }
 ```
 
@@ -196,8 +217,8 @@ Returns information whether the call has local screen share.
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  os_log("Call has local screen share: %@", call.hasScreenShare())
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  os_log("Call has local screen share: %@", webrtcCall.hasScreenShare())
 }
 ```
 
@@ -224,8 +245,8 @@ Returns information whether the call has remote camera video.
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  os_log("Call has remote camera video: %@", call.hasRemoteCameraVideo())
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  os_log("Call has remote camera video: %@", webrtcCall.hasRemoteCameraVideo())
 }
 ```
 
@@ -252,8 +273,8 @@ Returns information whether the call has remote screen share.
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  os_log("Call has remote screen share: %@", call.hasRemoteScreenShare())
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  os_log("Call has remote screen share: %@", webrtcCall.hasRemoteScreenShare())
 }
 ```
 
@@ -280,8 +301,8 @@ Returns local camera track.
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  if let localCameraTrack = call.localCameraTrack() {
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  if let localCameraTrack = webrtcCall.localCameraTrack() {
     if let localView = self.localView {
       localCameraTrack.addRenderer(localView)
     }
@@ -305,15 +326,16 @@ Returns local screen share track.
 
 ### Returns
 
-- [`VideoTrack?`](./VideoTrack) - Video track representing local screen share stream. `nil` if there is no local screen share.
+- [`VideoTrack?`](./VideoTrack) - Video track representing local screen share stream. `nil` if there is no local screen
+  share.
 
 ### Example
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  if let localScreenShareTrack = call.localScreenShareTrack() {
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  if let localScreenShareTrack = webrtcCall.localScreenShareTrack() {
     if let localView = self.localView {
       localScreenShareTrack.addRenderer(localView)
     }
@@ -337,15 +359,16 @@ Returns remote camera track.
 
 ### Returns
 
-- [`VideoTrack?`](./VideoTrack) - Video track representing remote camera stream. `nil` if there is no remote camera video.
+- [`VideoTrack?`](./VideoTrack) - Video track representing remote camera stream. `nil` if there is no remote camera
+  video.
 
 ### Example
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  if let remoteCameraTrack = call.remoteCameraTrack() {
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  if let remoteCameraTrack = webrtcCall.remoteCameraTrack() {
     if let remoteView = self.remoteView {
       remoteCameraTrack.addRenderer(remoteView)
     }
@@ -369,16 +392,16 @@ Returns remote screen share track.
 
 ### Returns
 
-- [`VideoTrack?`](./VideoTrack) - Video track representing remote screen share stream. `nil` if there is no remote 
-screen share video.
+- [`VideoTrack?`](./VideoTrack) - Video track representing remote screen share stream. `nil` if there is no remote
+  screen share video.
 
 ### Example
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  if let remoteScreenShareTrack = call.remoteScreenShareTrack() {
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  if let remoteScreenShareTrack = webrtcCall.remoteScreenShareTrack() {
     if let remoteView = self.remoteView {
       remoteScreenShareTrack.addRenderer(remoteView)
     }
@@ -409,8 +432,8 @@ requested one. Default is `front`.
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  call.cameraOrientation(CameraOrientation.front)
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  webrtcCall.cameraOrientation(CameraOrientation.front)
 }
 ```
 
@@ -436,8 +459,8 @@ Returns the current camera facing mode.
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  os_log("Camera facing mode: %s", call.cameraOrientation().rawValue)
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  os_log("Camera facing mode: %s", webrtcCall.cameraOrientation().rawValue)
 }
 ```
 
@@ -463,8 +486,8 @@ Pauses incoming video media.
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-   call.pauseIncomingVideo()
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  webrtcCall.pauseIncomingVideo()
 }
 ```
 
@@ -490,8 +513,8 @@ Resumes incoming video media.
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-   call.resumeIncomingVideo()
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  webrtcCall.resumeIncomingVideo()
 }
 ```
 
@@ -517,10 +540,9 @@ Returns an instance of the data channel used to send data.
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-
-if let call = infobipRTC.getActiveCall() as? WebrtcCall {
-  if let dataChannel = call.dataChannel() {
-    //send text
+if let webrtcCall = infobipRTC.getActiveCall() as? WebrtcCall {
+  if let dataChannel = webrtcCall.dataChannel() {
+   // send text
   }
 }
 ```

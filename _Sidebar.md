@@ -112,9 +112,13 @@
 - [PhoneEndpoint](PhoneEndpoint)
 - [SipEndpoint](SipEndpoint)
 
-- [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
 - [NetworkQuality](NetworkQuality)
+- [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
+- [ParticipantNetworkQualityChangedEvent](ParticipantNetworkQualityChangedEvent)
+- [RemoteNetworkQualityChangedEvent](RemoteNetworkQualityChangedEvent)
 - [NetworkQualityEventListener](NetworkQualityEventListener)
+- [ParticipantNetworkQualityEventListener](ParticipantNetworkQualityEventListener)
+- [RemoteNetworkQualityEventListener](RemoteNetworkQualityEventListener)
 
 - [ReconnectHandler](ReconnectHandler)
 - [CallReconnectingEvent](CallReconnectingEvent)

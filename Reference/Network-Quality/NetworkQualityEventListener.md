@@ -8,12 +8,12 @@
 
 ### Description
 
-Method that is triggered when the local network quality changes.
+Method that is triggered when the local network quality has changed.
 
 ### Arguments
 
-- `networkQualityChangedEvent`: [`NetworkQualityChangedEvent`](./NetworkQualityChangedEvent) - Event instance with new
-  local network quality value
+- `networkQualityChangedEvent`: [`NetworkQualityChangedEvent`](./NetworkQualityChangedEvent) - Event instance containing
+  the new local network quality value.
 
 ### Returns
 

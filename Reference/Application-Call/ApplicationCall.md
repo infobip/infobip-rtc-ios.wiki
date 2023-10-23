@@ -1,5 +1,6 @@
 - [`applicationCallEventListener: ApplicationCallEventListener?`](#application-call-event-listener)
 - [`networkQualityEventListener: NetworkQualityEventListener?`](#network-quality-event-listener)
+- [`participantNetworkQualityEventListener: ParticipantNetworkQualityEventListener?`](#participant-network-quality-event-listener)
 - [`reconnectHandler: ReconnectHandler?`](#reconnect-handler)
 - [`audioDeviceManager: AudioDeviceManager`](#audio-device-manager)
 - [`options: ApplicationCallOptions`](#options)
@@ -40,7 +41,8 @@
 
 ### Description
 
-Writable property representing the [call event listener](./ApplicationCallEventListener) which will receive application call events.
+Writable property representing the [call event listener](./ApplicationCallEventListener) which will receive application
+call events.
 
 ### Example
 
@@ -53,15 +55,38 @@ let applicationCallEventListener = applicationCall.applicationCallEventListener
 \
 \
 <a name="network-quality-event-listener"></a>
+
 ## `networkQualityEventListener`
 
 ### Description
-Writable property representing the [event listener](./NetworkQualityEventListener) for network quality events.
+
+Writable property representing the [event listener](./NetworkQualityEventListener) for local network quality events.
 
 ### Example
+
 ```swift
-let call = InfobipRTC.getActiveApplicationCall()
-call.networkQualityEventListener = self
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let applicationCall = infobipRTC.getActiveApplicationCall()
+applicationCall.networkQualityEventListener = self
+```
+
+\
+\
+<a name="participant-network-quality-event-listener"></a>
+
+## `participantNetworkQualityEventListener`
+
+### Description
+
+Writable property representing the [event listener](./ParticipantNetworkQualityEventListener) for other participant's
+network quality events.
+
+### Example
+
+```swift
+let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let applicationCall = infobipRTC.getActiveApplicationCall()
+applicationCall.participantNetworkQualityEventListener = self
 ```
 
 \
@@ -72,7 +97,7 @@ call.networkQualityEventListener = self
 
 ### Description
 
-Writable property representing the [`ReconnectHandler`](./ReconnectHandler). If you want to 
+Writable property representing the [`ReconnectHandler`](./ReconnectHandler). If you want to
 receive [`CallReconnectingEvent`](./CallReconnectingEvent) and [`CallReconnectedEvent`](./CallReconnectedEvent), you
 **must** set this property with your custom implementation of the [`ReconnectHandler`](./ReconnectHandler).
 
@@ -99,8 +124,8 @@ handling audio devices during the call.
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveApplicationCall() {
-  let audioDeviceManager = call.audioDeviceManager
+if let applicationCall = infobipRTC.getActiveApplicationCall() {
+  let audioDeviceManager = applicationCall.audioDeviceManager
 }
 ```
 
@@ -113,7 +138,6 @@ if let call = infobipRTC.getActiveApplicationCall() {
 ### Description
 
 Read-only property representing the [call options](./ApplicationCallOptions) which the call was started with.
-
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
@@ -230,7 +254,7 @@ func onHangup(_ callHangupEvent: CallHangupEvent) {
 
 ### Description
 
-Returns time when the call started (but has not been established yet). 
+Returns time when the call started (but has not been established yet).
 
 ### Arguments
 
@@ -406,7 +430,8 @@ Toggles mute option.
 
 ### Arguments
 
-- `shouldMute`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Whether call should be muted after action or not.
+- `shouldMute`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Whether call should be muted after
+  action or not.
 
 ### Returns
 
@@ -518,9 +543,9 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 ### Arguments
 
 - `dtmf`: [`String`](https://developer.apple.com/documentation/swift/string) - One of the allowed DTMF characters:
-  - digits: `0` to `9`
-  - letters: `A` to `D`
-  - symbols: `*` and `#`
+    - digits: `0` to `9`
+    - letters: `A` to `D`
+    - symbols: `*` and `#`
 
 ### Returns
 
@@ -550,7 +575,8 @@ Toggles whether camera video should be enabled or not. For video calls it is ena
 
 ### Arguments
 
-- `cameraVideo`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Whether camera video should be enabled or not.
+- `cameraVideo`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Whether camera video should be enabled
+  or not.
 
 ### Returns
 
@@ -582,8 +608,8 @@ Returns information whether the current application call has camera video or not
 
 ### Returns
 
-- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Represents whether the application call has camera video.
-`true` if it does, otherwise `false`.
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Represents whether the application call has camera
+  video. `true` if it does, otherwise `false`.
 
 ### Example
 
@@ -605,7 +631,8 @@ Enables or disables sharing screen with the remote peer. Needs to be called afte
 
 ### Arguments
 
-- `screenShare`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Represents if screen sharing is turned on or off.
+- `screenShare`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Represents if screen sharing is turned
+  on or off.
 
 ### Returns
 
@@ -665,8 +692,8 @@ Returns local camera track.
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveApplicationCall() 
-if let localCameraTrack = call.localCameraTrack() {
+let applicationCall = infobipRTC.getActiveApplicationCall() 
+if let localCameraTrack = applicationCall.localCameraTrack() {
   if let localView = self.localView {
     localCameraTrack.addRenderer(localView)
   }
@@ -688,14 +715,14 @@ Returns local screen share track.
 ### Returns
 
 - [`VideoTrack?`](./VideoTrack) - Video track representing local screen share stream. `nil` if there is no local screen
-share video.
+  share video.
 
 ### Example
 
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveApplicationCall() 
-if let localScreenShareTrack = call.localScreenShareTrack() {
+let applicationCall = infobipRTC.getActiveApplicationCall() 
+if let localScreenShareTrack = applicationCall.localScreenShareTrack() {
   if let localView = self.localView {
     localScreenShareTrack.addRenderer(localView)
   }
@@ -819,7 +846,8 @@ If `enabled` is set to `true`, audio quality will worsen, as less data will be c
 
 ### Arguments
 
-- `enabled`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Bool value which sets the data consumption mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
+- `enabled`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Bool value which sets the data consumption
+  mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
 
 ### Returns
 
