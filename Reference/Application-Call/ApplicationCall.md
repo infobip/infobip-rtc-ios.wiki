@@ -29,7 +29,7 @@
 - [`cameraOrientation() -> CameraOrientation`](#get-camera-orientation)
 - [`pauseIncomingVideo() throws -> Void`](#pause-incoming-video)
 - [`resumeIncomingVideo() throws -> Void`](#resume-incoming-video)
-- [`lowDataMode(_ enabled: Bool) -> Void`](#low-data-mode)
+- [`audioQualityMode(_ mode: AudioQualityMode) -> Void`](#audio-quality-mode)
 - [`dataChannel() -> DataChannel?`](#get-data-channel)
 - [`hangup()`](#hangup)
 
@@ -835,19 +835,17 @@ applicationCall.resumeIncomingVideo()
 
 \
 \
-<a name="low-data-mode"></a>
+<a name="audio-quality-mode"></a>
 
-## `lowDataMode(enabled)`
+## `audioQualityMode(mode)`
 
 ### Description
 
-Sets data consumption for audio calls based on the `enabled` argument.
-If `enabled` is set to `true`, audio quality will worsen, as less data will be consumed.
+Sets the audio quality mode to a given enum value.
 
 ### Arguments
 
-- `enabled`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Bool value which sets the data consumption
-  mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
+- `mode`: [`AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio quality mode.
 
 ### Returns
 
@@ -858,7 +856,7 @@ If `enabled` is set to `true`, audio quality will worsen, as less data will be c
 ```swift
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.lowDataMode(true)
+applicationCall.audioQualityMode(.lowData)
 ```
 
 \

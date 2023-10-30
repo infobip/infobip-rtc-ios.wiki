@@ -1,5 +1,5 @@
 - [`init(_ lowDataMode: Bool`](#init)
-- [`lowDataMode: Bool`](#low-data-mode)
+- [`audioQualityMode: AudioQualityMode`](#audio-quality-mode)
 
 \
 \
@@ -13,7 +13,8 @@ Creates an instance of the `AudioOptions`.
 
 ### Arguments
 
-- `lowDataMode`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Bool value representing whether low data mode is enabled, `false` by default. 
+- `audioQualityMode`: [`AudioQualityMode`](./AudioQualityMode) - Optional enum value representing the audio quality 
+  mode. Default value is `auto`.
 
 ### Returns
 
@@ -22,18 +23,18 @@ Creates an instance of the `AudioOptions`.
 ### Example
 
 ```swift
-let audioOptions = AudioOptions(true)
+let audioOptions = AudioOptions(.lowData)
 ```
 
 \
 \
-<a name="low-data-mode"></a>
+<a name="audio-quality-mode"></a>
 
-## `lowDataMode`
+## `audioQualityMode`
 
 ### Description
 
-Getter for the `lowDataMode` field.
+Getter for the `audioQualityMode` field.
 
 ### Arguments
 
@@ -41,12 +42,12 @@ Getter for the `lowDataMode` field.
 
 ### Returns
 
-- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `lowDataMode` field indicating whether the
-  low data mode is enabled or not. If low data mode is enabled, audio quality will be poorer, as less data will be consumed.
+- [`AudioQualityMode`](./AudioQualityMode) - Enum value of the `audioQualityMode` field that represents how data 
+  consumption affects audio quality.
 
 ### Example
 
 ```swift
-let isLowDataModeEnabled = AudioOptions().lowDataMode
+let audioQualityMode = AudioOptions().audioQualityMode
 ```
 
