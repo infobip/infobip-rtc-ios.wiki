@@ -30,23 +30,32 @@ Read-only property representing the [status](./CallStatus) of the call.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveCall()
-os_log("Call status: %s", call.status)
+// Retrieve the active call and get the status
+let call = getInfobipRTCInstance().getActiveCall()
+let status = call?.status
 ```
 
 \
 \
 <a name="network-quality-event-listener"></a>
+
 ## `networkQualityEventListener`
 
 ### Description
-Configures event handler for network quality events.
+
+Writable property representing the [event listener](./NetworkQualityEventListener) for local network quality events.
 
 ### Example
+
 ```swift
-let call = InfobipRTC.getActiveCall()
-call.networkQualityEventListener = self
+// Retrieve the active call
+let call = getInfobipRTCInstance().getActiveCall()
+
+// Set the network quality event listener to be handled by 'self'
+call?.networkQualityEventListener = self
+
+// Get the network quality event listener
+let networkQualityEventListener = call?.networkQualityEventListener
 ```
 
 \
@@ -63,9 +72,9 @@ handling audio devices during the call.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveCall()
-let audioDeviceManager = call.audioDeviceManager
+// Retrieve the active call and get the audio device manager
+let call = getInfobipRTCInstance().getActiveCall()
+let audioDeviceManager = call?.audioDeviceManager
 ```
 
 \
@@ -89,11 +98,9 @@ Returns a unique call identifier on Infobip RTC platform.
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-
-let call = infobipRTC.callWebrtc(CallWebrtcRequest(token, "Alice", self))
-os_log("Call ID: %s", call.id())
+// Retrieve the active call and get the call ID
+let call = getInfobipRTCInstance().getActiveCall()
+let callId = call?.id()
 ```
 
 \
@@ -104,7 +111,8 @@ os_log("Call ID: %s", call.id())
 
 ### Description
 
-Returns call duration in seconds calculated from the time call was established. `0` if the call has not been established yet.
+Returns call duration in seconds calculated from the time call was established. `0` if the call has not been established
+yet.
 
 ### Arguments
 
@@ -117,13 +125,13 @@ Returns call duration in seconds calculated from the time call was established. 
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+// Retrieve the active call
+let call = getInfobipRTCInstance().getActiveCall()
 
-let call = infobipRTC.callWebrtc(CallWebrtcRequest(token, "Alice", self))
-...
+// Define a function to handle the hangup event
 func onHangup(_ callHangupEvent: CallHangupEvent) {
-  os_log("Call duration: %d", call.duration())
+    // Get the duration of the active call
+    let duration = call?.duration()
 }
 ```
 
@@ -135,7 +143,7 @@ func onHangup(_ callHangupEvent: CallHangupEvent) {
 
 ### Description
 
-Returns time when the call started (but has not been established yet). 
+Returns time when the call started (but has not been established yet).
 
 ### Arguments
 
@@ -148,9 +156,9 @@ Returns time when the call started (but has not been established yet).
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveCall()
-os_log("Start time: %@", call.startTime())
+// Retrieve the active call and get the start time
+let call = getInfobipRTCInstance().getActiveCall()
+let startTime = call?.startTime()
 ```
 
 \
@@ -175,14 +183,13 @@ Returns time when the call was established. `nil` if the call has not been estab
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+// Retrieve the active call
+let call = getInfobipRTCInstance().getActiveCall()
 
-let callWebrtcRequest = CallWebrtcRequest(token, destination: "Alice", webrtcCallEventListener: self)
-let call = infobipRTC.callWebrtc(callWebrtcRequest)
-...
+// Define a function to handle the call established event
 func onEstablished(_ callEstablishedEvent: CallEstablishedEvent) {
-  os_log("Establish time: %@", call.establishTime())
+    // Get the establish time of the active call
+    let establishTime = call?.establishTime()
 }
 ```
 
@@ -202,20 +209,19 @@ Returns time when the call finished. `nil` if the call has not finished yet.
 
 ### Returns
 
-- [`Date?`](https://developer.apple.com/documentation/foundation/date) - Time when the call has finished 
-([`CallHangupEvent`](./CallHangupEvent) was fired)
+- [`Date?`](https://developer.apple.com/documentation/foundation/date) - Time when the call has finished
+  ([`CallHangupEvent`](./CallHangupEvent) was fired)
 
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+// Retrieve the active call
+let call = getInfobipRTCInstance().getActiveCall()
 
-let callWebrtcRequest = CallWebrtcRequest(token, destination: "Alice", webrtcCallEventListener: self)
-let call = infobipRTC.callWebrtc(callWebrtcRequest)
-...
+// Define a function to handle the hangup event
 func onHangup(_ callHangupEvent: CallHangupEvent) {
-  os_log("Call finished at: %@", call.endTime())
+    // Get the end time of the active call
+    let endTime = call?.endTime()
 }
 ```
 
@@ -240,9 +246,9 @@ Returns the endpoint from which the call originated.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveCall()
-let source = call.source()
+// Retrieve the active call and get the source endpoint
+let call = getInfobipRTCInstance().getActiveCall()
+let source = call?.source()
 ```
 
 \
@@ -266,9 +272,9 @@ Returns the endpoint which received the call.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveCall()
-let destination = call.destination()
+// Retrieve the active call and get the destination endpoint
+let call = getInfobipRTCInstance().getActiveCall()
+let destination = call?.destination()
 ```
 
 \
@@ -292,16 +298,16 @@ Returns the remote endpoint which is participating in the call.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveCall()
-let counterpart = call.counterpart()
+// Retrieve the active call and get the counterpart endpoint
+let call = getInfobipRTCInstance().getActiveCall()
+let counterpart = call?.counterpart()
 ```
 
 \
 \
 <a name="mute"></a>
 
-## `mute(_ shouldMute)`
+## `mute(shouldMute)`
 
 ### Description
 
@@ -319,9 +325,9 @@ Controls whether the user's audio in the call should be muted after this action.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveCall()
-call.mute(true)
+// Mute the active call
+let call = getInfobipRTCInstance().getActiveCall()
+call?.mute(true)
 ```
 
 \
@@ -345,17 +351,16 @@ Returns information whether the user's audio in the call is muted.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveCall()
-// toggle audio depending on the current state
-call.mute(!call.muted())
+// Retrieve the active call and check if it's muted
+let call = getInfobipRTCInstance().getActiveCall()
+let muted = call?.muted()
 ```
 
 \
 \
 <a name="speakerphone"></a>
 
-## `speakerphone(_ speakerphone, _ completionHandler)`
+## `speakerphone(speakerphone, completionHandler)`
 
 ### Description
 
@@ -374,9 +379,10 @@ Controls whether the audio should be played on the speakerphone. Disabled by def
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveCall()
-call.speakerphone(true) { error in
+// Enable speakerphone for the active call
+let call = getInfobipRTCInstance().getActiveCall()
+call?.speakerphone(true) { error in
+    // Handle any errors that may occur
     if let error = error {
         print("An error has occurred: \(e.description)")
     }
@@ -405,17 +411,16 @@ Returns information whether speakerphone is enabled.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveCall()
-// toggle speakerphone depending on the current state
-call.speakerphone(!call.speakerphone())
+// Retrieve the active call and check if speakerphone is enabled
+let call = getInfobipRTCInstance().getActiveCall()
+let speakerphoneEnabled = call?.speakerphone()
 ```
 
 \
 \
 <a name="send-dtmf"></a>
 
-## `sendDTMF(_ dtmf)`
+## `sendDTMF(dtmf)`
 
 ### Description
 
@@ -424,9 +429,9 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 ### Arguments
 
 - `dtmf`: [`String`](https://developer.apple.com/documentation/swift/string) - One of the allowed DTMF characters:
-  - digits: `0` to `9`
-  - letters: `A` to `D`
-  - symbols: `*` and `#`
+    - digits: `0` to `9`
+    - letters: `A` to `D`
+    - symbols: `*` and `#`
 
 ### Returns
 
@@ -439,9 +444,9 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveCall()
-call.sendDTMF("9")
+// Send DTMF tone "9" through the active call
+let call = getInfobipRTCInstance().getActiveCall()
+call?.sendDTMF("9")
 ```
 
 \
@@ -465,9 +470,9 @@ Sets the audio quality mode to a given enum value.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveCall()
-call.audioQualityMode(.lowData)
+// Set the audio quality mode to low data for the active call
+let call = getInfobipRTCInstance().getActiveCall()
+call?.audioQualityMode(.lowData)
 ```
 
 \
@@ -478,7 +483,7 @@ call.audioQualityMode(.lowData)
 
 ### Description
 
-Hangs up the call, which ends up in both parties receiving the [`CallHangupEvent`](./CallHangupEvent), after 
+Hangs up the call, which ends up in both parties receiving the [`CallHangupEvent`](./CallHangupEvent), after
 the hangup is processed by Infobip WebRTC platform.
 
 ### Arguments
@@ -492,7 +497,7 @@ the hangup is processed by Infobip WebRTC platform.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let call = infobipRTC.getActiveCall()
-call.hangup()
+// Hang up the active call
+let call = getInfobipRTCInstance().getActiveCall()
+call?.hangup()
 ```

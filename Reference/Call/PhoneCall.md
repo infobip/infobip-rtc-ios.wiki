@@ -16,10 +16,9 @@ Read-only property representing the [call options](./PhoneCallOptions) with whic
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? PhoneCall {
-    let options = call.options
-}
+// Retrieve the active phone call and get the call options
+let phoneCall = getInfobipRTCInstance().getActiveCall() as? PhoneCall
+let options = phoneCall?.options
 ```
 
 \
@@ -40,9 +39,12 @@ Getter and setter for the `phoneCallEventListener` field.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? PhoneCall {
-    call.phoneCallEventListener = self // Setter
-    let phoneCallEventListener = call.phoneCallEventListener // Getter
-}
+// Retrieve the active phone call
+let phoneCall = getInfobipRTCInstance().getActiveCall() as? PhoneCall
+
+// Set the phone call event listener to be handled by 'self'
+phoneCall?.phoneCallEventListener = self
+
+// Get the phone call event listener
+let phoneCallEventListener = phoneCall.phoneCallEventListener
 ```

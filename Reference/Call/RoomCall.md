@@ -13,8 +13,8 @@
 - [`remoteVideos() -> [String:RemoteVideo]`](#remote-videos)
 - [`mute(_ shouldMute: Bool)`](#mute)
 - [`muted() -> Bool`](#muted)
-- [`speakerphone(_ speakerphone: Bool)`](#speakerphone)
-- [`speakerphone() -> Bool`](#is-speakerphone)
+- [`speakerphone(_ speakerphone: Bool, _ completionHandler: @escaping (Error?) -> Void)`](#set-speakerphone)
+- [`speakerphone() -> Bool`](#get-speakerphone)
 - [`sendDTMF(_ dtmf: String) throws -> Void`](#send-dtmf)
 - [`cameraVideo(cameraVideo: Bool) -> Void`](#camera-video)
 - [`hasCameraVideo() -> Bool`](#has-camera-video)
@@ -28,6 +28,9 @@
 - [`resumeIncomingVideo() throws -> Void`](#resume-incoming-video)
 - [`audioQualityMode(_ mode: AudioQualityMOde) -> Void`](#audio-quality-mode)
 - [`dataChannel() -> DataChannel?`](#get-data-channel)
+- [`videoFilter(_ videoFilter: VideoFilter?) -> Void`](#set-video-filter)
+- [`videoFilter() -> VideoFilter?`](#get-video-filter)
+- [`clearVideoFilter() -> Void`](#clear-video-filter)
 - [`leave()`](#leave)
 
 \
@@ -44,9 +47,14 @@ Writable property representing the
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-let roomCallEventListener = roomCall.roomCallEventListener
+// Retrieve the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+
+// Set the room call event listener to be handled by 'self'
+roomCall?.roomCallEventListener = self
+
+// Get the room call event listener
+let roomCallEventListener = roomCall?.roomCallEventListener
 ```
 
 \
@@ -62,9 +70,14 @@ Writable property representing the [event listener](./NetworkQualityEventListene
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-roomCall.networkQualityEventListener = self
+// Retrieve the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+
+// Set the network quality event listener to be handled by 'self'
+roomCall?.networkQualityEventListener = self
+
+// Get the network quality event listener
+let networkQualityEventListener = roomCall?.networkQualityEventListener
 ```
 
 \
@@ -81,9 +94,14 @@ network quality events.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-roomCall.participantNetworkQualityEventListener = self
+// Retrieve the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+
+// Set the participant network quality event listener to be handled by 'self'
+roomCall?.participantNetworkQualityEventListener = self
+
+// Get the participant network quality event listener
+let participantNetworkQualityEventListener = roomCall?.participantNetworkQualityEventListener
 ```
 
 \
@@ -100,9 +118,9 @@ devices during the call.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-let availableDevices = roomCall.audioDeviceManager.availableAudioDevices
+// Retrieve the active room call and get the audio device manager
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let audioDeviceManager = roomCall?.audioDeviceManager
 ```
 
 \
@@ -119,9 +137,9 @@ room is joined.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-let options = roomCall.options
+// Retrieve the active room call and get the call options
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let options = roomCall?.options
 ```
 
 \
@@ -137,9 +155,9 @@ Read-only property representing the [status](./CallStatus) of the call.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-os_log("Call status: %s", roomCall.status)
+// Retrieve the active room call and get the status
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let status = roomCall?.status
 ```
 
 \
@@ -160,9 +178,9 @@ Returns a unique room call identifier.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-os_log("Room ID: %s", roomCall.id())
+// Retrieve the active room call and get the room ID
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let roomCallId = roomCall?.id()
 ```
 
 \
@@ -183,9 +201,9 @@ Returns a room name.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-os_log("Room name: %s", roomCall.name())
+// Retrieve the active room call and get the room name
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let name = roomCall?.name()
 ```
 
 \
@@ -209,14 +227,13 @@ Returns call duration in seconds calculated from the time of joining a room. Ini
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+// Retrieve the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
 
-let roomRequest = RoomRequest(token, roomName: "room-demo", roomCallEventListener: self)
-let roomCall = infobipRTC.joinRoom(roomRequest)
-...
+// Define a function to handle the room left event
 func onRoomLeft(_ roomLeftEvent: RoomLeftEvent) {
-  os_log("Call duration: %d", roomCall.duration())
+    // Get the duration of the active room call
+    let duration = roomCall?.duration()
 }
 ```
 
@@ -241,14 +258,13 @@ Returns time when the user has joined the room. Initially, joinTime is `null`.
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+// Retrieve the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
 
-let roomRequest = RoomRequest(token, roomName: "room-demo", roomCallEventListener: self)
-let roomCall = infobipRTC.joinRoom(roomRequest)
-...
-func onEstablished(_ callEstablishedEvent: CallEstablishedEvent) {
-  os_log("Establish time: %@", roomCall.joinTime())
+// Define a function to handle the room joined event
+func onRoomJoined(_ roomJoinedEvent: RoomJoinedEvent) {
+    // Get the join time of the active room call
+    let joinTime = roomCall?.joinTime()
 }
 ```
 
@@ -273,14 +289,13 @@ Returns time when the user has left the room. Initially, leaveTime is `null`.
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+// Retrieve the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
 
-let roomRequest = RoomRequest(token, roomName: "room-demo", roomCallEventListener: self)
-let roomCall = infobipRTC.joinRoom(roomRequest)
-...
+// Define a function to handle the room left event
 func onRoomLeft(_ roomLeftEvent: RoomLeftEvent) {
-  os_log("Left room at: %d", roomCall.leaveTime())
+    // Get the leave time of the active room call
+    let leaveTime = roomCall?.leaveTime()
 }
 ```
 
@@ -305,11 +320,9 @@ Returns the list of participants currently present in the room.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-for (_, value) in roomCall.participants() {
-    os_log("Participant name: %s", value.endpoint.displayIdentifier)
-}
+// Retrieve the active room call and get the list of participants
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let participants = roomCall?.participants()
 ```
 
 \
@@ -334,17 +347,16 @@ Returns a map of other participants' videos who currently have their video(s) en
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-let remoteVideos = roomCall.remoteVideos()
-os_log("Number of participants with video in the room is %d", remoteVideos.keys.count)
+// Retrieve the active room call and get the map of remote videos for every participant that has video(s) enabled
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let remoteVideos = roomCall?.remoteVideos()
 ```
 
 \
 \
 <a name="mute"></a>
 
-## `mute(_ shouldMute)`
+## `mute(shouldMute)`
 
 ### Description
 
@@ -362,9 +374,9 @@ Controls whether the user's audio in the room call should be muted after this ac
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-roomCall.mute(true)
+// Mute the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+roomCall?.mute(true)
 ```
 
 \
@@ -388,26 +400,26 @@ Returns information whether the user's audio in the room is muted.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-// toggle audio depending on the current state
-roomCall.mute(!roomCall.muted())
+// Retrieve the active room call and check if it's muted
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let muted = roomCall?.muted()
 ```
 
 \
 \
-<a name="speakerphone"></a>
+<a name="set-speakerphone"></a>
 
-## `speakerphone(speakerphone)`
+## `speakerphone(speakerphone, completionHandler)`
 
 ### Description
 
-Controls whether the audio should be played on the speakerphone. Disabled by default.
+Toggles whether sound should be played on the speakerphone or not. When call is started, it is disabled by default.
 
 ### Arguments
 
 - `speakerphone`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if the audio should be played
   on speakerphone, otherwise `false`.
+- `completionHandler`: `(Error?) -> Void` - Completion handler receiving error if setting speakerphone fails
 
 ### Returns
 
@@ -416,20 +428,25 @@ Controls whether the audio should be played on the speakerphone. Disabled by def
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-roomCall.speakerphone(true)
+// Enable speakerphone for the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+roomCall?.speakerphone(true) { error in
+    // Handle any errors that may occur
+    if let error = error {
+        print("An error has occurred: \(e.description)")
+    }
+}
 ```
 
 \
 \
-<a name="is-speakerphone"></a>
+<a name="get-speakerphone"></a>
 
 ## `speakerphone()`
 
 ### Description
 
-Returns information whether speakerphone is enabled.
+Returns information whether speakerphone is enabled or not.
 
 ### Arguments
 
@@ -437,16 +454,14 @@ Returns information whether speakerphone is enabled.
 
 ### Returns
 
-- [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if the speakerphone is enabled,
-  otherwise `false`.
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Is speakerphone on
 
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-// toggle speakerphone depending on the current state
-roomCall.speakerphone(!roomCall.speakerphone())
+// Retrieve the active room call and check if speakerphone is enabled
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let speakerphoneEnabled = roomCall?.speakerphone()
 ```
 
 \
@@ -477,9 +492,9 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-roomCall.sendDTMF("9")
+// Send DTMF tone "9" through the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+roomCall?.sendDTMF("9")
 ```
 
 \
@@ -504,9 +519,9 @@ Controls whether the local camera video should be enabled.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-roomCall.cameraVideo(cameraVideo: true)
+// Enable camera video for the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+roomCall?.cameraVideo(true)
 ```
 
 \
@@ -531,9 +546,9 @@ Returns information whether the user has local camera video enabled.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-os_log("User has camera video: %@", roomCall.hasCameraVideo())
+// Retrieve the active room call and check if camera video is enabled
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let hasCameraVideo = roomCall?.hasCameraVideo()
 ```
 
 \
@@ -558,9 +573,9 @@ Controls whether the local screen share video should be enabled.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-roomCall.screenShare(screenShare: true)
+// Enable screen sharing for the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+roomCall?.screenShare(true)
 ```
 
 \
@@ -585,9 +600,9 @@ Returns information whether the user has local screen share video enabled.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-os_log("User has screen share video: %@", roomCall.hasScreenShare())
+// Retrieve the active room call and check if screen sharing is enabled
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let hasScreenShare = roomCall?.hasScreenShare()
 ```
 
 \
@@ -611,13 +626,15 @@ Returns local camera track.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+// Retrieve the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
 
-let roomCall = infobipRTC.getActiveRoomCall()
-if let localCameraTrack = roomCall.localCameraTrack() {
-  if let localView = self.localView 
-      localCameraTrack.addRenderer(localView)
-  }
+// Check if there is a local camera track
+if let localCameraTrack = roomCall?.localCameraTrack() {
+    // If there is a local view available, add the camera track renderer to it
+    if let localView = self.localView {
+        localCameraTrack.addRenderer(localView)
+    }
 }
 ```
 
@@ -643,14 +660,43 @@ Returns local screen share track.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+// Retrieve the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
 
-let roomCall = infobipRTC.getActiveRoomCall()
-if let localScreenShareTrack = roomCall.localScreenShareTrack() {
-  if let localView = self.localView 
-      localScreenShareTrack.addRenderer(localView)
-  }
+// Check if there is a local screen share track
+if let localScreenShareTrack = roomCall?.localScreenShareTrack() {
+    // If there is a local view available, add the screen share track renderer to it
+    if let localView = self.localView {
+        localScreenShareTrack.addRenderer(localView)
+    }
 }
+```
+
+\
+\
+<a name="set-camera-orientation"></a>
+
+## `cameraOrientation(cameraOrientation)`
+
+### Description
+
+Change the local camera facing mode. No action will be performed if the current camera facing mode is the same as the
+requested one. Default is `front`.
+
+### Arguments
+
+- `cameraOrientation`: [`CameraOrientation`](./CameraOrientation) - Camera facing mode.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```swift
+// Set the camera orientation to front for the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+roomCall?.cameraOrientation(CameraOrientation.front)
 ```
 
 \
@@ -674,36 +720,9 @@ Returns the current camera facing mode.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-os_log("Camera facing mode: %s", roomCall.cameraOrientation().rawValue)
-```
-
-\
-\
-<a name="set-camera-orientation"></a>
-
-## `cameraOrientation(_ cameraOrientation)`
-
-### Description
-
-Change the local camera facing mode. No action will be performed if the current camera facing mode is the same as the
-requested one. Default is `front`.
-
-### Arguments
-
-- `cameraOrientation`: [`CameraOrientation`](./CameraOrientation) - Camera facing mode.
-
-### Returns
-
-- `N/A`
-
-### Example
-
-```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-roomCall.cameraOrientation(CameraOrientation.front) 
+// Retrieve the active room call and get the camera orientation
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let cameraOrientation = roomCall?.cameraOrientation()
 ```
 
 \
@@ -727,9 +746,9 @@ Pauses incoming video media.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-roomCall.pauseIncomingVideo()
+// Pause the incoming video for the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+roomCall?.pauseIncomingVideo()
 ```
 
 \
@@ -753,9 +772,9 @@ Resumes incoming video media.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-roomCall.resumeIncomingVideo()
+// Resume the incoming video for the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+roomCall?.resumeIncomingVideo()
 ```
 
 \
@@ -779,9 +798,9 @@ Sets the audio quality mode to a given enum value.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-roomCall.audioQualityMode(.lowData)
+// Set the audio quality mode to low data for the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+roomCall?.audioQualityMode(.lowData)
 ```
 
 \
@@ -805,11 +824,93 @@ Returns an instance of the data channel used to send data.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-if let dataChannel = roomCall.dataChannel() {
-  //send text
+// Retrieve the active room call and get the data channel
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+if let dataChannel = roomCall?.dataChannel() {
+  // Send text using the data channel
 }
+```
+
+\
+\
+<a name="set-video-filter"></a>
+
+## `videoFilter(videoFilter?)`
+
+### Description
+
+This method sets the video filter to be used during the video call. Passing `nil` will remove and release any already
+existing video filter.
+
+### Arguments
+
+- `videoFilter`: [`VideoFilter?`](./VideoFilter) - An instance of `VideoFilter`.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```swift
+// Create a video filter
+let videoFilter = createVideoFilter()
+
+// Set the video filter for the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+roomCall?.videoFilter(videoFilter)
+```
+
+\
+\
+<a name="get-video-filter"></a>
+
+## `videoFilter()`
+
+### Description
+
+This method returns the instance of [`VideoFilter`](./VideoFilter) currently in use or `nil` if no video filter is set.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`VideoFilter?`](./VideoFilter) - An instance of `VideoFilter`.
+
+### Example
+
+```swift
+// Retrieve the active room call and get the video filter
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let videoFilter = roomCall?.videoFilter()
+```
+
+\
+\
+<a name="clear-video-filter"></a>
+
+## `clearVideoFilter()`
+
+### Description
+
+This convenience method removes the video filter if it is present.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```swift
+// Clear the video filter for the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+roomCall?.clearVideoFilter()
 ```
 
 \
@@ -837,7 +938,7 @@ Leaves the room, which results in the following events:
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let roomCall = infobipRTC.getActiveRoomCall()
-roomCall.leave()
+// Leave the active room call
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+roomCall?.leave()
 ```

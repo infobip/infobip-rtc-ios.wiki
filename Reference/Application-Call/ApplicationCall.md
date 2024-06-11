@@ -31,6 +31,9 @@
 - [`resumeIncomingVideo() throws -> Void`](#resume-incoming-video)
 - [`audioQualityMode(_ mode: AudioQualityMode) -> Void`](#audio-quality-mode)
 - [`dataChannel() -> DataChannel?`](#get-data-channel)
+- [`videoFilter(_ videoFilter: VideoFilter?) -> Void`](#set-video-filter)
+- [`videoFilter() -> VideoFilter?`](#get-video-filter)
+- [`clearVideoFilter() -> Void`](#clear-video-filter)
 - [`hangup()`](#hangup)
 
 \
@@ -47,9 +50,14 @@ call events.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-let applicationCallEventListener = applicationCall.applicationCallEventListener
+// Retrieve the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+
+// Set the application call event listener to be handled by 'self'
+applicationCall?.applicationCallEventListener = self
+
+// Get the application call event listener
+let applicationCallEventListener = applicationCall?.applicationCallEventListener
 ```
 
 \
@@ -65,9 +73,14 @@ Writable property representing the [event listener](./NetworkQualityEventListene
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.networkQualityEventListener = self
+// Retrieve the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+
+// Set the network quality event listener to be handled by 'self'
+applicationCall?.networkQualityEventListener = self
+
+// Get the network quality event listener
+let networkQualityEventListener = applicationCall?.networkQualityEventListener
 ```
 
 \
@@ -84,9 +97,14 @@ network quality events.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.participantNetworkQualityEventListener = self
+// Retrieve the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+
+// Set the participant network quality event listener to be handled by 'self'
+applicationCall?.participantNetworkQualityEventListener = self
+
+// Get the participant network quality event listener
+let participantNetworkQualityEventListener = applicationCall?.participantNetworkQualityEventListener
 ```
 
 \
@@ -104,9 +122,14 @@ receive [`CallReconnectingEvent`](./CallReconnectingEvent) and [`CallReconnected
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-let reconnectHandler = applicationCall.reconnectHandler
+// Retrieve the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+
+// Set the reconnect handler to be handled by 'self'
+applicationCall?.reconnectHandler = self
+
+// Get the reconnect handler
+let reconnectHandler = applicationCall?.reconnectHandler
 ```
 
 \
@@ -123,10 +146,9 @@ handling audio devices during the call.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let applicationCall = infobipRTC.getActiveApplicationCall() {
-  let audioDeviceManager = applicationCall.audioDeviceManager
-}
+// Retrieve the active application call and get the audio device manager
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let audioDeviceManager = applicationCall?.audioDeviceManager
 ```
 
 \
@@ -140,9 +162,9 @@ if let applicationCall = infobipRTC.getActiveApplicationCall() {
 Read-only property representing the [call options](./ApplicationCallOptions) which the call was started with.
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-let options = applicationCall.options
+// Retrieve the active application call and get the call options
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let options = applicationCall?.options
 ```
 
 \
@@ -158,9 +180,9 @@ Read-only property representing the [status](./CallStatus) of the call.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-os_log("Call status: %s", applicationCall.status)
+// Retrieve the active application call and get the status
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let status = applicationCall?.status
 ```
 
 \
@@ -184,12 +206,9 @@ Returns a unique call identifier.
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
-let applicationCall = infobipRTC.callApplication(callApplicationRequest)
-os_log("Call ID: %s", applicationCall.id())
+// Retrieve the active application call and get the call ID
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let applicationCallId = applicationCall?.id()
 ```
 
 \
@@ -205,13 +224,9 @@ Read-only property containing custom data. The value is defined as an object of 
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
-let applicationCall = infobipRTC.callApplication(callApplicationRequest)
-...
-os_log("Custom data: %d", applicationCall.customData())
+// Retrieve the active application call and get the custom data
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let customData = applicationCall?.customData()
 ```
 
 \
@@ -235,14 +250,13 @@ Returns call duration in seconds calculated from the time call was established. 
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+// Retrieve the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
 
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
-let applicationCall = infobipRTC.callApplication(callApplicationRequest)
-...
+// Define a function to handle the hangup event
 func onHangup(_ callHangupEvent: CallHangupEvent) {
-  os_log("Call duration: %d", applicationCall.duration())
+    // Get the duration of the active application call
+    let duration = applicationCall?.duration()
 }
 ```
 
@@ -267,12 +281,9 @@ Returns time when the call started (but has not been established yet).
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
-let applicationCall = infobipRTC.callApplication(callApplicationRequest)
-os_log("Start time: %@", applicationCall.startTime())
+// Retrieve the active application call and get the start time
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let startTime = applicationCall?.startTime()
 ```
 
 \
@@ -296,14 +307,13 @@ Returns time when the call was established. Initially, establishTime is `nil`.
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+// Retrieve the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
 
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
-let applicationCall = infobipRTC.callApplication(callApplicationRequest)
-...
+// Define a function to handle the call established event
 func onEstablished(_ callEstablishedEvent: CallEstablishedEvent) {
-  os_log("Establish time: %@", applicationCall.establishTime())
+    // Get the establish time of the active application call
+    let establishTime = applicationCall?.establishTime()
 }
 ```
 
@@ -328,14 +338,13 @@ Returns time when the call finished. Initially, endTime is `nil`.
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+// Retrieve the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
 
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
-let applicationCall = infobipRTC.callApplication(callApplicationRequest)
-...
+// Define a function to handle the hangup event
 func onHangup(_ callHangupEvent: CallHangupEvent) {
-  os_log("Call finished at: %@", applicationCall.endTime())
+    // Get the end time of the active application call
+    let endTime = applicationCall?.endTime()
 }
 ```
 
@@ -360,12 +369,9 @@ Returns a unique application identifier associated with your backend application
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
-let applicationCall = infobipRTC.callApplication(callApplicationRequest)
-os_log("Call ID: %s", applicationCall.applicationId())
+// Retrieve the active application call and get the application id
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let applicationId = applicationCall?.applicationId()
 ```
 
 \
@@ -389,14 +395,9 @@ Returns the list of participants currently connected with this application call.
 ### Example
 
 ```swift
-let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
-let applicationCall = infobipRTC.callApplication(callApplicationRequest)
-for (_, value) in applicationCall.participants() {
-    os_log("Participant name: %s", value.endpoint.displayIdentifier)
-}
+// Retrieve the active application call and get the list of participants
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let participants = applicationCall?.participants()
 ```
 
 \
@@ -407,7 +408,7 @@ for (_, value) in applicationCall.participants() {
 
 ### Description
 
-Returns a list of participant's camera videos and screen shares.
+Returns a map of other participants' videos who currently have their video(s) enabled in the application call.
 
 ### Arguments
 
@@ -415,8 +416,16 @@ Returns a list of participant's camera videos and screen shares.
 
 ### Returns
 
-- `[String:RemoteVideo]` - List of participant's camera videos and screen shares.
-  Can be accessed by participant identifier.
+- [`[String:RemoteVideo]`](./RemoteVideo) - Map that contains remote videos as values and participants' identifiers as
+  keys.
+
+### Example
+
+```swift
+// Retrieve the active application call and get the map of remote videos for every participant that has video(s) enabled
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let remoteVideos = applicationCall?.remoteVideos()
+```
 
 \
 \
@@ -440,9 +449,9 @@ Toggles mute option.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.mute(true)
+// Mute the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.mute(true)
 ```
 
 \
@@ -466,10 +475,9 @@ Returns information whether audio is muted or not.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-// toggle audio depending on the current state
-applicationCall.mute(!applicationCall.muted())
+// Retrieve the active application call and check if it's muted
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let muted = applicationCall?.muted()
 ```
 
 \
@@ -495,9 +503,10 @@ Toggles whether sound should be played on the speakerphone or not. When call is 
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.speakerphone(true) { error in
+// Enable speakerphone for the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.speakerphone(true) { error in
+    // Handle any errors that may occur
     if let error = error {
         print("An error has occurred: \(e.description)")
     }
@@ -525,9 +534,9 @@ Returns information whether speakerphone is enabled or not.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.speakerphone(!applicationCall.speakerphone())
+// Retrieve the active application call and check if speakerphone is enabled
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let speakerphoneEnabled = applicationCall?.speakerphone()
 ```
 
 \
@@ -558,9 +567,9 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.sendDTMF("9")
+// Send DTMF tone "9" through the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.sendDTMF("9")
 ```
 
 \
@@ -587,9 +596,9 @@ Toggles whether camera video should be enabled or not. For video calls it is ena
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.cameraVideo(true)
+// Enable camera video for the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.cameraVideo(true)
 ```
 
 \
@@ -614,9 +623,9 @@ Returns information whether the current application call has camera video or not
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.cameraVideo(!applicationCall.hasCameraVideo())
+// Retrieve the active application call and check if camera video is enabled
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let hasCameraVideo = applicationCall?.hasCameraVideo()
 ```
 
 \
@@ -641,9 +650,9 @@ Enables or disables sharing screen with the remote peer. Needs to be called afte
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.screenShare(true)
+// Enable screen sharing for the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.screenShare(true)
 ```
 
 \
@@ -667,9 +676,9 @@ Returns `true` if screen is being shared, otherwise else `false`.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.screenShare(!applicationCall.hasScreenShare())
+// Retrieve the active application call and check if screen sharing is enabled
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let hasScreenShare = applicationCall?.hasScreenShare()
 ```
 
 <a name="local-camera-track"></a>
@@ -691,12 +700,15 @@ Returns local camera track.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall() 
-if let localCameraTrack = applicationCall.localCameraTrack() {
-  if let localView = self.localView {
-    localCameraTrack.addRenderer(localView)
-  }
+// Retrieve the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+
+// Check if there is a local camera track
+if let localCameraTrack = applicationCall?.localCameraTrack() {
+    // If there is a local view available, add the camera track renderer to it
+    if let localView = self.localView {
+        localCameraTrack.addRenderer(localView)
+    }
 }
 ```
 
@@ -720,12 +732,15 @@ Returns local screen share track.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall() 
-if let localScreenShareTrack = applicationCall.localScreenShareTrack() {
-  if let localView = self.localView {
-    localScreenShareTrack.addRenderer(localView)
-  }
+// Retrieve the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+
+// Check if there is a local screen share track
+if let localScreenShareTrack = applicationCall?.localScreenShareTrack() {
+    // If there is a local view available, add the screen share track renderer to it
+    if let localView = self.localView {
+        localScreenShareTrack.addRenderer(localView)
+    }
 }
 ```
 
@@ -750,9 +765,9 @@ Change local camera orientation.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.cameraOrientation(CameraOrientation.front)
+// Set the camera orientation to front for the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.cameraOrientation(CameraOrientation.front)
 ```
 
 \
@@ -776,9 +791,9 @@ Get current camera orientation.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-os_log("Camera orientation: %s", applicationCall.cameraOrientation())
+// Retrieve the active application call and get the camera orientation
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let cameraOrientation = applicationCall?.cameraOrientation()
 ```
 
 \
@@ -802,9 +817,9 @@ Pauses incoming video media.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.pauseIncomingVideo()
+// Pause the incoming video for the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.pauseIncomingVideo()
 ```
 
 \
@@ -828,9 +843,9 @@ Resumes incoming video media.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.resumeIncomingVideo()
+// Resume the incoming video for the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.resumeIncomingVideo()
 ```
 
 \
@@ -854,9 +869,9 @@ Sets the audio quality mode to a given enum value.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.audioQualityMode(.lowData)
+// Set the audio quality mode to low data for the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.audioQualityMode(.lowData)
 ```
 
 \
@@ -880,11 +895,93 @@ Returns an instance of the data channel used to send data.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-if let dataChannel = applicationCall.dataChannel() {
-  //send text
+// Retrieve the active application call and get the data channel
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+if let dataChannel = applicationCall?.dataChannel() {
+  // Send text using the data channel
 }
+```
+
+\
+\
+<a name="set-video-filter"></a>
+
+## `videoFilter(videoFilter?)`
+
+### Description
+
+This method sets the video filter to be used during the video call. Passing `nil` will remove and release any already
+existing video filter.
+
+### Arguments
+
+- `videoFilter`: [`VideoFilter?`](./VideoFilter) - An instance of `VideoFilter`.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```swift
+// Create a video filter
+let videoFilter = createVideoFilter()
+
+// Set the video filter for the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.videoFilter(videoFilter)
+```
+
+\
+\
+<a name="get-video-filter"></a>
+
+## `videoFilter()`
+
+### Description
+
+This method returns the instance of [`VideoFilter`](./VideoFilter) currently in use or `nil` if no video filter is set.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`VideoFilter?`](./VideoFilter) - An instance of `VideoFilter`.
+
+### Example
+
+```swift
+// Retrieve the active application call and get the video filter
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let videoFilter = applicationCall?.videoFilter()
+```
+
+\
+\
+<a name="clear-video-filter"></a>
+
+## `clearVideoFilter()`
+
+### Description
+
+This convenience method removes the video filter if it is present.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```swift
+// Clear the video filter for the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.clearVideoFilter()
 ```
 
 \
@@ -908,7 +1005,7 @@ Hangs up call.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.hangup()
+// Hang up the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.hangup()
 ```

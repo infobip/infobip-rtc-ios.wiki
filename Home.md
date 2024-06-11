@@ -66,6 +66,8 @@ Reference documentation is also available:
 - [AudioOptions](AudioOptions)
 - [VideoOptions](VideoOptions)
 - [VideoMode](VideoMode)
+- [VideoFilter](./VideoFilter)
+- [VideoFilterManager](./VideoFilterManager)
 - [DeclineOptions](DeclineOptions)
 - [CameraOrientation](CameraOrientation)
 - [RecordingOptions](RecordingOptions)

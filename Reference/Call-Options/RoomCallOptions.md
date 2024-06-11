@@ -1,4 +1,4 @@
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = EmptyCustomData, dataChannel: Bool = false, autoRejoin: Bool = false`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:], dataChannel: Bool = false, autoRejoin: Bool = false`](#init)
 - [`audio: Bool`](#audio)
 - [`audioOptions: AudioOptions`](#audio-options)
 - [`video: Bool`](#video)
@@ -12,7 +12,7 @@
 \
 <a name="init"></a>
 
-## `RoomCallOptions(audio, audioOptions, video, videoOptions, recordingOptions, customData, dataChannel, autoRejoin)`
+## `init(audio, audioOptions, video, videoOptions, recordingOptions, customData, dataChannel, autoRejoin)`
 
 ### Description
 
@@ -29,10 +29,10 @@ Creates an instance of `RoomCallOptions`.
 - `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making
   a call.
 - `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information related to the
-  outgoing call. [`EmptyCustomData`](./EmptyCustomData) by default.
+  outgoing call. Empty by default.
 - `dataChannel`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the data
   channel should be created for the call. Disabled by default.
-- `autoRejoin`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the room call 
+- `autoRejoin`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the room call
   should initiate rejoining process when connection is lost.
 
 ### Returns
@@ -208,7 +208,8 @@ Getter for the `dataChannel` field.
 
 ### Returns
 
-- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `dataChannel` field indicating whether the
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `dataChannel` field indicating whether
+  the
   data channel should be created for a call.
 
 ### Example
@@ -233,7 +234,7 @@ Getter for the `autoRejoin` field.
 
 ### Returns
 
-- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `autoRejoin` field indicating whether 
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `autoRejoin` field indicating whether
   the call should initiate rejoining process when the connection is lost.
 
 ### Example

@@ -1,6 +1,6 @@
 ## `extends` [`CallOptions`](./CallOptions)
 
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = EmptyCustomData, dataChannel: Bool = false`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = [:], dataChannel: Bool = false`](#init)
 - [`video: Bool`](#video)
 - [`videoOptions: VideoOptions`](#video-options)
 - [`dataChannel: Bool`](#data-channel)
@@ -9,7 +9,7 @@
 \
 <a name="init"></a>
 
-## `WebrtcCallOptions(audio, audioOptions, recordingOptions, video, videoOptions, customData, dataChannel)`
+## `init(audio, audioOptions, recordingOptions, video, videoOptions, customData, dataChannel)`
 
 ### Description
 
@@ -26,8 +26,7 @@ Creates an instance of `WebrtcCallOptions`.
   should be enabled for the call. Disabled by default.
 - `videoOptions`: [`VideoOptions`](./VideoOptions) - Optional video configuration to be used when making a call.
 - `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information.
-  [`EmptyCustomData`](./EmptyCustomData) by default. This object will be forwarded to the remote endpoint in the
-  incoming call event.
+  Empty by default. This object will be forwarded to the remote endpoint in the incoming call event.
 - `dataChannel`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the data
   channel should be created for the call. Disabled by default.
 
@@ -107,8 +106,8 @@ Getter for the `dataChannel` field.
 
 ### Returns
 
-- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `dataChannel` field indicating whether the
-  data channel should be created for a call.
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `dataChannel` field indicating whether
+  the data channel should be created for a call.
 
 ### Example
 

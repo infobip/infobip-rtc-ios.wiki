@@ -1,8 +1,10 @@
 - [`init(token: String)`](#init)
 
+\
+\
 <a name="init"></a>
 
-## `InfobipSimulator(token)`
+## `init(token)`
 
 ### Description
 

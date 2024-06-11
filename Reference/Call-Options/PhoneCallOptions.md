@@ -1,13 +1,13 @@
 ## `extends` [`CallOptions`](./CallOptions)
 
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = EmptyCustomData, from: String? = nil`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:], from: String? = nil`](#init)
 - [`from: String`](#from)
 
 \
 \
 <a name="init"></a>
 
-## `PhoneCallOptions(audio, audioOptions, recordingOptions, customData, from)`
+## `init(audio, audioOptions, recordingOptions, customData, from)`
 
 ### Description
 
@@ -21,7 +21,7 @@ Creates an instance of `PhoneCallOptions`.
 - `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making
   a call.
 - `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information related to the
-  outgoing call. [`EmptyCustomData`](./EmptyCustomData) by default.
+  outgoing call. Empty by default.
 - `from`: [`String?`](https://developer.apple.com/documentation/swift/string) - Optional value representing a phone
   number which will be displayed on the called device as the Caller ID when making phone calls via
   [`callPhone`](./InfobipRTC#call-phone) method.

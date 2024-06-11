@@ -5,7 +5,7 @@
 \
 <a name="init"></a>
 
-## `RecordingOptions(recordingType)`
+## `init(recordingType)`
 
 ### Description
 
@@ -13,8 +13,8 @@ Creates an instance of the `RecordingOptions`.
 
 ### Arguments
 
-- `recordingType`: [`RecordingType`](./RecordingType) - Optional enum value representing recording type preference. 
-   Default value is `undefinied`.
+- `recordingType`: [`RecordingType`](./RecordingType) - Optional enum value representing recording type preference.
+  Default value is `undefinied`.
 
 ### Returns
 

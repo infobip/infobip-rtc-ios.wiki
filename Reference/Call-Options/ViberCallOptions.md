@@ -1,12 +1,12 @@
 ## `extends` [`CallOptions`](./CallOptions)
 
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = EmptyCustomData`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:]`](#init)
 
 \
 \
 <a name="init"></a>
 
-## `ViberCallOptions(audio, audioOptions, recordingOptions, customData)`
+## `init(audio, audioOptions, recordingOptions, customData)`
 
 ### Description
 
@@ -20,7 +20,7 @@ Creates an instance of `ViberCallOptions`.
 - `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making
   a call.
 - `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information related to the
-  outgoing call. [`EmptyCustomData`](./EmptyCustomData) by default.
+  outgoing call. Empty by default.
 
 ### Returns
 

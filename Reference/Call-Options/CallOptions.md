@@ -1,4 +1,4 @@
-- [`init(audio: Bool = false, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = EmptyCustomData)`](#init)
+- [`init(audio: Bool = false, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:])`](#init)
 - [`audio: Bool`](#audio)
 - [`audioOptions: AudioOptions`](#audio-options)
 - [`recordingOptions: RecordingOptions`](#recording-options)
@@ -8,7 +8,7 @@
 \
 <a name="init"></a>
 
-## `CallOptions(audio, audioOptions, recordingOptions, customData)`
+## `init(audio, audioOptions, recordingOptions, customData)`
 
 ### Description
 
@@ -21,8 +21,8 @@ Creates an instance of `CallOptions`.
 - `audioOptions`: [`AudioOptions`](./AudioOptions) - Optional audio configuration to be used when making a call.
 - `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making
   a call.
-- `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information.
-  [`EmptyCustomData`](./EmptyCustomData) by default.
+- `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information. Empty by
+  default.
 
 ### Returns
 

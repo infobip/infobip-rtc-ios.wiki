@@ -16,10 +16,9 @@ Read-only property representing the [call options](./ViberCallOptions) with whic
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? ViberCall {
-    let options = call.options
-}
+// Retrieve the active viber call and get the call options
+let viberCall = getInfobipRTCInstance().getActiveCall() as? ViberCall
+let options = viberCall?.options
 ```
 
 \
@@ -30,14 +29,17 @@ if let call = infobipRTC.getActiveCall() as? ViberCall {
 
 ### Description
 
-Writable property representing the
-[event handler](./ViberCallEventListener) for Viber call events.
+Writable property representing the [event handler](./ViberCallEventListener) for Viber call events.
 
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() as? ViberCall {
-    let viberCallEventListener = call.viberCallEventListener
-}
+// Retrieve the active viber call
+let viberCall = getInfobipRTCInstance().getActiveCall() as? ViberCall
+
+// Set the viber call event listener to be handled by 'self'
+viberCall?.viberCallEventListener = self
+
+// Get the viber call event listener
+let viberCallEventListener = viberCall.viberCallEventListener
 ```

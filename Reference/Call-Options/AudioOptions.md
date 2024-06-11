@@ -5,7 +5,7 @@
 \
 <a name="init"></a>
 
-## `AudioOptions(lowDataMode)`
+## `init(lowDataMode)`
 
 ### Description
 
@@ -13,7 +13,7 @@ Creates an instance of the `AudioOptions`.
 
 ### Arguments
 
-- `audioQualityMode`: [`AudioQualityMode`](./AudioQualityMode) - Optional enum value representing the audio quality 
+- `audioQualityMode`: [`AudioQualityMode`](./AudioQualityMode) - Optional enum value representing the audio quality
   mode. Default value is `auto`.
 
 ### Returns
@@ -42,7 +42,7 @@ Getter for the `audioQualityMode` field.
 
 ### Returns
 
-- [`AudioQualityMode`](./AudioQualityMode) - Enum value of the `audioQualityMode` field that represents how data 
+- [`AudioQualityMode`](./AudioQualityMode) - Enum value of the `audioQualityMode` field that represents how data
   consumption affects audio quality.
 
 ### Example
