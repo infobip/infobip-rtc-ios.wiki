@@ -601,6 +601,25 @@ let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
 applicationCall?.cameraVideo(true)
 ```
 
+> **Note**
+>
+> When your application goes into background, due to iOS limitations of needing a UI to continue capturing video frames, the video capture will stop until the application is back in foreground.
+> To mitigate this, when your application is in background, you should either have a floating video component in order to continue capturing the video or stop the video completely.
+> Below is an example of detecting when your application is in background and turning off the video.
+
+### Example
+
+```swift
+// Observe application background notifications
+NotificationCenter.default.addObserver(self, selector:#selector(appMovedToBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
+
+@objc func appMovedToBackground() throws {
+    if let applicationCall = self.getActiveApplicationCall(), applicationCall.hasCameraVideo() == true {
+        try applicationCall.cameraVideo(cameraVideo: false)
+    }
+}
+```
+
 \
 \
 <a name="has-camera-video"></a>
