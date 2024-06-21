@@ -5,6 +5,7 @@ perform operations on the dedicated video filter
 - [`videoFilter: VideoFilter`](#video-filter)
 - [`filterQueue: DispatchQueue`](#filter-queue)
 - [`notifyError(_ videoFilterError: VideoFilterError)`](#notify-error)
+- [`configureFramerate(_ filterFps: Int)`](#configure-framerate)
 
 \
 \
@@ -49,6 +50,24 @@ while the video filter is running (i.e. after `start` and before `stop` have bee
 If the video filter encounters an unrecoverable error which wasn't thrown synchronously during initialization, it should
 be reported through this method. Once called, the video filter will be stopped and removed, falling back to the
 unfiltered video stream.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="configure-framerate"></a>
+
+## `configureFramerate(filterFps)`
+
+### Description
+
+Configure what framerate the video filter should request filtered frames with. Doesn't affect
+the source framerate. The effective framerate is `min(sourceFramerate, filterFramerate)`.
+If the filter is configured to operate at a lower framerate than the source, frameskipping
+will occur. For example, if the source feed is 30 fps, while the video filter is configured to operate
+at 15 fps, every second frame will be skipped to avoid hiccups while still meeting the requirements.
 
 ### Returns
 
