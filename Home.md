@@ -109,6 +109,13 @@ Reference documentation is also available:
 - [TextDeliveredEvent](TextDeliveredEvent)
 - [TextReceivedEvent](TextReceivedEvent)
 - [BroadcastTextReceivedEvent](BroadcastTextReceivedEvent)
+- [CallRecordingStartedEvent](CallRecordingStartedEvent)
+- [CallRecordingStoppedEvent](CallRecordingStoppedEvent)
+- [ConferenceRecordingStartedEvent](ConferenceRecordingStartedEvent)
+- [ConferenceRecordingStoppedEvent](ConferenceRecordingStoppedEvent)
+- [DialogRecordingStartedEvent](DialogRecordingStartedEvent)
+- [DialogRecordingStoppedEvent](DialogRecordingStoppedEvent)
+- [RoomRecordingStartedEvent](RoomRecordingStartedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)
@@ -143,6 +150,7 @@ Reference documentation is also available:
 - [DTMFError](DTMFError)
 - [ErrorCode](ErrorCode)
 - [InfobipSimulator](InfobipSimulator)
+- [RecordingState](RecordingState)
 
 - [AudioDeviceEventListener](AudioDeviceEventListener)
 - [ActiveAudioDeviceChangedEvent](ActiveAudioDeviceChangedEvent)

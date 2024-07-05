@@ -27,6 +27,12 @@
 - [`onDialogLeft(_ dialogLeftEvent: DialogLeftEvent)`](#on-dialog-left)
 - [`onReconnecting(_ callReconnectingEvent: CallReconnectingEvent)`](#on-reconnecting)
 - [`onReconnected(_ callReconnectedEvent: CallReconnectedEvent)`](#on-reconnected)
+- [`onCallRecordingStarted(_ callRecordingStartedEvent: CallRecordingStartedEvent)`](#on-call-recording-started)
+- [`onCallRecordingStopped(_ callRecordingStoppedEvent: CallRecordingStoppedEvent)`](#on-call-recording-stopped)
+- [`onConferneceRecordingStarted(_ conferenceRecordingStartedEvent: ConferenceRecordingStartedEvent)`](#on-conference-recording-started)
+- [`onConferenceRecordingStopped(_ conferenceRecordingStoppedEvent: ConferenceRecordingStoppedEvent)`](#on-conference-recording-stopped)
+- [`onDialogRecordingStarted(_ dialogRecordingStartedEvent: DialogRecordingStartedEvent)`](#on-dialog-recording-started)
+- [`onDialogRecordingStopped(_ dialogRecordingStoppedEvent: DialogRecordingStoppedEvent)`](#on-dialog-recording-stopped)
 
 \
 \
@@ -570,6 +576,120 @@ Method that is triggered when the call has been successfully reconnected.
 
 - `callReconnectedEvent`: [`CallReconnectedEvent`](./CallReconnectedEvent) - Event instance which is used when the
   call has been reconnected. Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-call-recording-started"></a>
+
+## `onCallRecordingStarted(callRecordingStartedEvent)`
+
+### Description
+
+Method that is triggered when the call recording has been started.
+
+### Arguments
+
+- `callRecordingStartedEvent`: [`CallRecordingStartedEvent`](./CallRecordingStartedEvent) - Event instance which contains data about the current
+  recording type in the call when the call recording is started.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-call-recording-stopped"></a>
+
+## `onCallRecordingStopped(callRecordingStoppedEvent)`
+
+### Description
+
+Method that is triggered when the call recording has been stopped.
+
+### Arguments
+
+- `callRecordingStoppedEvent`: [`CallRecordingStoppedEvent`](./CallRecordingStoppedEvent) - Event instance which is used when a call
+  recording has been stopped. Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-conference-recording-started"></a>
+
+## `onConferenceRecordingStarted(conferenceRecordingStartedEvent)`
+
+### Description
+
+Method that is triggered when the conference recording has been started.
+
+### Arguments
+
+- `conferenceRecordingStartedEvent`: [`ConferenceRecordingStartedEvent`](./ConferenceRecordingStartedEvent) - Event instance which contains data about the current
+  recording type in the conference when the conference recording is started.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-conference-recording-stopped"></a>
+
+## `onConferenceRecordingStopped(conferenceRecordingStoppedEvent)`
+
+### Description
+
+Method that is triggered when the conference recording has been stopped.
+
+### Arguments
+
+- `conferenceRecordingStoppedEvent`: [`ConferenceRecordingStoppedEvent`](./ConferenceRecordingStoppedEvent) - Event instance which is used when a conference
+  recording has been stopped. Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-dialog-recording-started"></a>
+
+## `onDialogRecordingStarted(dialogRecordingStartedEvent)`
+
+### Description
+
+Method that is triggered when the dialog recording has been started.
+
+### Arguments
+
+- `dialogRecordingStartedEvent`: [`DialogRecordingStartedEvent`](./DialogRecordingStartedEvent) - Event instance which contains data about the current
+  recording type in the dialog when the dialog recording is started.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-dialog-recording-stopped"></a>
+
+## `onDialogRecordingStopped(dialogRecordingStoppedEvent)`
+
+### Description
+
+Method that is triggered when the dialog recording has been stopped.
+
+### Arguments
+
+- `dialogRecordingStoppedEvent`: [`DialogRecordingStoppedEvent`](./DialogRecordingStoppedEvent) - Event instance which is used when a dialog
+  recording has been stopped. Does not contain any additional data.
 
 ### Returns
 

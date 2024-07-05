@@ -1,6 +1,7 @@
 - [`id: String`](#id)
 - [`name: String`](#name)
 - [`participants: [Participant]`](#participants)
+- [`recordingType: RecordingType`](#recording-type)
 
 \
 \
@@ -71,4 +72,25 @@ func onConferenceJoined(_ conferenceJoinedEvent: ConferenceJoinedEvent) {
 }
 ```
 
+\
+\
+<a name="recording-type"></a>
+
+## `recordingType`
+
+### Description
+
+Getter for the `recordingType` field.
+
+### Returns
+
+- [`RecordingType`](./RecordingType) - Value of the `recordingType` field representing recording type preference.
+
+### Example
+
+```swift
+func onConferenceJoined(_ conferenceJoinedEvent: ConferenceJoinedEvent) {
+    os_log("Joined conference with recording type: %@.", conferenceJoinedEvent.recordingType.stringValue)
+}
+```
 

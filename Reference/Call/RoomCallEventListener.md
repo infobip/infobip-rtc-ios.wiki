@@ -21,6 +21,7 @@
 - [`onParticipantStoppedTalking(_ participantStoppedTalkingEvent: ParticipantStoppedTalkingEvent)`](#on-participant-stopped-talking)
 - [`onRoomRejoining(_ roomRejoiningEvent: RoomRejoiningEvent)`](#on-room-rejoining)
 - [`onRoomRejoined(_ roomRejoinedEvent: RoomRejoinedEvent)`](#on-room-rejoined)
+- [`onRoomRecordingStarted(_ roomRecordingStartedEvent: RoomRecordingStartedEvent)`](#on-room-recording-started)
 
 \
 \
@@ -450,6 +451,25 @@ Method that is triggered when the room call has been successfully rejoined.
 
 - `roomRejoinedEvent`: [`RoomRejoinedEvent`](./RoomRejoinedEvent) - Event instance which contains data about the room
   that has been rejoined. Contains data about the room id, name, and the participants already inside the room.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-room-recording-started"></a>
+
+## `onRoomRecordingStarted(roomRecordingStartedEvent)`
+
+### Description
+
+Method that is triggered when the room recording has been started.
+
+### Arguments
+
+- `roomRecordingStartedEvent`: [`RoomRecordingStartedEvent`](./RoomRecordingStartedEvent) - Event instance which contains data about the current
+  recording type in the room when the room recording is started.
 
 ### Returns
 

@@ -1,5 +1,6 @@
 - [`id: String`](#id)
 - [`remote: Participant`](#remote)
+- [`recordingType: RecordingType`](#recording-type)
 
 \
 \
@@ -47,4 +48,24 @@ func onDialogJoined(_ dialogJoinedEvent: DialogJoinedEvent) {
 }
 ```
 
+\
+\
+<a name="recording-type"></a>
 
+## `recordingType`
+
+### Description
+
+Getter for the `recordingType` field.
+
+### Returns
+
+- [`RecordingType`](./RecordingType) - Value of the `recordingType` field representing recording type preference.
+
+### Example
+
+```swift
+func onDialogJoined(_ dialogJoinedEvent: DialogJoinedEvent) {
+    os_log("Joined dialog with recording type: %@.", dialogJoinedEvent.recordingType.stringValue)
+}
+```

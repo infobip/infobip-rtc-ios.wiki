@@ -100,6 +100,13 @@
 - [TextDeliveredEvent](TextDeliveredEvent)
 - [TextReceivedEvent](TextReceivedEvent)
 - [BroadcastTextReceivedEvent](BroadcastTextReceivedEvent)
+- [CallRecordingStartedEvent](CallRecordingStartedEvent)
+- [CallRecordingStoppedEvent](CallRecordingStoppedEvent)
+- [ConferenceRecordingStartedEvent](ConferenceRecordingStartedEvent)
+- [ConferenceRecordingStoppedEvent](ConferenceRecordingStoppedEvent)
+- [DialogRecordingStartedEvent](DialogRecordingStartedEvent)
+- [DialogRecordingStoppedEvent](DialogRecordingStoppedEvent)
+- [RoomRecordingStartedEvent](RoomRecordingStartedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)
@@ -134,6 +141,7 @@
 - [DTMFError](DTMFError)
 - [ErrorCode](ErrorCode)
 - [InfobipSimulator](InfobipSimulator)
+- [RecordingState](RecordingState)
 
 - [AudioDeviceEventListener](AudioDeviceEventListener)
 - [ActiveAudioDeviceChangedEvent](ActiveAudioDeviceChangedEvent)

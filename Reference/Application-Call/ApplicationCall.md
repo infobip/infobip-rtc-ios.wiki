@@ -35,6 +35,7 @@
 - [`videoFilter() -> VideoFilter?`](#get-video-filter)
 - [`clearVideoFilter() -> Void`](#clear-video-filter)
 - [`hangup()`](#hangup)
+- [`recordingState() -> RecordingState`](#recording-state)
 
 \
 \
@@ -1027,4 +1028,30 @@ Hangs up call.
 // Hang up the active application call
 let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
 applicationCall?.hangup()
+```
+
+\
+\
+<a name="recording-state"></a>
+
+## `recordingState()`
+
+### Description
+
+Returns the instance of the current [`RecordingState`](./RecordingState).
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`RecordingState`](./RecordingState) - An instance of [`RecordingState`](./RecordingState) representing the recording state of the currently active call/conference/dialog.
+
+### Example
+
+```swift
+// Retrieve the recording state of the active application call
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+let recordingState = applicationCall?.recordingState()
 ```
