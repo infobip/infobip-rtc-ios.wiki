@@ -11,7 +11,7 @@
 - [`startTime() -> Date?`](#start-time)
 - [`establishTime() -> Date?`](#establish-time)
 - [`endTime() -> Date?`](#end-time)
-- [`applicationId() -> String`](#application-id)
+- [`callsConfigurationId() -> String`](#calls-configuration-id)
 - [`participants() -> [Participant]`](#participants)
 - [`remoteVideos() -> [String:RemoteVideo]`](#remote-videos)
 - [`mute(_ shouldMute: Bool) throws -> Void`](#mute)
@@ -351,13 +351,14 @@ func onHangup(_ callHangupEvent: CallHangupEvent) {
 
 \
 \
-<a name="application-id"></a>
+<a name="calls-configuration-id"></a>
 
-## `applicationId()`
+## `callsConfigurationId()`
 
 ### Description
 
-Returns a unique application identifier associated with your backend application.
+Returns a unique Calls Configuration identifier associated with your Calls Configuration logical entity created through
+our Calls API.
 
 ### Arguments
 
@@ -365,14 +366,16 @@ Returns a unique application identifier associated with your backend application
 
 ### Returns
 
-- [`String`](https://developer.apple.com/documentation/swift/string) - Application ID.
+- [`String`](https://developer.apple.com/documentation/swift/string) - Represents the `Calls Configuration ID` which is
+  configured using
+  the [`Calls Configuration API`](https://www.infobip.com/docs/api/channels/voice/calls/calls-configurations).
 
 ### Example
 
 ```swift
-// Retrieve the active application call and get the application id
+// Retrieve the active application call and get the calls configuration id
 let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
-let applicationId = applicationCall?.applicationId()
+let callsConfigurationId = applicationCall?.callsConfigurationId()
 ```
 
 \
@@ -604,8 +607,10 @@ applicationCall?.cameraVideo(true)
 
 > **Note**
 >
-> When your application goes into background, due to iOS limitations of needing a UI to continue capturing video frames, the video capture will stop until the application is back in foreground.
-> To mitigate this, when your application is in background, you should either have a floating video component in order to continue capturing the video or stop the video completely.
+> When your application goes into background, due to iOS limitations of needing a UI to continue capturing video frames,
+> the video capture will stop until the application is back in foreground.
+> To mitigate this, when your application is in background, you should either have a floating video component in order
+> to continue capturing the video or stop the video completely.
 > Below is an example of detecting when your application is in background and turning off the video.
 
 ### Example
@@ -1046,7 +1051,8 @@ Returns the instance of the current [`RecordingState`](./RecordingState).
 
 ### Returns
 
-- [`RecordingState`](./RecordingState) - An instance of [`RecordingState`](./RecordingState) representing the recording state of the currently active call/conference/dialog.
+- [`RecordingState`](./RecordingState) - An instance of [`RecordingState`](./RecordingState) representing the recording
+  state of the currently active call/conference/dialog.
 
 ### Example
 

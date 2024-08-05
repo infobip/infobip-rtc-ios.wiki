@@ -27,9 +27,9 @@
 - [`handleIncomingCall(payload: [AnyHashable: Any], _ incomingCallEventListener: IncomingCallEventListener)`](#handle-incoming-call-with-dictionary)
 - [`handleIncomingApplicationCall(_ payload: PKPushPayload, _ incomingApplicationCallEventListener: IncomingApplicationCallEventListener)`](#handle-incoming-application-call)
 - [`handleIncomingApplicationCall(payload: [AnyHashable: Any], _ incomingApplicationCallEventListener: IncomingApplicationCallEventListener)`](#handle-incoming-application-call-with-dictionary)
-\
-\
-<a name="enable-push-notification"></a>
+  \
+  \
+  <a name="enable-push-notification"></a>
 
 ## `enablePushNotification(token, pushCredentials, debug, pushConfigId)`
 
@@ -204,7 +204,8 @@ Makes an outgoing call to another user of Infobip's WebRTC platform.
 
 ### Arguments
 
-- `callWebrtcRequest`: [`CallWebrtcRequest`](./CallWebrtcRequest) - Object containing all information needed to make an outgoing call.
+- `callWebrtcRequest`: [`CallWebrtcRequest`](./CallWebrtcRequest) - Object containing all information needed to make an
+  outgoing call.
 
 ### Returns
 
@@ -238,8 +239,10 @@ Makes an outgoing call to another user of Infobip's WebRTC platform, using addit
 
 ### Arguments
 
-- `callWebrtcRequest`: [`CallWebrtcRequest`](./CallWebrtcRequest) - Object containing all information needed to make an outgoing call.
-- `webrtcCallOptions`: [`WebrtcCallOptions`](./WebrtcCallOptions) - Additional options used to configure an outgoing call.
+- `callWebrtcRequest`: [`CallWebrtcRequest`](./CallWebrtcRequest) - Object containing all information needed to make an
+  outgoing call.
+- `webrtcCallOptions`: [`WebrtcCallOptions`](./WebrtcCallOptions) - Additional options used to configure an outgoing
+  call.
 
 ### Returns
 
@@ -261,6 +264,7 @@ let callWebrtcRequest = CallWebrtcRequest(token, destination: "Alice", webrtcCal
 let webrtcCallOptions = WebrtcCallOptions(video: true)
 let webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest, webrtcCallOptions)
 ```
+
 \
 \
 <a name="call-phone"></a>
@@ -274,7 +278,8 @@ or landline).
 
 ### Arguments
 
-- `callPhoneRequest`: [`CallPhoneRequest`](./CallPhoneRequest) - Object containing all information needed to make an outgoing call.
+- `callPhoneRequest`: [`CallPhoneRequest`](./CallPhoneRequest) - Object containing all information needed to make an
+  outgoing call.
 
 ### Returns
 
@@ -309,7 +314,8 @@ or landline), using additional options.
 
 ### Arguments
 
-- `callPhoneRequest`: [`CallPhoneRequest`](./CallPhoneRequest) - Object containing all information needed to make an outgoing call.
+- `callPhoneRequest`: [`CallPhoneRequest`](./CallPhoneRequest) - Object containing all information needed to make an
+  outgoing call.
 - `phoneCallOptions`: [`PhoneCallOptions`](./PhoneCallOptions) - Additional options used to configure an outgoing call.
 
 ### Returns
@@ -345,7 +351,8 @@ Makes an outgoing call to a given Viber phone number.
 
 ### Arguments
 
-- `callViberRequest`: [`CallViberRequest`](./CallViberRequest) - Object containing all information needed to make an outgoing call.
+- `callViberRequest`: [`CallViberRequest`](./CallViberRequest) - Object containing all information needed to make an
+  outgoing call.
 
 ### Returns
 
@@ -379,7 +386,8 @@ Makes an outgoing call to a given Viber phone number, using additional options.
 
 ### Arguments
 
-- `callViberRequest`: [`CallViberRequest`](./CallViberRequest) - Object containing all information needed to make an outgoing call.
+- `callViberRequest`: [`CallViberRequest`](./CallViberRequest) - Object containing all information needed to make an
+  outgoing call.
 - `viberCallOptions`: [`ViberCallOptions`](./ViberCallOptions) - Additional options used to configure an outgoing call.
 
 ### Returns
@@ -439,7 +447,7 @@ let roomCall = infobipRTC.joinRoom(roomRequest)
 \
 <a name="join-room-with-options"></a>
 
-## `joinRoom(roomRequest, roomCallOptions)` 
+## `joinRoom(roomRequest, roomCallOptions)`
 
 ### Description
 
@@ -481,7 +489,8 @@ Makes an outgoing application call through Infobip's Calls platform to your appl
 
 ### Arguments
 
-- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) - Object containing all information needed to make an application call.
+- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) - Object containing all information
+  needed to make an application call.
 
 ### Returns
 
@@ -495,7 +504,7 @@ Makes an outgoing application call through Infobip's Calls platform to your appl
 let token = obtainToken()
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
+let callApplicationRequest = CallApplicationRequest(token, callsConfigurationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
 let applicationCall = infobipRTC.callApplication(callApplicationRequest)
 ```
 
@@ -505,7 +514,7 @@ let applicationCall = infobipRTC.callApplication(callApplicationRequest)
 let token = obtainToken()
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 
-let callApplicationRequest = CallApplicationRequest(token, applicationId: InfobipApplication.conversations.rawValue, applicationCallEventListener: self)
+let callApplicationRequest = CallApplicationRequest(token, callsConfigurationId: InfobipCallsConfiguration.conversations.rawValue, applicationCallEventListener: self)
 let applicationCall = infobipRTC.callApplication(callApplicationRequest)
 ```
 
@@ -521,8 +530,10 @@ Makes an outgoing application call through Infobip's Calls platform to your appl
 
 ### Arguments
 
-- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) - Object containing all information needed to make an application call.
-- `applicationCallOptions`: [`ApplicationCallOptions`](./ApplicationCallOptions) - Additional options used to configure an outgoing application call.
+- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) - Object containing all information
+  needed to make an application call.
+- `applicationCallOptions`: [`ApplicationCallOptions`](./ApplicationCallOptions) - Additional options used to configure
+  an outgoing application call.
 
 ### Returns
 
@@ -536,7 +547,7 @@ Makes an outgoing application call through Infobip's Calls platform to your appl
 let token = obtainToken()
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 
-let callApplicationRequest = CallApplicationRequest(token, applicationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
+let callApplicationRequest = CallApplicationRequest(token, callsConfigurationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
 let applicationCallOptions = ApplicationCallOptions(video: false)
 let applicationCall = infobipRTC.callApplication(callApplicationRequest, applicationCallOptions)
 ```
@@ -547,7 +558,7 @@ let applicationCall = infobipRTC.callApplication(callApplicationRequest, applica
 let token = obtainToken()
 let infobipRTC: InfobipRTC = getInfobipRTCInstance()
 
-let callApplicationRequest = CallApplicationRequest(token, applicationId: InfobipApplication.conversations.rawValue, applicationCallEventListener: self)
+let callApplicationRequest = CallApplicationRequest(token, callsConfigurationId: InfobipCallsConfiguration.conversations.rawValue, applicationCallEventListener: self)
 let applicationCall = infobipRTC.callApplication(callApplicationRequest)
 ```
 
@@ -621,7 +632,8 @@ Get currently active application call if exists.
 
 ### Returns
 
-- [`ApplicationCall?`](./ApplicationCall) - Instance of the currently active application call. `nil` if there is no active applicaion call.
+- [`ApplicationCall?`](./ApplicationCall) - Instance of the currently active application call. `nil` if there is no
+  active application call.
 
 ### Example
 
@@ -680,7 +692,7 @@ Check if received VoIP push notification is incoming call.
 
 ### Returns
 
-- [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if VoIP push notification contains incoming 
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if VoIP push notification contains incoming
   call data, otherwise `false`.
 
 ### Example
@@ -772,7 +784,8 @@ Handle received VoIP Push Notification with InfobipRTC in order to receive incom
 
 - `payload`: [`PKPushPayload`](https://developer.apple.com/documentation/pushkit/pkpushpayload) - PushKit Push
   Notification Payload.
-- `incomingCallEventListener`: [`IncomingCallEventListener`](./IncomingCallEventListener) - Instance of the `IncomingCallEventListener`.
+- `incomingCallEventListener`: [`IncomingCallEventListener`](./IncomingCallEventListener) - Instance of
+  the `IncomingCallEventListener`.
 
 ### Example
 
@@ -802,7 +815,8 @@ Handle received VoIP Push Notification with InfobipRTC in order to receive incom
 
 - `payload`: [`[AnyHashable: Any]`](https://developer.apple.com/documentation/swift/dictionary) - PushKit Push
   Notification Payload represented as dictionary.
-- `incomingCallEventListener`: [`IncomingCallEventListener`](./IncomingCallEventListener) - Instance of the `IncomingCallEventListener`.
+- `incomingCallEventListener`: [`IncomingCallEventListener`](./IncomingCallEventListener) - Instance of
+  the `IncomingCallEventListener`.
 
 ### Example
 
@@ -833,8 +847,9 @@ Handle received VoIP Push Notification with InfobipRTC in order to receive incom
 
 - `payload`: [`PKPushPayload`](https://developer.apple.com/documentation/pushkit/pkpushpayload) - PushKit Push
   Notification Payload.
-- `incomingApplicationCallEventListener`: [`IncomingApplicationCallEventListener`](./IncomingApplicationCallEventListener) - Instance of the 
-`IncomingApplicationCallEventListener`.
+- `incomingApplicationCallEventListener`: [`IncomingApplicationCallEventListener`](./IncomingApplicationCallEventListener) -
+  Instance of the
+  `IncomingApplicationCallEventListener`.
 
 ### Example
 
@@ -864,8 +879,9 @@ Handle received VoIP Push Notification with InfobipRTC in order to receive incom
 
 - `payload`: [`[AnyHashable: Any]`](https://developer.apple.com/documentation/swift/dictionary) - PushKit Push
   Notification Payload represented as dictionary.
-- `incomingApplicationCallEventListener`: [`IncomingApplicationCallEventListener`](./IncomingApplicationCallEventListener) - Instance of the 
-`IncomingApplicationCallEventListener`.
+- `incomingApplicationCallEventListener`: [`IncomingApplicationCallEventListener`](./IncomingApplicationCallEventListener) -
+  Instance of the
+  `IncomingApplicationCallEventListener`.
 
 ### Example
 

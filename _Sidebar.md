@@ -52,7 +52,7 @@
 - [ApplicationCallOptions](ApplicationCallOptions)
 - [ApplicationCallEventListener](ApplicationCallEventListener)
 - [IncomingApplicationCallEventListener](IncomingApplicationCallEventListener)
-- [InfobipApplication](InfobipApplication)
+- [InfobipCallsConfiguration](InfobipCallsConfiguration)
 
 - [AudioOptions](AudioOptions)
 - [VideoOptions](VideoOptions)
