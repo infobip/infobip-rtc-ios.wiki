@@ -5,12 +5,13 @@
 - [`videoOptions: VideoOptions`](#video-options)
 - [`customData: CustomData`](#custom-data)
 - [`dataChannel: Bool`](#data-channel)
+- [`platformOptions: PlatformOptions`](#platform-options)
 
 \
 \
 <a name="init"></a>
 
-## `init(audio, audioOptions, video, videoOptions, customData, dataChannel)`
+## `init(audio, audioOptions, video, videoOptions, customData, dataChannel, platformOptions)`
 
 ### Description
 
@@ -28,6 +29,9 @@ Creates an instance of `ApplicationCallOptions`.
   Empty by default. This object will be forwarded to the backend application.
 - `dataChannel`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the data
   channel should be created for the call. Disabled by default.
+- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - Optional configuration of
+  the [application and entity](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) that the call
+  should be associated with.
 
 ### Returns
 
@@ -186,4 +190,29 @@ Getter for the `dataChannel` field.
 
 ```swift
 let dataChannel = ApplicationCallOptions().dataChannel
+```
+
+\
+\
+<a name="platform-options"></a>
+
+## `platformOptions`
+
+### Description
+
+Getter for the `platformOptions` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`PlatformOptions`](./PlatformOptions) - Value of the `platformOptions` field. For more
+  details, see [documentation](https://www.infobip.com/docs/cpaas-x/application-and-entity-management).
+
+### Example
+
+```swift
+let platformOptions = ApplicationCallOptions().platformOptions
 ```
