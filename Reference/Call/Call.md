@@ -14,7 +14,8 @@
 - [`speakerphone(_ speakerphone: Bool, _ completionHandler: @escaping (Error?) -> Void)`](#speakerphone)
 - [`speakerphone() -> Bool`](#is-speakerphone)
 - [`sendDTMF(_ dtmf: String) throws -> Void`](#send-dtmf)
-- [`audioQualityMode(_ mode: AudioQualityMode) -> Void`](#audio-quality-mode)
+- [`audioQualityMode(_ mode: AudioQualityMode) -> Void`](#set-audio-quality-mode)
+- [`audioQualityMode() -> AudioQualityMode`](#audio-quality-mode)
 - [`hangup()`](#hangup)
 
 \
@@ -451,7 +452,7 @@ call?.sendDTMF("9")
 
 \
 \
-<a name="audio-quality-mode"></a>
+<a name="set-audio-quality-mode"></a>
 
 ## `audioQualityMode(mode)`
 
@@ -473,6 +474,34 @@ Sets the audio quality mode to a given enum value.
 // Set the audio quality mode to low data for the active call
 let call = getInfobipRTCInstance().getActiveCall()
 call?.audioQualityMode(.lowData)
+```
+
+\
+\
+<a name="audio-quality-mode"></a>
+
+## `audioQualityMode()`
+
+### Description
+
+Returns the audio quality mode that is used during the call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio quality mode.
+
+### Example
+
+```swift
+// Retrieve the active call audio quality mode
+let call = getInfobipRTCInstance().getActiveCall()
+if let audioQualityMode = call?.audioQualityMode() {
+    print("Audio quality mode: \(audioQualityMode)")
+}
 ```
 
 \

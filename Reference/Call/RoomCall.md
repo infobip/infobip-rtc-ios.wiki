@@ -26,7 +26,8 @@
 - [`cameraOrientation(_ cameraOrientation: CameraOrientation)`](#set-camera-orientation)
 - [`pauseIncomingVideo() throws -> Void`](#pause-incoming-video)
 - [`resumeIncomingVideo() throws -> Void`](#resume-incoming-video)
-- [`audioQualityMode(_ mode: AudioQualityMOde) -> Void`](#audio-quality-mode)
+- [`audioQualityMode(_ mode: AudioQualityMode) -> Void`](#set-audio-quality-mode)
+- [`audioQualityMode() -> AudioQualityMode`](#audio-quality-mode)
 - [`dataChannel() -> DataChannel?`](#get-data-channel)
 - [`videoFilter(_ videoFilter: VideoFilter?) -> Void`](#set-video-filter)
 - [`videoFilter() -> VideoFilter?`](#get-video-filter)
@@ -798,7 +799,7 @@ roomCall?.resumeIncomingVideo()
 
 \
 \
-<a name="audio-quality-mode"></a>
+<a name="set-audio-quality-mode"></a>
 
 ## `audioQualityMode(mode)`
 
@@ -820,6 +821,34 @@ Sets the audio quality mode to a given enum value.
 // Set the audio quality mode to low data for the active room call
 let roomCall = getInfobipRTCInstance().getActiveRoomCall()
 roomCall?.audioQualityMode(.lowData)
+```
+
+\
+\
+<a name="audio-quality-mode"></a>
+
+## `audioQualityMode()`
+
+### Description
+
+Returns the audio quality mode that is used during the call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio quality mode.
+
+### Example
+
+```swift
+// Retrieve the active room call audio quality mode
+let roomCall = getInfobipRTCInstance().getActiveCall()
+if let audioQualityMode = roomCall?.audioQualityMode() {
+    print("Audio quality mode: \(audioQualityMode)")
+}
 ```
 
 \

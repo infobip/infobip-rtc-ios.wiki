@@ -1,12 +1,12 @@
 ## `extends` [`CallOptions`](./CallOptions)
 
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:]`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:], autoReconnect: Bool = false)`](#init)
 
 \
 \
 <a name="init"></a>
 
-## `init(audio, audioOptions, recordingOptions, customData)`
+## `init(audio, audioOptions, recordingOptions, customData, autoReconnect)`
 
 ### Description
 
@@ -21,6 +21,8 @@ Creates an instance of `ViberCallOptions`.
   a call.
 - `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information related to the
   outgoing call. Empty by default.
+- `autoReconnect`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Optional flag indicating whether reconnect should be enabled for the call. 
+  Disabled by default.
 
 ### Returns
 

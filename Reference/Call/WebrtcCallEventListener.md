@@ -4,13 +4,15 @@
 - [`onCameraVideoUpdated(_ cameraVideoUpdatedEvent: CameraVideoUpdatedEvent)`](#on-camera-video-updated)
 - [`onCameraVideoRemoved()`](#on-camera-video-removed)
 - [`onScreenShareAdded(_ screenShareAddedEvent: ScreenShareAddedEvent)`](#on-screen-share-added)
-- [`onScreenShareRemoved()`](#on-screen-share-removed)
+- [`onScreenShareRemoved(screenShareRemovedEvent)`](#on-screen-share-removed)
 - [`onRemoteCameraVideoAdded(_ cameraVideoAddedEvent: CameraVideoAddedEvent)`](#on-camera-video-added)
 - [`onRemoteCameraVideoRemoved()`](#on-camera-video-removed)
 - [`onRemoteScreenShareAdded(_ screenShareAddedEvent: ScreenShareAddedEvent)`](#on-screen-share-added)
 - [`onRemoteScreenShareRemoved()`](#on-screen-share-removed)
 - [`onRemoteMuted()`](#on-remote-muted)
 - [`onRemoteUnmuted()`](#on-remote-unmuted)
+- [`onRemoteDisconnected(_ remoteDisconnectedEvent: RemoteDisconnectedEvent)`](#on-remote-disconnected)
+- [`onRemoteReconnected(_ remoteReconnectedEvent: RemoteReconnectedEvent)`](#on-remote-reconnected)
 - [`onCallRecordingStarted(_ callRecordingStartedEvent: CallRecordingStartedEvent)`](#on-call-recording-started)
 
 \
@@ -92,7 +94,7 @@ the local screen share RTC video track.
 \
 <a name="on-screen-share-removed"></a>
 
-## `onScreenShareRemoved()`
+## `onScreenShareRemoved(screenShareRemovedEvent)`
 
 ### Description
 
@@ -100,7 +102,8 @@ Method that is triggered when screen sharing has been stopped locally on a call.
 
 ### Arguments
 
-- `none`
+- `screenShareRemovedEvent`: [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent) - Event instance which contains the
+reason for the removal of screen share.
 
 ### Returns
 
@@ -211,6 +214,44 @@ Method that is triggered when remote user has been unmuted in the call.
 ### Arguments
 
 - `none`
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-remote-disconnected"></a>
+
+## `onRemoteDisconnected(remoteDisconnectedEvent)`
+
+### Description
+
+Method that is triggered when remote user has disconnected from the call.
+
+### Arguments
+
+- `remoteDisconnectedEvent`: [`RemoteDisconnectedEvent`](./RemoteDisconnectedEvent) - Event instance which is used when remote user disconnected.
+  Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-remote-reconnected"></a>
+
+## `onRemoteReconnected(remoteReconnectedEvent)`
+
+### Description
+
+Method that is triggered when remote user has reconnected to the call.
+
+### Arguments
+
+- `remoteReconnectedEvent`: [`RemoteReconnectedEvent`](./RemoteReconnectedEvent) - Event instance which is used when remote user reconnects.
+  Does not contain any additional data.
 
 ### Returns
 

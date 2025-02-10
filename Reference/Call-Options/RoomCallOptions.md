@@ -1,4 +1,4 @@
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:], dataChannel: Bool = false, autoRejoin: Bool = false`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:], dataChannel: Bool = false, autoReconnect: Bool = false`](#init)
 - [`audio: Bool`](#audio)
 - [`audioOptions: AudioOptions`](#audio-options)
 - [`video: Bool`](#video)
@@ -6,13 +6,13 @@
 - [`recordingOptions: RecordingOptions`](#recording-options)
 - [`customData: CustomData`](#custom-data)
 - [`dataChannel: Bool`](#data-channel)
-- [`autoRejoin: Bool`](#auto-rejoin)
+- [`autoReconnect: Bool`](#auto-reconnect)
 
 \
 \
 <a name="init"></a>
 
-## `init(audio, audioOptions, video, videoOptions, recordingOptions, customData, dataChannel, autoRejoin)`
+## `init(audio, audioOptions, video, videoOptions, recordingOptions, customData, dataChannel, autoReconnect)`
 
 ### Description
 
@@ -32,8 +32,8 @@ Creates an instance of `RoomCallOptions`.
   outgoing call. Empty by default.
 - `dataChannel`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the data
   channel should be created for the call. Disabled by default.
-- `autoRejoin`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the room call
-  should initiate rejoining process when connection is lost.
+- `autoReconnect`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Optional flag indicating whether
+  reconnect should be enabled for the room call. Disabled by default.
 
 ### Returns
 
@@ -218,15 +218,16 @@ Getter for the `dataChannel` field.
 let dataChannel = RoomCallOptions().dataChannel
 ```
 
-\
-\
-<a name="auto-rejoin"></a>
 
-## `autoRejoin`
+\
+\
+<a name="auto-reconnect"></a>
+
+## `autoReconnect`
 
 ### Description
 
-Getter for the `autoRejoin` field.
+Getter for the `autoReconnect` field.
 
 ### Arguments
 
@@ -234,11 +235,11 @@ Getter for the `autoRejoin` field.
 
 ### Returns
 
-- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `autoRejoin` field indicating whether
-  the call should initiate rejoining process when the connection is lost.
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `autoReconnect` field indicating whether the
+  room call should automatically reconnect.
 
 ### Example
 
 ```swift
-let isAutoRejoin = RoomCallOptions().autoRejoin
+let autoReconnect = RoomCallOptions().autoReconnect
 ```

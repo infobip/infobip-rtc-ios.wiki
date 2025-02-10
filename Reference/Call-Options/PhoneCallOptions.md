@@ -1,13 +1,13 @@
 ## `extends` [`CallOptions`](./CallOptions)
 
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:], from: String? = nil`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:], from: String? = nil, autoReconnect: Bool = false)`](#init)
 - [`from: String`](#from)
 
 \
 \
 <a name="init"></a>
 
-## `init(audio, audioOptions, recordingOptions, customData, from)`
+## `init(audio, audioOptions, recordingOptions, customData, from, autoReconnect)`
 
 ### Description
 
@@ -25,6 +25,8 @@ Creates an instance of `PhoneCallOptions`.
 - `from`: [`String?`](https://developer.apple.com/documentation/swift/string) - Optional value representing a phone
   number which will be displayed on the called device as the Caller ID when making phone calls via
   [`callPhone`](./InfobipRTC#call-phone) method.
+- `autoReconnect`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Optional flag indicating whether
+  reconnect should be enabled for the call. Disabled by default.
 
 ### Returns
 

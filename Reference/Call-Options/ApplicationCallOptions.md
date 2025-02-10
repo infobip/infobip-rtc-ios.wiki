@@ -1,4 +1,4 @@
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = [:], dataChannel: Bool = false)`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = [:], dataChannel: Bool = false, platformOptions: PlatformOptions? = nil, autoReconnect: Bool = false)`](#init)
 - [`audio: Bool`](#audio)
 - [`audioOptions: AudioOptions`](#audio-options)
 - [`video: Bool`](#video)
@@ -6,12 +6,13 @@
 - [`customData: CustomData`](#custom-data)
 - [`dataChannel: Bool`](#data-channel)
 - [`platformOptions: PlatformOptions`](#platform-options)
+- [`autoReconnect: Bool`](#auto-reconnect)
 
 \
 \
 <a name="init"></a>
 
-## `init(audio, audioOptions, video, videoOptions, customData, dataChannel, platformOptions)`
+## `init(audio, audioOptions, video, videoOptions, customData, dataChannel, platformOptions, autoReconnect)`
 
 ### Description
 
@@ -32,6 +33,8 @@ Creates an instance of `ApplicationCallOptions`.
 - `platformOptions`: [`PlatformOptions`](./PlatformOptions) - Optional configuration of
   the [application and entity](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) that the call
   should be associated with.
+- `autoReconnect`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Optional flag indicating whether
+  reconnect should be enabled for the call. Disabled by default.
 
 ### Returns
 
@@ -215,4 +218,29 @@ Getter for the `platformOptions` field.
 
 ```swift
 let platformOptions = ApplicationCallOptions().platformOptions
+```
+
+\
+\
+<a name="auto-reconnect"></a>
+
+## `autoReconnect`
+
+### Description
+
+Getter for the `autoReconnect` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `autoReconnect` field indicating whether the
+  call should automatically reconnect.
+
+### Example
+
+```swift
+let autoReconnect = ApplicationCallOptions().autoReconnect
 ```

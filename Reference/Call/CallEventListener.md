@@ -2,7 +2,9 @@
 - [`onEarlyMedia(_ callEarlyMediaEvent: CallEarlyMediaEvent)`](#on-early-media)
 - [`onEstablished(_ callEstablishedEvent: CallEstablishedEvent)`](#on-established)
 - [`onHangup(_ callHangupEvent: CallHangupEvent)`](#on-hangup)
-- [`onError(_ errroEvent: ErrorEvent)`](#on-error)
+- [`onError(_ errorEvent: ErrorEvent)`](#on-error)
+- [`onReconnecting(_ callReconnectingEvent: CallReconnectingEvent)`](#on-reconnecting)
+- [`onReconnected(_ callReconnectedEvent: CallReconnectedEvent)`](#on-reconnected)
 
 \
 \
@@ -93,6 +95,44 @@ Method that is triggered when a call has encountered an error which does not han
 ### Arguments
 
 - `errorEvent`: [`errorEvent`](./ErrorEvent) - Event instance which contains data relevant to the error.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-reconnecting"></a>
+
+## `onReconnecting(callReconnectingEvent)`
+
+### Description
+
+Method that is triggered when the call initiates the reconnecting process.
+
+### Arguments
+
+- `callReconnectingEvent`: [`CallReconnectingEvent`](./CallReconnectingEvent) - Event instance which is used when the call initiates the reconnecting process. 
+  Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-reconnected"></a>
+
+## `onReconnected(callReconnectedEvent)`
+
+### Description
+
+Method that is triggered when the call has been successfully reconnected.
+
+### Arguments
+
+- `callReconnectedEvent`: [`CallReconnectedEvent`](./CallReconnectedEvent) - Event instance which is used when the call has been reconnected. 
+  Does not contain any additional data.
 
 ### Returns
 

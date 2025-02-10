@@ -5,7 +5,7 @@
 - [`onCameraVideoUpdated(_ cameraVideoUpdatedEvent: CameraVideoUpdatedEvent)`](#on-camera-video-updated)
 - [`onCameraVideoRemoved()`](#on-camera-video-removed)
 - [`onScreenShareAdded(_ screenShareAddedEvent: ScreenShareAddedEvent)`](#on-screen-share-added)
-- [`onScreenShareRemoved()`](#on-screen-share-removed)
+- [`onScreenShareRemoved(_ screenShareRemovedEvent: ScreenShareRemovedEvent)`](#on-screen-share-removed)
 - [`onParticipantJoining(_ participantJoiningEvent: ParticipantJoiningEvent)`](#on-participant-joining)
 - [`onParticipantJoined(_ participantJoinedEvent: ParticipantJoinedEvent)`](#on-participant-joined)
 - [`onParticipantLeft(_ participantLeftEvent : ParticipantLeftEvent)`](#on-participant-left)
@@ -19,8 +19,10 @@
 - [`onParticipantUndeaf(_ participantUndeafEvent: ParticipantUndeafEvent)`](#on-participant-undeaf)
 - [`onParticipantStartedTalking(_ participantStartedTalkingEvent: ParticipantStartedTalkingEvent)`](#on-participant-started-talking)
 - [`onParticipantStoppedTalking(_ participantStoppedTalkingEvent: ParticipantStoppedTalkingEvent)`](#on-participant-stopped-talking)
-- [`onRoomRejoining(_ roomRejoiningEvent: RoomRejoiningEvent)`](#on-room-rejoining)
-- [`onRoomRejoined(_ roomRejoinedEvent: RoomRejoinedEvent)`](#on-room-rejoined)
+- [`onParticipantDisconnected(_ participantDisconnectedEvent: ParticipantDisconnectedEvent)`](#on-participant-disconnected)
+- [`onParticipantReconnected(_ participantReconnectedEvent: ParticipantReconnectedEvent)`](#on-participant-reconnected)
+- [`onReconnecting(_ callReconnectingEvent: CallReconnectingEvent)`](#on-reconnecting)
+- [`onReconnected(_ callReconnectedEvent: CallReconnectedEvent)`](#on-reconnected)
 - [`onRoomRecordingStarted(_ roomRecordingStartedEvent: RoomRecordingStartedEvent)`](#on-room-recording-started)
 
 \
@@ -157,7 +159,7 @@ Method that is triggered when screen sharing has been started locally on a call.
 \
 <a name="on-screen-share-removed"></a>
 
-## `onScreenShareRemoved()`
+## `onScreenShareRemoved(screenShareRemovedEvent)`
 
 ### Description
 
@@ -165,7 +167,8 @@ Method that is triggered when screen sharing has been stopped locally on a call.
 
 ### Arguments
 
-- `none`
+- `screenShareRemovedEvent`: [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent) - Event instance which contains the
+  reason for the removal of screen share.
 
 ### Returns
 
@@ -420,18 +423,18 @@ Method that is triggered when another participant stops talking in the room.
 
 \
 \
-<a name="on-room-rejoining"></a>
+<a name="on-participant-disconnected"></a>
 
-## `onRoomRejoining(roomRejoiningEvent)`
+## `onParticipantDisconnected(participantDisconnectedEvent)`
 
 ### Description
 
-Method that is triggered when the room call initiates rejoining process.
+Method that is triggered when another participant disconnects from the room.
 
 ### Arguments
 
-- `roomRejoiningEvent`: [`RoomRejoiningEvent`](./RoomRejoiningEvent) - Event instance which is used when the room call
-  initiates the rejoining process. Does not contain any additional data.
+- `participantDisconnectedEvent`: [`ParticipantDisconnectedEvent`](./ParticipantDisconnectedEvent) - Event instance which contains data about
+  the participant who disconnected.
 
 ### Returns
 
@@ -439,18 +442,56 @@ Method that is triggered when the room call initiates rejoining process.
 
 \
 \
-<a name="on-room-rejoined"></a>
+<a name="on-participant-reconnected"></a>
 
-## `onRoomRejoined(roomRejoinedEvent)`
+## `onParticipantReconnected(participantReconnectedEvent)`
 
 ### Description
 
-Method that is triggered when the room call has been successfully rejoined.
+Method that is triggered when another participant reconnects to the room.
 
 ### Arguments
 
-- `roomRejoinedEvent`: [`RoomRejoinedEvent`](./RoomRejoinedEvent) - Event instance which contains data about the room
-  that has been rejoined. Contains data about the room id, name, and the participants already inside the room.
+- `participantReconnectedEvent`: [`ParticipantReconnectedEvent`](./ParticipantReconnectedEvent) - Event instance which contains data about
+  the participant who reconnected.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-reconnecting"></a>
+
+## `onReconnecting(callReconnectingEvent)`
+
+### Description
+
+Method that is triggered when the room call initiates the reconnecting process.
+
+### Arguments
+
+- `callReconnectingEvent`: [`callReconnectingEvent`](./CallReconnectingEvent) - Event instance which is used when the room call initiates the reconnecting process.
+  Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-reconnected"></a>
+
+## `onReconnected(callReconnectedEvent)`
+
+### Description
+
+Method that is triggered when the room call has been successfully reconnected.
+
+### Arguments
+
+- `callReconnectedEvent`: [`callReconnectedEvent`](./CallReconnectedEvent) - Event instance which is used when the room call has been reconnected.
+  Does not contain any additional data.
 
 ### Returns
 

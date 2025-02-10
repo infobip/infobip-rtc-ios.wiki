@@ -1,7 +1,6 @@
 - [`applicationCallEventListener: ApplicationCallEventListener?`](#application-call-event-listener)
 - [`networkQualityEventListener: NetworkQualityEventListener?`](#network-quality-event-listener)
 - [`participantNetworkQualityEventListener: ParticipantNetworkQualityEventListener?`](#participant-network-quality-event-listener)
-- [`reconnectHandler: ReconnectHandler?`](#reconnect-handler)
 - [`audioDeviceManager: AudioDeviceManager`](#audio-device-manager)
 - [`options: ApplicationCallOptions`](#options)
 - [`status: CallStatus`](#status)
@@ -29,7 +28,8 @@
 - [`cameraOrientation() -> CameraOrientation`](#get-camera-orientation)
 - [`pauseIncomingVideo() throws -> Void`](#pause-incoming-video)
 - [`resumeIncomingVideo() throws -> Void`](#resume-incoming-video)
-- [`audioQualityMode(_ mode: AudioQualityMode) -> Void`](#audio-quality-mode)
+- [`audioQualityMode(_ mode: AudioQualityMode) -> Void`](#set-audio-quality-mode)
+- [`audioQualityMode() -> AudioQualityMode`](#audio-quality-mode)
 - [`dataChannel() -> DataChannel?`](#get-data-channel)
 - [`videoFilter(_ videoFilter: VideoFilter?) -> Void`](#set-video-filter)
 - [`videoFilter() -> VideoFilter?`](#get-video-filter)
@@ -106,31 +106,6 @@ applicationCall?.participantNetworkQualityEventListener = self
 
 // Get the participant network quality event listener
 let participantNetworkQualityEventListener = applicationCall?.participantNetworkQualityEventListener
-```
-
-\
-\
-<a name="reconnect-handler"></a>
-
-## `reconnectHandler`
-
-### Description
-
-Writable property representing the [`ReconnectHandler`](./ReconnectHandler). If you want to
-receive [`CallReconnectingEvent`](./CallReconnectingEvent) and [`CallReconnectedEvent`](./CallReconnectedEvent), you
-**must** set this property with your custom implementation of the [`ReconnectHandler`](./ReconnectHandler).
-
-### Example
-
-```swift
-// Retrieve the active application call
-let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
-
-// Set the reconnect handler to be handled by 'self'
-applicationCall?.reconnectHandler = self
-
-// Get the reconnect handler
-let reconnectHandler = applicationCall?.reconnectHandler
 ```
 
 \
@@ -875,7 +850,7 @@ applicationCall?.resumeIncomingVideo()
 
 \
 \
-<a name="audio-quality-mode"></a>
+<a name="set-audio-quality-mode"></a>
 
 ## `audioQualityMode(mode)`
 
@@ -897,6 +872,34 @@ Sets the audio quality mode to a given enum value.
 // Set the audio quality mode to low data for the active application call
 let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
 applicationCall?.audioQualityMode(.lowData)
+```
+
+\
+\
+<a name="audio-quality-mode"></a>
+
+## `audioQualityMode()`
+
+### Description
+
+Returns the audio quality mode that is used during the call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio quality mode.
+
+### Example
+
+```swift
+// Retrieve the active application call audio quality mode
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+if let audioQualityMode = applicationCall?.audioQualityMode() {
+    print("Audio quality mode: \(audioQualityMode)")
+}
 ```
 
 \

@@ -14,6 +14,7 @@ We have prepared few tutorials for you to get you started:
 - [Video Distribution](Video-distribution)
 - [Integration with Calls API](Integration-with-Calls-API)
 - [Network quality events](Network-Quality-Events)
+- [Handling call reconnects](Handling-Reconnects)
 
 There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-ios) that will give you everything
 you need to start building awesome RTC-enabled apps.
@@ -64,6 +65,7 @@ Reference documentation is also available:
 - [InfobipCallsConfiguration](InfobipCallsConfiguration)
 
 - [AudioOptions](AudioOptions)
+- [AudioQualityMode](AudioQualityMode)
 - [VideoOptions](VideoOptions)
 - [VideoMode](VideoMode)
 - [VideoFilter](./VideoFilter)
@@ -85,12 +87,11 @@ Reference documentation is also available:
 - [CameraVideoAddedEvent](CameraVideoAddedEvent)
 - [CameraVideoUpdatedEvent](CameraVideoUpdatedEvent)
 - [ScreenShareAddedEvent](ScreenShareAddedEvent)
+- [ScreenShareRemovedEvent](ScreenShareRemovedEvent)
 - [ConferenceJoinedEvent](ConferenceJoinedEvent)
 - [ConferenceLeftEvent](ConferenceLeftEvent)
 - [RoomJoinedEvent](RoomJoinedEvent)
 - [RoomLeftEvent](RoomLeftEvent)
-- [RoomRejoiningEvent](RoomRejoiningEvent)
-- [RoomRejoinedEvent](RoomRejoinedEvent)
 - [ParticipantCameraVideoAddedEvent](ParticipantCameraVideoAddedEvent)
 - [ParticipantCameraVideoRemovedEvent](ParticipantCameraVideoRemovedEvent)
 - [ParticipantScreenShareAddedEvent](ParticipantScreenShareAddedEvent)
@@ -104,6 +105,10 @@ Reference documentation is also available:
 - [ParticipantLeftEvent](ParticipantLeftEvent)
 - [ParticipantStartedTalkingEvent](ParticipantStartedTalkingEvent)
 - [ParticipantStoppedTalkingEvent](ParticipantStoppedTalkingEvent)
+- [ParticipantDisconnectedEvent](ParticipantDisconnectedEvent)
+- [ParticipantReconnectedEvent](ParticipantReconnectedEvent)
+- [RemoteDisconnectedEvent](RemoteDisconnectedEvent)
+- [RemoteReconnectedEvent](RemoteReconnectedEvent)
 - [DialogJoinedEvent](DialogJoinedEvent)
 - [DialogLeftEvent](DialogLeftEvent)
 - [TextDeliveredEvent](TextDeliveredEvent)
@@ -139,12 +144,12 @@ Reference documentation is also available:
 - [ParticipantNetworkQualityEventListener](ParticipantNetworkQualityEventListener)
 - [RemoteNetworkQualityEventListener](RemoteNetworkQualityEventListener)
 
-- [ReconnectHandler](ReconnectHandler)
 - [CallReconnectingEvent](CallReconnectingEvent)
 - [CallReconnectedEvent](CallReconnectedEvent)
 
 - [Audio](Audio)
 - [VideoTrack](VideoTrack)
+- [VideoRemovalReason](VideoRemovalReason)
 - [CallStatus](CallStatus)
 - [CallError](CallError)
 - [DTMFError](DTMFError)

@@ -1,6 +1,6 @@
 ## `extends` [`CallOptions`](./CallOptions)
 
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = [:], dataChannel: Bool = false`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = [:], dataChannel: Bool = false, autoReconnect: Bool = false)`](#init)
 - [`video: Bool`](#video)
 - [`videoOptions: VideoOptions`](#video-options)
 - [`dataChannel: Bool`](#data-channel)
@@ -9,7 +9,7 @@
 \
 <a name="init"></a>
 
-## `init(audio, audioOptions, recordingOptions, video, videoOptions, customData, dataChannel)`
+## `init(audio, audioOptions, recordingOptions, video, videoOptions, customData, dataChannel, autoReconnect)`
 
 ### Description
 
@@ -29,6 +29,8 @@ Creates an instance of `WebrtcCallOptions`.
   Empty by default. This object will be forwarded to the remote endpoint in the incoming call event.
 - `dataChannel`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the data
   channel should be created for the call. Disabled by default.
+- `autoReconnect`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Optional flag indicating whether
+  reconnect should be enabled for the call. Disabled by default.
 
 ### Returns
 

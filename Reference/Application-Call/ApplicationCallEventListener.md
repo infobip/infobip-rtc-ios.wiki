@@ -7,7 +7,7 @@
 - [`onCameraVideoUpdated(_ cameraVideoUpdatedEvent: CameraVideoUpdatedEvent)`](#on-camera-video-updated)
 - [`onCameraVideoRemoved()`](#on-camera-video-removed)
 - [`onScreenShareAdded(_ screenShareAddedEvent: ScreenShareAddedEvent)`](#on-screen-share-added)
-- [`onScreenShareRemoved()`](#on-screen-share-removed)
+- [`onScreenShareRemoved(_ screenShareRemovedEvent: ScreenShareRemovedEvent)`](#on-screen-share-removed)
 - [`onConferenceJoined(_ conferenceJoinedEvent: ConferenceJoinedEvent)`](#on-conference-joined)
 - [`onConferenceLeft(_ conferenceLeftEvent: ConferenceLeftEvent)`](#on-conference-left)
 - [`onParticipantJoining(_ participantJoiningEvent: ParticipantJoiningEvent)`](#on-participant-joining)
@@ -23,6 +23,8 @@
 - [`onParticipantUndeaf(_ participantUndeafEvent: ParticipantUndeafEvent)`](#on-participant-undeaf)
 - [`onParticipantStartedTalking(_ participantStartedTalkingEvent: ParticipantStartedTalkingEvent)`](#on-participant-started-talking)
 - [`onParticipantStoppedTalking(_ participantStoppedTalkingEvent: ParticipantStoppedTalkingEvent)`](#on-participant-stopped-talking)
+- [`onParticipantDisconnected(_ participantDisconnectedEvent: ParticipantDisconnectedEvent)`](#on-participant-disconnected)
+- [`onParticipantReconnected(_ participantReconnectedEvent: ParticipantReconnectedEvent)`](#on-participant-reconnected)
 - [`onDialogJoined(_ dialogJoinedEvent: DialogJoinedEvent)`](#on-dialog-joined)
 - [`onDialogLeft(_ dialogLeftEvent: DialogLeftEvent)`](#on-dialog-left)
 - [`onReconnecting(_ callReconnectingEvent: CallReconnectingEvent)`](#on-reconnecting)
@@ -207,7 +209,7 @@ RTC video track.
 \
 <a name="on-screen-share-removed"></a>
 
-## `onScreenShareRemoved()`
+## `onScreenShareRemoved(screenShareRemovedEvent)`
 
 ### Description
 
@@ -215,7 +217,8 @@ Method that is triggered when screen sharing has been stopped locally on a call.
 
 ### Arguments
 
-- `none`
+- `screenShareRemovedEvent`: [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent) - Event instance which contains the
+  reason for the removal of screen share.
 
 ### Returns
 
@@ -501,6 +504,44 @@ Method that is triggered when another participant stops talking in the conferenc
 
 - `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event instance which contains data
 which participant has stopped talking.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-disconnected"></a>
+
+## `onParticipantDisconnected(participantDisconnectedEvent)`
+
+### Description
+
+Method that is triggered when another participant disconnects.
+
+### Arguments
+
+- `participantDisconnectedEvent`: [`ParticipantDisconnectedEvent`](./ParticipantDisconnectedEvent) - Event instance which contains data about
+  the participant who disconnected.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-reconnected"></a>
+
+## `onParticipantReconnected(participantReconnectedEvent)`
+
+### Description
+
+Method that is triggered when another participant reconnects.
+
+### Arguments
+
+- `participantReconnectedEvent`: [`ParticipantReconnectedEvent`](./ParticipantReconnectedEvent) - Event instance which contains data about
+  the participant who reconnected.
 
 ### Returns
 

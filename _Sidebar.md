@@ -9,6 +9,7 @@
 - [Video Distribution](Video-distribution)
 - [Integration with Calls API](Integration-with-Calls-API)
 - [Network quality events](Network-Quality-Events)
+- [Handling call reconnects](Handling-Reconnects)
 
 ## Migration guides
 
@@ -55,6 +56,7 @@
 - [InfobipCallsConfiguration](InfobipCallsConfiguration)
 
 - [AudioOptions](AudioOptions)
+- [AudioQualityMode](AudioQualityMode)
 - [VideoOptions](VideoOptions)
 - [VideoMode](VideoMode)
 - [VideoFilter](./VideoFilter)
@@ -76,12 +78,11 @@
 - [CameraVideoAddedEvent](CameraVideoAddedEvent)
 - [CameraVideoUpdatedEvent](CameraVideoUpdatedEvent)
 - [ScreenShareAddedEvent](ScreenShareAddedEvent)
+- [ScreenShareRemovedEvent](ScreenShareRemovedEvent)
 - [ConferenceJoinedEvent](ConferenceJoinedEvent)
 - [ConferenceLeftEvent](ConferenceLeftEvent)
 - [RoomJoinedEvent](RoomJoinedEvent)
 - [RoomLeftEvent](RoomLeftEvent)
-- [RoomRejoiningEvent](RoomRejoiningEvent)
-- [RoomRejoinedEvent](RoomRejoinedEvent)
 - [ParticipantCameraVideoAddedEvent](ParticipantCameraVideoAddedEvent)
 - [ParticipantCameraVideoRemovedEvent](ParticipantCameraVideoRemovedEvent)
 - [ParticipantScreenShareAddedEvent](ParticipantScreenShareAddedEvent)
@@ -95,6 +96,10 @@
 - [ParticipantLeftEvent](ParticipantLeftEvent)
 - [ParticipantStartedTalkingEvent](ParticipantStartedTalkingEvent)
 - [ParticipantStoppedTalkingEvent](ParticipantStoppedTalkingEvent)
+- [ParticipantDisconnectedEvent](ParticipantDisconnectedEvent)
+- [ParticipantReconnectedEvent](ParticipantReconnectedEvent)
+- [RemoteDisconnectedEvent](RemoteDisconnectedEvent)
+- [RemoteReconnectedEvent](RemoteReconnectedEvent)
 - [DialogJoinedEvent](DialogJoinedEvent)
 - [DialogLeftEvent](DialogLeftEvent)
 - [TextDeliveredEvent](TextDeliveredEvent)
@@ -130,12 +135,12 @@
 - [ParticipantNetworkQualityEventListener](ParticipantNetworkQualityEventListener)
 - [RemoteNetworkQualityEventListener](RemoteNetworkQualityEventListener)
 
-- [ReconnectHandler](ReconnectHandler)
 - [CallReconnectingEvent](CallReconnectingEvent)
 - [CallReconnectedEvent](CallReconnectedEvent)
 
 - [Audio](Audio)
 - [VideoTrack](VideoTrack)
+- [VideoRemovalReason](VideoRemovalReason)
 - [CallStatus](CallStatus)
 - [CallError](CallError)
 - [DTMFError](DTMFError)

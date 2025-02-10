@@ -1,6 +1,7 @@
 - [`state: ParticipantState`](#state)
 - [`media: ParticipantMedia`](#media)
 - [`endpoint: Endpoint`](#endpoint)
+- [`disconnected: Bool`](#disconnected)
 
 \
 \
@@ -25,3 +26,11 @@ Represents the media the participant has in the call.
 ## `endpoint`
 
 Represents the endpoint the participant is using to participate in the call.
+
+\
+\
+<a name="disconnected"></a>
+
+## `disconnected`
+
+Indicates whether the participant is currently disconnected.

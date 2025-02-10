@@ -1,39 +1,8 @@
-- [`init(audio: Bool = false, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:])`](#init)
 - [`audio: Bool`](#audio)
 - [`audioOptions: AudioOptions`](#audio-options)
 - [`recordingOptions: RecordingOptions`](#recording-options)
 - [`customData: CustomData`](#custom-data)
-
-\
-\
-<a name="init"></a>
-
-## `init(audio, audioOptions, recordingOptions, customData)`
-
-### Description
-
-Creates an instance of `CallOptions`.
-
-### Arguments
-
-- `audio`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the local audio
-  should be enabled for the call. Enabled by default.
-- `audioOptions`: [`AudioOptions`](./AudioOptions) - Optional audio configuration to be used when making a call.
-- `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Optional recording configuration to be used when making
-  a call.
-- `customData`: [`CustomData`](./CustomData) - Optional object containing custom additional information. Empty by
-  default.
-
-### Returns
-
-- [`CallOptions`](./CallOptions) - Instance of the `CallOptions`.
-
-### Example
-
-```swift
-let customData = ["userId": "bgxy-as45-ddf3"]
-let callOptions = CallOptions(audio: false, customData: customData)
-```
+- [`autoReconnect: Bool`](#auto-reconnect)
 
 \
 \
@@ -57,7 +26,8 @@ Getter for the `audio` field.
 ### Example
 
 ```swift
-let audio = CallOptions().audio
+let phoneCallOptions = PhoneCallOptions(audio: false)
+let audio = phoneCallOptions.audio
 ```
 
 \
@@ -76,12 +46,13 @@ Getter for the `audioOptions` field.
 
 ### Returns
 
-- [`AudioOptions`](./AudioOptions) - Value of the `audioOptions` field containing audio configuration.
+- [`AudioOptions`](./AudioOptions) - Value of the `audioOptions` field indicating what configuration should be used for the audio.
 
 ### Example
 
 ```swift
-let audioOptions = CallOptions().audioOptions
+let phoneCallOptions = PhoneCallOptions(audioOptions: AudioOptions(.lowData))
+let audioOptions = phoneCallOptions.audioOptions
 ```
 
 \
@@ -100,12 +71,14 @@ Getter for the `recordingOptions` field.
 
 ### Returns
 
-- [`RecordingOptions`](./RecordingOptions) - Value of the `recordingOptions` field containing recording configuration.
+- [`RecordingOptions`](./RecordingOptions) - Value of the `recordingOptions` field indicating what recording configuration should 
+  be used for the call.
 
 ### Example
 
 ```swift
-let recordingOptions = CallOptions().recordingOptions
+let phoneCallOptions = PhoneCallOptions(recordingOptions: RecordingOptions(.audio))
+let recordingOptions = phoneCallOptions.recordingOptions
 ```
 
 \
@@ -124,10 +97,38 @@ Getter for the `customData` field.
 
 ### Returns
 
-- [`CustomData`](./CustomData) - Value of the `customData` field containing custom additional information.
+- [`CustomData`](./CustomData) - Value of the `customData` field containing custom additional information defined as an object 
+  of key-value [`String`](https://developer.apple.com/documentation/swift/string) pairs.
 
 ### Example
 
 ```swift
-let customData = CallOptions().customData
+let phoneCallOptions = PhoneCallOptions(customData: ["city": "New York"])
+let customData = phoneCallOptions.customData
+```
+
+\
+\
+<a name="auto-reconnect"></a>
+
+## `autoReconnect`
+
+### Description
+
+Getter for the `autoReconnect` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `autoReconnect` field indicating whether the
+  call should automatically reconnect.
+
+### Example
+
+```swift
+let phoneCallOptions = PhoneCallOptions(autoReconnect: true)
+let autoReconnect = phoneCallOptions.autoReconnect
 ```
