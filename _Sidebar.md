@@ -126,6 +126,7 @@
 - [WebrtcEndpoint](WebrtcEndpoint)
 - [PhoneEndpoint](PhoneEndpoint)
 - [SipEndpoint](SipEndpoint)
+- [WebsocketEndpoint](WebsocketEndpoint)
 
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityChangedEvent](NetworkQualityChangedEvent)

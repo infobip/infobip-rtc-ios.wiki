@@ -135,6 +135,7 @@ Reference documentation is also available:
 - [WebrtcEndpoint](WebrtcEndpoint)
 - [PhoneEndpoint](PhoneEndpoint)
 - [SipEndpoint](SipEndpoint)
+- [WebsocketEndpoint](WebsocketEndpoint)
 
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityChangedEvent](NetworkQualityChangedEvent)

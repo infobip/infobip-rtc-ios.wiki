@@ -1,6 +1,7 @@
 - [`webrtc`](#webrtc)
 - [`sip`](#sip)
 - [`phone`](#phone)
+- [`websocket`](#websocket)
 
 \
 \
@@ -35,3 +36,14 @@ Represents a participant joining the conference through a SIP server.
 Endpoint type value for [`PhoneEndpoint`](./PhoneEndpoint).
 Represents a participant joining the conference from a physical device, connected to Public Switched Telephone Network,
 mobile or landline.
+
+\
+\
+<a name="websocket"></a>
+
+## `websocket`
+
+### Description
+
+Endpoint type value for [`WebsocketEndpoint`](./WebsocketEndpoint). Represents a participant joining the conference via
+an external websocket server (e.g. a voice bot or an AI agent).
