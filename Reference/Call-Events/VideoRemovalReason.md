@@ -1,5 +1,6 @@
 - [`userRequest`](#user-request)
 - [`activePresenterChanged`](#active-presenter-changed)
+- [`roleChanged`](#role-changed)
 
 \
 \
@@ -9,7 +10,7 @@
 
 ### Description
 
-Represents video being removed due to a user request.
+Camera or screen share was removed upon the user's request.
 
 \
 \
@@ -19,4 +20,14 @@ Represents video being removed due to a user request.
 
 ### Description
 
-Represents video being removed due to the active presenter changing.
+Screen share was removed due to video distribution configuration. There can only be one active presenter at a time.
+
+\
+\
+<a name="role-changed"></a>
+
+## `roleChanged`
+
+### Description
+
+Camera or screen share was removed as a consequence of a role transition.

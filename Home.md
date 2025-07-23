@@ -86,6 +86,7 @@ Reference documentation is also available:
 
 - [CameraVideoAddedEvent](CameraVideoAddedEvent)
 - [CameraVideoUpdatedEvent](CameraVideoUpdatedEvent)
+- [CameraVideoRemovedEvent](CameraVideoRemovedEvent)
 - [ScreenShareAddedEvent](ScreenShareAddedEvent)
 - [ScreenShareRemovedEvent](ScreenShareRemovedEvent)
 - [ConferenceJoinedEvent](ConferenceJoinedEvent)
@@ -121,6 +122,8 @@ Reference documentation is also available:
 - [DialogRecordingStartedEvent](DialogRecordingStartedEvent)
 - [DialogRecordingStoppedEvent](DialogRecordingStoppedEvent)
 - [RoomRecordingStartedEvent](RoomRecordingStartedEvent)
+- [RoleChangedEvent](RoleChangedEvent)
+- [ParticipantRoleChangedEvent](ParticipantRoleChangedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)
@@ -136,6 +139,14 @@ Reference documentation is also available:
 - [PhoneEndpoint](PhoneEndpoint)
 - [SipEndpoint](SipEndpoint)
 - [WebsocketEndpoint](WebsocketEndpoint)
+
+- [Role](Role)
+- [RoleType](RoleType)
+- [DefaultRole](DefaultRole)
+- [ListenerRole](ListenerRole)
+- [MonitorRole](MonitorRole)
+- [AdvisorRole](AdvisorRole)
+- [AuditorRole](AuditorRole)
 
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityChangedEvent](NetworkQualityChangedEvent)

@@ -3,7 +3,7 @@
 - [`onError(_ errorEvent: ErrorEvent)`](#on-error)
 - [`onCameraVideoAdded(_ cameraVideoAddedEvent: CameraVideoAddedEvent)`](#on-camera-video-added)
 - [`onCameraVideoUpdated(_ cameraVideoUpdatedEvent: CameraVideoUpdatedEvent)`](#on-camera-video-updated)
-- [`onCameraVideoRemoved()`](#on-camera-video-removed)
+- [`onCameraVideoRemoved(_ cameraVideoRemovedEvent: CameraVideoRemovedEvent)`](#on-camera-video-removed)
 - [`onScreenShareAdded(_ screenShareAddedEvent: ScreenShareAddedEvent)`](#on-screen-share-added)
 - [`onScreenShareRemoved(_ screenShareRemovedEvent: ScreenShareRemovedEvent)`](#on-screen-share-removed)
 - [`onParticipantJoining(_ participantJoiningEvent: ParticipantJoiningEvent)`](#on-participant-joining)
@@ -122,7 +122,7 @@ Method that is triggered when camera video has been updated (in any way changed)
 \
 <a name="on-camera-video-removed"></a>
 
-## `onCameraVideoRemoved()`
+## `onCameraVideoRemoved(cameraVideoRemovedEvent)`
 
 ### Description
 
@@ -130,7 +130,8 @@ Method that is triggered when camera video has been removed locally on a call.
 
 ### Arguments
 
-- `none`
+- `cameraVideoRemovedEvent`: [`CameraVideoRemovedEvent`](./CameraVideoRemovedEvent) - Event instance which contains the
+  reason for the removal of camera video.
 
 ### Returns
 

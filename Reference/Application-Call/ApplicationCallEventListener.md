@@ -5,7 +5,7 @@
 - [`onError(_ errorEvent: ErrorEvent)`](#on-error)
 - [`onCameraVideoAdded(_ cameraVideoAddedEvent: CameraVideoAddedEvent)`](#on-camera-video-added)
 - [`onCameraVideoUpdated(_ cameraVideoUpdatedEvent: CameraVideoUpdatedEvent)`](#on-camera-video-updated)
-- [`onCameraVideoRemoved()`](#on-camera-video-removed)
+- [`onCameraVideoRemoved(_ cameraVideoRemovedEvent: CameraVideoRemovedEvent)`](#on-camera-video-removed)
 - [`onScreenShareAdded(_ screenShareAddedEvent: ScreenShareAddedEvent)`](#on-screen-share-added)
 - [`onScreenShareRemoved(_ screenShareRemovedEvent: ScreenShareRemovedEvent)`](#on-screen-share-removed)
 - [`onConferenceJoined(_ conferenceJoinedEvent: ConferenceJoinedEvent)`](#on-conference-joined)
@@ -35,6 +35,8 @@
 - [`onConferenceRecordingStopped(_ conferenceRecordingStoppedEvent: ConferenceRecordingStoppedEvent)`](#on-conference-recording-stopped)
 - [`onDialogRecordingStarted(_ dialogRecordingStartedEvent: DialogRecordingStartedEvent)`](#on-dialog-recording-started)
 - [`onDialogRecordingStopped(_ dialogRecordingStoppedEvent: DialogRecordingStoppedEvent)`](#on-dialog-recording-stopped)
+- [`onRoleChanged(_ roleChangedEvent: RoleChangedEvent)`](#on-role-changed)
+- [`onParticipantRoleChanged(_ participantRoleChangedEvent: ParticipantRoleChangedEvent)`](#on-participant-role-changed)
 
 \
 \
@@ -172,7 +174,7 @@ RTC video track.
 \
 <a name="on-camera-video-removed"></a>
 
-## `onCameraVideoRemoved()`
+## `onCameraVideoRemoved(cameraVideoRemovedEvent)`
 
 ### Description
 
@@ -180,7 +182,8 @@ Method that is triggered when camera video has been removed locally on a call.
 
 ### Arguments
 
-- `none`
+- `cameraVideoRemovedEvent`: [`CameraVideoRemovedEvent`](./CameraVideoRemovedEvent) - Event instance which contains the 
+  reason for the removal of camera video.
 
 ### Returns
 
@@ -731,6 +734,44 @@ Method that is triggered when the dialog recording has been stopped.
 
 - `dialogRecordingStoppedEvent`: [`DialogRecordingStoppedEvent`](./DialogRecordingStoppedEvent) - Event instance which is used when a dialog
   recording has been stopped. Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-role-changed"></a>
+
+## `onRoleChanged(roleChangedEvent)`
+
+### Description
+
+Method that is triggered when the role of local participant has been changed.
+
+### Arguments
+
+- `roleChangedEvent`: [`RoleChangedEvent`](./RoleChangedEvent) - Event instance which contains data about the new role 
+  assigned to the local participant.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-role-changed"></a>
+
+## `onParticipantRoleChanged(participantRoleChangedEvent)`
+
+### Description
+
+Method that is triggered when another participant's role has been changed.
+
+### Arguments
+
+- `participantRoleChangedEvent`: [`ParticipantRoleChangedEvent`](./ParticipantRoleChangedEvent) - Event instance which 
+  contains data about the participant whose role has changed.
 
 ### Returns
 
