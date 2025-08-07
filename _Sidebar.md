@@ -92,6 +92,8 @@
 - [ParticipantUnmutedEvent](ParticipantUnmutedEvent)
 - [ParticipantDeafEvent](ParticipantDeafEvent)
 - [ParticipantUndeafEvent](ParticipantUndeafEvent)
+- [ParticipantBlindedEvent](ParticipantBlindedEvent)
+- [ParticipantUnblindedEvent](ParticipantUnblindedEvent)
 - [ParticipantJoiningEvent](ParticipantJoiningEvent)
 - [ParticipantJoinedEvent](ParticipantJoinedEvent)
 - [ParticipantLeftEvent](ParticipantLeftEvent)
@@ -151,6 +153,7 @@
 - [CallReconnectedEvent](CallReconnectedEvent)
 
 - [Audio](Audio)
+- [Video](Video)
 - [VideoTrack](VideoTrack)
 - [VideoRemovalReason](VideoRemovalReason)
 - [CallStatus](CallStatus)

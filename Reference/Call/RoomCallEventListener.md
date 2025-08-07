@@ -17,6 +17,8 @@
 - [`onParticipantUnmuted(_ participantUnmutedEvent: ParticipantUnmutedEvent)`](#on-participant-unmuted)
 - [`onParticipantDeaf(_ participantDeafEvent: ParticipantDeafEvent)`](#on-participant-deaf)
 - [`onParticipantUndeaf(_ participantUndeafEvent: ParticipantUndeafEvent)`](#on-participant-undeaf)
+- [`onParticipantBlinded(_ participantBlindedEvent: ParticipantBlindedEvent)`](#on-participant-blinded)
+- [`onParticipantUnblinded(_ participantUnblindedEvent: ParticipantUnblindedEvent)`](#on-participant-unblinded)
 - [`onParticipantStartedTalking(_ participantStartedTalkingEvent: ParticipantStartedTalkingEvent)`](#on-participant-started-talking)
 - [`onParticipantStoppedTalking(_ participantStoppedTalkingEvent: ParticipantStoppedTalkingEvent)`](#on-participant-stopped-talking)
 - [`onParticipantDisconnected(_ participantDisconnectedEvent: ParticipantDisconnectedEvent)`](#on-participant-disconnected)
@@ -379,6 +381,44 @@ Method that is triggered when another participant has been undeafened in the roo
 
 - `participantUndeafEvent`: [`ParticipantUndeafEvent`](./ParticipantUndeafEvent) - Event instance which contains data describing which participant
   has been undeafened.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-blinded"></a>
+
+## `onParticipantBlinded(participantBlindedEvent)`
+
+### Description
+
+Method that is triggered when another participant has been blinded in the room.
+
+### Arguments
+
+- `participantBlindedEvent`: [`ParticipantBlindedEvent`](./ParticipantBlindedEvent) - Event instance which contains data
+  describing which participant has been blinded.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-unblinded"></a>
+
+## `onParticipantUnblinded(participantUnblindedEvent)`
+
+### Description
+
+Method that is triggered when another participant has been unblinded in the room.
+
+### Arguments
+
+- `participantUnblindedEvent`: [`ParticipantUnblindedEvent`](./ParticipantUnblindedEvent) - Event instance which
+  contains data describing which participant has been unblinded.
 
 ### Returns
 
