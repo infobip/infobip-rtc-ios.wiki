@@ -12,8 +12,8 @@ Configures the event handler for data channel events.
 
 ### Example
 ```swift
-let applicationCall = InfobipRTC.getActiveApplicationCall()
-applicationCall.dataChannel()?.dataChannelEventListener = self
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.dataChannel()?.dataChannelEventListener = self
 ```
 
 \
@@ -39,7 +39,7 @@ Sends data through the data channel to other call participants who have enabled 
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let infobipRTC = getInfobipRTCInstance()
 if let call = infobipRTC.getActiveRoomCall() as? RoomCall {
     call.send(text: "Hello World!") { id, errorCode in
         if let errorCode = errorCode {
@@ -74,7 +74,7 @@ that the text is only sent to the chosen recipient and therefore is not received
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let infobipRTC = getInfobipRTCInstance()
 if let call = infobipRTC.getActiveCall() as? WebrtcCall {
     call.send(text: "Hello", to: call.counterpart()) { id, errorCode in
         if let errorCode = errorCode {

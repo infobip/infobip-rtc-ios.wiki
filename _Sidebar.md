@@ -158,7 +158,7 @@
 - [VideoRemovalReason](VideoRemovalReason)
 - [CallStatus](CallStatus)
 - [CallError](CallError)
-- [DTMFError](DTMFError)
+- [ApplicationCallError](ApplicationCallError)
 - [ErrorCode](ErrorCode)
 - [InfobipSimulator](InfobipSimulator)
 - [RecordingState](RecordingState)

@@ -17,10 +17,8 @@ receive new audio device events.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() {
-    call.audioDeviceManager.audioDeviceEventListener = createAudioDeviceEventListener()
-}
+let call = getInfobipRTCInstance().getActiveCall()
+call?.audioDeviceManager.audioDeviceEventListener = self
 ```
 
 \
@@ -37,10 +35,8 @@ initialization.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() {
-    let activeDevice = call.audioDeviceManager.activeDevice
-}
+let call = getInfobipRTCInstance().getActiveCall()
+let activeDevice = call?.audioDeviceManager.activeDevice
 ```
 
 \
@@ -56,10 +52,8 @@ Read-only [[AudioDevice]](./AudioDevice) property representing the list of curre
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() {
-    let availableDevices = call.audioDeviceManager.availableAudioDevices
-}
+let call = getInfobipRTCInstance().getActiveCall()
+let availableDevices = call?.audioDeviceManager.availableAudioDevices
 ```
 
 \
@@ -83,9 +77,12 @@ Changes the currently active audio device to the specified audio device.
 ### Example
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-if let call = infobipRTC.getActiveCall() {
+if let call = getInfobipRTCInstance().getActiveCall() {
     let availableDevices = call.audioDeviceManager.availableAudioDevices
-    try call.audioDeviceManager.selectAudioDevice(availableDevices.first!)
+    do {
+        try call.audioDeviceManager.selectAudioDevice(availableDevices.first!)
+    } catch {
+        print("Error: \(error)")
+    }
 }
 ```

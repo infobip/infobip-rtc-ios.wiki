@@ -13,7 +13,6 @@
 - [`onRemoteUnmuted()`](#on-remote-unmuted)
 - [`onRemoteDisconnected(_ remoteDisconnectedEvent: RemoteDisconnectedEvent)`](#on-remote-disconnected)
 - [`onRemoteReconnected(_ remoteReconnectedEvent: RemoteReconnectedEvent)`](#on-remote-reconnected)
-- [`onCallRecordingStarted(_ callRecordingStartedEvent: CallRecordingStartedEvent)`](#on-call-recording-started)
 
 \
 \
@@ -27,8 +26,8 @@ Method that is triggered when camera video has been added locally on a call.
 
 ### Arguments
 
-- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event instance which contains 
-the local camera RTC video track.
+- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event instance which contains
+  the local camera RTC video track.
 
 ### Returns
 
@@ -46,8 +45,8 @@ Method that is triggered when camera video has been updated (in any way changed)
 
 ### Arguments
 
-- `cameraVideoUpdatedEvent`: [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent) - Event instance which 
-contains the updated local camera RTC video track.
+- `cameraVideoUpdatedEvent`: [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent) - Event instance which
+  contains the updated local camera RTC video track.
 
 ### Returns
 
@@ -84,8 +83,8 @@ Method that is triggered when screen sharing has been started locally on a call.
 
 ### Arguments
 
-- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event instance which contains 
-the local screen share RTC video track.
+- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event instance which contains
+  the local screen share RTC video track.
 
 ### Returns
 
@@ -104,7 +103,7 @@ Method that is triggered when screen sharing has been stopped locally on a call.
 ### Arguments
 
 - `screenShareRemovedEvent`: [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent) - Event instance which contains the
-reason for the removal of screen share.
+  reason for the removal of screen share.
 
 ### Returns
 
@@ -122,8 +121,8 @@ Method that is triggered when remote user has added their camera video.
 
 ### Arguments
 
-- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event instance which contains 
-the remote camera RTC video track.
+- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event instance which contains
+  the remote camera RTC video track.
 
 ### Returns
 
@@ -159,8 +158,8 @@ Method that is triggered when another participant has shared their screen to the
 
 ### Arguments
 
-- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event instance which contains 
-the remote screen share RTC video track.
+- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event instance which contains
+  the remote screen share RTC video track.
 
 ### Returns
 
@@ -232,8 +231,8 @@ Method that is triggered when remote user has disconnected from the call.
 
 ### Arguments
 
-- `remoteDisconnectedEvent`: [`RemoteDisconnectedEvent`](./RemoteDisconnectedEvent) - Event instance which is used when remote user disconnected.
-  Does not contain any additional data.
+- `remoteDisconnectedEvent`: [`RemoteDisconnectedEvent`](./RemoteDisconnectedEvent) - Event instance which is used when
+  remote user disconnected. Does not contain any additional data.
 
 ### Returns
 
@@ -251,27 +250,8 @@ Method that is triggered when remote user has reconnected to the call.
 
 ### Arguments
 
-- `remoteReconnectedEvent`: [`RemoteReconnectedEvent`](./RemoteReconnectedEvent) - Event instance which is used when remote user reconnects.
-  Does not contain any additional data.
-
-### Returns
-
-- `N/A`
-
-\
-\
-<a name="on-call-recording-started"></a>
-
-## `onCallRecordingStarted(callRecordingStartedEvent)`
-
-### Description
-
-Method that is triggered when the call recording has been started.
-
-### Arguments
-
-- `callRecordingStartedEvent`: [`CallRecordingStartedEvent`](./CallRecordingStartedEvent) - Event instance which contains data about the current
-  recording type in the call when the call recording is started.
+- `remoteReconnectedEvent`: [`RemoteReconnectedEvent`](./RemoteReconnectedEvent) - Event instance which is used when
+  remote user reconnects. Does not contain any additional data.
 
 ### Returns
 

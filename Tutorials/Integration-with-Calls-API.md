@@ -72,7 +72,7 @@ the [`callApplication`](./InfobipRTC#call-application) method with the correct `
 
 ```swift
 let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let infobipRTC = getInfobipRTCInstance()
 
 let callApplicationRequest = CallApplicationRequest(token, callsConfigurationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
 let applicationCallOptions = ApplicationCallOptions(video: false)
@@ -187,9 +187,8 @@ a [`CallHangupEvent`](./CallHangupEvent) on the SDK side, to inform you that the
 From the SDK side, you can use the [`hangup`](./ApplicationCall#hangup) method to perform the hang-up action.
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
-let applicationCall = infobipRTC.getActiveApplicationCall()
-applicationCall.hangup()
+let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
+applicationCall?.hangup()
 ```
 
 This will trigger the `CALL_FINISHED` event, which your event webhook will receive (provided you've subscribed to this

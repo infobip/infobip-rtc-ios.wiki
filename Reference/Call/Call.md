@@ -9,7 +9,7 @@
 - [`source() -> Endpoint`](#source)
 - [`destination() -> Endpoint`](#destination)
 - [`counterpart() -> Endpoint`](#counterpart)
-- [`mute(_ shouldMute: Bool)`](#mute)
+- [`mute(_ shouldMute: Bool) throws -> Void`](#mute)
 - [`muted() -> Bool`](#muted)
 - [`speakerphone(_ speakerphone: Bool, _ completionHandler: @escaping (Error?) -> Void)`](#speakerphone)
 - [`speakerphone() -> Bool`](#is-speakerphone)
@@ -312,23 +312,32 @@ let counterpart = call?.counterpart()
 
 ### Description
 
-Controls whether the user's audio in the call should be muted after this action. Disabled by default.
+Mutes or unmutes the local participant’s microphone during an active call.
 
 ### Arguments
 
-- `shouldMute`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if the audio should be muted,
-  otherwise `false`.
+- `shouldMute`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Indicates whether the local
+  participant’s microphone should be muted (`true`) or unmuted (`false`).
 
 ### Returns
 
-- `none`
+- `N/A`
+
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why the mute operation failed.
 
 ### Example
 
 ```swift
-// Mute the active call
-let call = getInfobipRTCInstance().getActiveCall()
-call?.mute(true)
+if let call = getInfobipRTCInstance().getActiveCall() {
+    do {
+        // Mute the active call
+        try call.mute(true)
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 \
@@ -425,7 +434,7 @@ let speakerphoneEnabled = call?.speakerphone()
 
 ### Description
 
-Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
+Simulates a key press by sending a DTMF (Dual-Tone Multi-Frequency) signal to the remote participant.
 
 ### Arguments
 
@@ -436,18 +445,23 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Throws
 
-- [`DTMFError`](./DTMFError) - Error explaining why sending DTMF failed.
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why the DTMF sending operation failed.
 
 ### Example
 
 ```swift
-// Send DTMF tone "9" through the active call
-let call = getInfobipRTCInstance().getActiveCall()
-call?.sendDTMF("9")
+if let call = getInfobipRTCInstance().getActiveCall() {
+    do {
+        // Send DTMF tone "9" through the active call
+        try call.sendDTMF("9")
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 \
@@ -499,9 +513,7 @@ Returns the audio quality mode that is used during the call.
 ```swift
 // Retrieve the active call audio quality mode
 let call = getInfobipRTCInstance().getActiveCall()
-if let audioQualityMode = call?.audioQualityMode() {
-    print("Audio quality mode: \(audioQualityMode)")
-}
+let audioQualityMode = call?.audioQualityMode()
 ```
 
 \

@@ -4,8 +4,8 @@
 - [`webrtcCallEventListener: WebrtcCallEventListener?`](#webrtc-call-event-listener)
 - [`remoteNetworkQualityEventListener: RemoteNetworkQualityEventListener?`](#remote-network-quality-event-listener)
 - [`customData() -> CustomData`](#custom-data)
-- [`cameraVideo(cameraVideo: Bool) -> Void`](#camera-video)
-- [`screenShare(screenShare: Bool) -> Void`](#screen-share)
+- [`cameraVideo(cameraVideo: Bool) throws -> Void`](#camera-video)
+- [`screenShare(screenShare: Bool) throws -> Void`](#screen-share)
 - [`hasCameraVideo() -> Bool`](#has-camera-video)
 - [`hasScreenShare() -> Bool`](#has-screen-share)
 - [`hasRemoteCameraVideo() -> Bool`](#has-remote-camera-video)
@@ -66,7 +66,7 @@ let webrtcCall = getInfobipRTCInstance().getActiveCall() as? WebrtcCall
 webrtcCall?.webrtcCallEventListener = self
 
 // Get the webrtc call event listener
-let webrtcCallEventListener = webrtcCall.webrtcCallEventListener
+let webrtcCallEventListener = webrtcCall?.webrtcCallEventListener
 ```
 
 \
@@ -90,7 +90,7 @@ let webrtcCall = getInfobipRTCInstance().getActiveCall() as? WebrtcCall
 webrtcCall?.remoteNetworkQualityEventListener = self
 
 // Get the remote network quality event listener
-let remoteNetworkQualityEventListener = webrtcCall.remoteNetworkQualityEventListener
+let remoteNetworkQualityEventListener = webrtcCall?.remoteNetworkQualityEventListener
 ```
 
 \
@@ -127,29 +127,40 @@ let customData = webrtcCall?.customData()
 
 ### Description
 
-Controls whether camera video should be shared with the remote peer. When making a video call, it is enabled by default.
+Enables or disables the local participant’s camera during a call. For video calls, the camera is enabled by default.
 
 ### Arguments
 
-- `cameraVideo`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if camera video should be
-  shared, otherwise `false`.
+- `cameraVideo`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Specifies whether the local
+  participant’s camera video should be enabled (`true`) or disabled (`false`).
 
 ### Returns
 
-- `none`
+- `N/A`
+
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why the camera toggle operation failed.
 
 ### Example
 
 ```swift
-// Enable camera video for the active webrtc call
-let webrtcCall = getInfobipRTCInstance().getActiveCall() as? WebrtcCall
-webrtcCall?.cameraVideo(true)
+if let webrtcCall = getInfobipRTCInstance().getActiveCall() as? WebrtcCall {
+    do {
+        // Enable camera video for the active webrtc call
+        try webrtcCall.cameraVideo(cameraVideo: true)
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 > **Note**
-> 
-> When your application goes into background, due to iOS limitations of needing a UI to continue capturing video frames, the video capture will stop until the application is back in foreground.
-> To mitigate this, when your application is in background, you should either have a floating UI component in order to continue capturing the video or stop the video completely.
+>
+> When your application goes into background, due to iOS limitations of needing a UI to continue capturing video frames,
+> the video capture will stop until the application is back in foreground.
+> To mitigate this, when your application is in background, you should either have a floating UI component in order to
+> continue capturing the video or stop the video completely.
 > Below is an example of detecting when your application is in background and turning off the video.
 
 ### Example
@@ -159,8 +170,12 @@ webrtcCall?.cameraVideo(true)
 NotificationCenter.default.addObserver(self, selector:#selector(appMovedToBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
 
 @objc func appMovedToBackground() throws {
-    if let activeWebrtcCall = self.getActiveCall() as? WebrtcCall, activeWebrtcCall.hasCameraVideo() == true {
-        try activeWebrtcCall.cameraVideo(cameraVideo: false)
+    if let webrtcCall = getInfobipRTCInstance().getActiveCall() as? WebrtcCall {
+        do {
+            try webrtcCall.cameraVideo(cameraVideo: false)
+        } catch {
+           print("Error: \(error)")
+       }
     }
 }
 ```
@@ -173,23 +188,33 @@ NotificationCenter.default.addObserver(self, selector:#selector(appMovedToBackgr
 
 ### Description
 
-Controls whether the screen should be shared with the remote peer. This method is available only on iOS 11 or later.
+Starts or stops sharing the local participant’s screen with the remote peer. Must be called after receiving the
+[`CallEstablishedEvent`](./CallEstablishedEvent).
 
 ### Arguments
 
-- `screenShare`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if screen should be shared,
-  otherwise `false`.
+- `screenShare`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Specifies whether screen sharing is
+  enabled (`true`) or disabled (`false`).
 
 ### Returns
 
-- `none`
+- `N/A`
+
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why the screen sharing operation failed.
 
 ### Example
 
 ```swift
-// Enable screen sharing for the active webrtc call
-let webrtcCall = getInfobipRTCInstance().getActiveCall() as? WebrtcCall
-webrtcCall?.screenShare(true)
+if let webrtcCall = getInfobipRTCInstance().getActiveCall() as? WebrtcCall {
+    do {
+        // Enable screen share for the active webrtc call
+        try webrtcCall.screenShare(screenShare: true)
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 \
@@ -496,7 +521,7 @@ let cameraOrientation = webrtcCall?.cameraOrientation()
 
 ### Description
 
-Pauses incoming video media.
+Pauses the reception of incoming video from the remote participant.
 
 ### Arguments
 
@@ -506,12 +531,21 @@ Pauses incoming video media.
 
 - `N/A`
 
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why pausing incoming video failed.
+
 ### Example
 
 ```swift
-// Pause the incoming video for the active webrtc call
-let webrtcCall = getInfobipRTCInstance().getActiveCall() as? WebrtcCall
-webrtcCall?.pauseIncomingVideo()
+if let webrtcCall = getInfobipRTCInstance().getActiveCall() as? WebrtcCall {
+    do {
+        // Pause the incoming video for the active webrtc call
+        try webrtcCall.pauseIncomingVideo()
+    } catch {
+        print("Error: \(error)")
+    }
+}
 ```
 
 \
@@ -522,7 +556,7 @@ webrtcCall?.pauseIncomingVideo()
 
 ### Description
 
-Resumes incoming video media.
+Resumes the reception of incoming video from the remote participant.
 
 ### Arguments
 
@@ -532,12 +566,21 @@ Resumes incoming video media.
 
 - `N/A`
 
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why resuming incoming video failed.
+
 ### Example
 
 ```swift
-// Resume the incoming video for the active webrtc call
-let webrtcCall = getInfobipRTCInstance().getActiveCall() as? WebrtcCall
-webrtcCall?.resumeIncomingVideo()
+if let webrtcCall = getInfobipRTCInstance().getActiveCall() as? WebrtcCall {
+    do {
+        // Resume the incoming video for the active webrtc call
+        try webrtcCall.resumeIncomingVideo()
+    } catch {
+        print("Error: \(error)")
+    }
+}
 ```
 
 \
@@ -563,9 +606,7 @@ Returns an instance of the data channel used to send data.
 ```swift
 // Retrieve the active webrtc call and get the data channel
 let webrtcCall = getInfobipRTCInstance().getActiveCall() as? WebrtcCall
-if let dataChannel = webrtcCall?.dataChannel() {
-  // Send text using the data channel
-}
+let dataChannel = webrtcCall?.dataChannel()
 ```
 
 \

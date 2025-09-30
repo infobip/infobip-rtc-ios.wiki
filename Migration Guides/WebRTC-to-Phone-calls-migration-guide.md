@@ -28,16 +28,18 @@ used with it.
 
 ```swift
 let token = obtainToken()
+let infobipRTC = getInfobipRTCInstance()
+
 let callRequest = CallRequest(token, destination: "41793026727", callDelegate: self)
 let callPhoneNumberOptions = CallPhoneNumberOptions(from: "33712345678")
-let call = InfobipRTC.callPhoneNumber(callRequest, callPhoneNumberOptions)
+let call = infobipRTC.callPhoneNumber(callRequest, callPhoneNumberOptions)
 ```
 
 - Initiate a phone call in SDK 2.0
 
 ```swift 
 let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let infobipRTC = getInfobipRTCInstance()
 
 let callPhoneRequest = CallPhoneRequest(token, destination: "41793026727", phoneCallEventListener: self)
 let phoneCallOptions = PhoneCallOptions(from: "33712345678")

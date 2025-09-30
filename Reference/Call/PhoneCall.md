@@ -46,5 +46,5 @@ let phoneCall = getInfobipRTCInstance().getActiveCall() as? PhoneCall
 phoneCall?.phoneCallEventListener = self
 
 // Get the phone call event listener
-let phoneCallEventListener = phoneCall.phoneCallEventListener
+let phoneCallEventListener = phoneCall?.phoneCallEventListener
 ```

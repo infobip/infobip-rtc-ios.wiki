@@ -8,7 +8,7 @@ In Swift, a global function is available to create and retrieve an instance of t
 the following code snippet:
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let infobipRTC = InfobipRTCFactory.getInfobipRTCInstance()
 ```
 
 ### Objective-C Usage:
@@ -17,6 +17,6 @@ In Objective-C, a static function to create and retrieve an instance of the Info
 InfobipRTCFactory class. Developers can use the following code snippet:
 
 ```objc
-let infobipRTC: InfobipRTC = InfobipRTCFactory.getInfobipRTCInstance()
+let infobipRTC = InfobipRTCFactory.getInfobipRTCInstance()
 ```
 

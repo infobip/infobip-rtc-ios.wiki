@@ -414,23 +414,32 @@ let remoteVideos = applicationCall?.remoteVideos()
 
 ### Description
 
-Toggles mute option.
+Mutes or unmutes the local participant’s microphone during an active call.
 
 ### Arguments
 
-- `shouldMute`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Whether call should be muted after
-  action or not.
+- `shouldMute`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Indicates whether the local
+  participant’s microphone should be muted (`true`) or unmuted (`false`).
 
 ### Returns
 
 - `N/A`
 
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why the mute operation failed.
+
 ### Example
 
 ```swift
-// Mute the active application call
-let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
-applicationCall?.mute(true)
+if let applicationCall = getInfobipRTCInstance().getActiveApplicationCall() {
+    do {
+        // Mute the active application call
+        try applicationCall.mute(true)
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 \
@@ -526,7 +535,7 @@ let speakerphoneEnabled = applicationCall?.speakerphone()
 
 ### Description
 
-Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
+Simulates a key press by sending a DTMF (Dual-Tone Multi-Frequency) signal to the remote participant.
 
 ### Arguments
 
@@ -541,14 +550,19 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 
 ### Throws
 
-- [`DTMFError`](./DTMFError) - Error explaining why sending DTMF failed.
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why the DTMF sending operation failed.
 
 ### Example
 
 ```swift
-// Send DTMF tone "9" through the active application call
-let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
-applicationCall?.sendDTMF("9")
+if let applicationCall = getInfobipRTCInstance().getActiveApplicationCall() {
+    do {
+        // Send DTMF tone "9" through the active application call
+        try applicationCall.sendDTMF("9")
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 \
@@ -559,12 +573,12 @@ applicationCall?.sendDTMF("9")
 
 ### Description
 
-Toggles whether camera video should be enabled or not. For video calls it is enabled by default.
+Enables or disables the local participant’s camera during a call. For video calls, the camera is enabled by default.
 
 ### Arguments
 
-- `cameraVideo`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Whether camera video should be enabled
-  or not.
+- `cameraVideo`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Specifies whether the local
+  participant’s camera video should be enabled (`true`) or disabled (`false`).
 
 ### Returns
 
@@ -572,12 +586,19 @@ Toggles whether camera video should be enabled or not. For video calls it is ena
 
 ### Throws
 
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why the camera toggle operation failed.
+
 ### Example
 
 ```swift
-// Enable camera video for the active application call
-let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
-applicationCall?.cameraVideo(true)
+if let applicationCall = getInfobipRTCInstance().getActiveApplicationCall() {
+    do {
+        // Enable camera video for the active application call
+        try applicationCall.cameraVideo(cameraVideo: true)
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 > **Note**
@@ -595,8 +616,13 @@ applicationCall?.cameraVideo(true)
 NotificationCenter.default.addObserver(self, selector:#selector(appMovedToBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
 
 @objc func appMovedToBackground() throws {
-    if let applicationCall = self.getActiveApplicationCall(), applicationCall.hasCameraVideo() == true {
-        try applicationCall.cameraVideo(cameraVideo: false)
+    if let applicationCall = getInfobipRTCInstance().getActiveApplicationCall() {
+        do {
+            // Disable camera video for the active application call
+            try applicationCall.cameraVideo(cameraVideo: false)
+        } catch {
+           print("Error: \(error)")
+        }
     }
 }
 ```
@@ -636,23 +662,33 @@ let hasCameraVideo = applicationCall?.hasCameraVideo()
 
 ### Description
 
-Enables or disables sharing screen with the remote peer. Needs to be called after CallEstablishedEvent is received.
+Starts or stops sharing the local participant’s screen with the remote peer. Must be called after receiving the
+[`CallEstablishedEvent`](./CallEstablishedEvent).
 
 ### Arguments
 
-- `screenShare`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Represents if screen sharing is turned
-  on or off.
+- `screenShare`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Specifies whether screen sharing is
+  enabled (`true`) or disabled (`false`).
 
 ### Returns
 
 - `N/A`
 
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why the screen sharing operation failed.
+
 ### Example
 
 ```swift
-// Enable screen sharing for the active application call
-let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
-applicationCall?.screenShare(true)
+if let applicationCall = getInfobipRTCInstance().getActiveApplicationCall() {
+    do {
+        // Enable screen sharing for the active application call
+        try applicationCall.screenShare(screenShare: true)
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 \
@@ -804,7 +840,7 @@ let cameraOrientation = applicationCall?.cameraOrientation()
 
 ### Description
 
-Pauses incoming video media.
+Pauses the reception of incoming video from the remote participant.
 
 ### Arguments
 
@@ -814,12 +850,21 @@ Pauses incoming video media.
 
 - `N/A`
 
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why pausing incoming video failed.
+
 ### Example
 
 ```swift
-// Pause the incoming video for the active application call
-let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
-applicationCall?.pauseIncomingVideo()
+if let applicationCall = getInfobipRTCInstance().getActiveApplicationCall() {
+    do {
+        // Pause the incoming video for the active application call
+        try applicationCall.pauseIncomingVideo()
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 \
@@ -830,7 +875,7 @@ applicationCall?.pauseIncomingVideo()
 
 ### Description
 
-Resumes incoming video media.
+Resumes the reception of incoming video from the remote participant.
 
 ### Arguments
 
@@ -840,12 +885,21 @@ Resumes incoming video media.
 
 - `N/A`
 
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why resuming incoming video failed.
+
 ### Example
 
 ```swift
-// Resume the incoming video for the active application call
-let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
-applicationCall?.resumeIncomingVideo()
+if let applicationCall = getInfobipRTCInstance().getActiveApplicationCall() {
+    do {
+        // Resume the incoming video for the active application call
+        try applicationCall.resumeIncomingVideo()
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 \
@@ -897,9 +951,7 @@ Returns the audio quality mode that is used during the call.
 ```swift
 // Retrieve the active application call audio quality mode
 let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
-if let audioQualityMode = applicationCall?.audioQualityMode() {
-    print("Audio quality mode: \(audioQualityMode)")
-}
+let audioQualityMode = applicationCall?.audioQualityMode()
 ```
 
 \
@@ -925,9 +977,7 @@ Returns an instance of the data channel used to send data.
 ```swift
 // Retrieve the active application call and get the data channel
 let applicationCall = getInfobipRTCInstance().getActiveApplicationCall()
-if let dataChannel = applicationCall?.dataChannel() {
-  // Send text using the data channel
-}
+let dataChannel = applicationCall?.dataChannel()
 ```
 
 \

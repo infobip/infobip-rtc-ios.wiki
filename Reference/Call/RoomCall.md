@@ -11,14 +11,14 @@
 - [`leaveTime() -> Date?`](#leave-time)
 - [`participants() -> [Participant]`](#participants)
 - [`remoteVideos() -> [String:RemoteVideo]`](#remote-videos)
-- [`mute(_ shouldMute: Bool)`](#mute)
+- [`mute(_ shouldMute: Bool) throws -> Void`](#mute)
 - [`muted() -> Bool`](#muted)
 - [`speakerphone(_ speakerphone: Bool, _ completionHandler: @escaping (Error?) -> Void)`](#set-speakerphone)
 - [`speakerphone() -> Bool`](#get-speakerphone)
 - [`sendDTMF(_ dtmf: String) throws -> Void`](#send-dtmf)
-- [`cameraVideo(cameraVideo: Bool) -> Void`](#camera-video)
+- [`cameraVideo(cameraVideo: Bool) throws -> Void`](#camera-video)
 - [`hasCameraVideo() -> Bool`](#has-camera-video)
-- [`screenShare(screenShare: Bool) -> Void`](#screen-share)
+- [`screenShare(screenShare: Bool) throws -> Void`](#screen-share)
 - [`hasScreenShare() -> Bool`](#has-screen-share)
 - [`localCameraTrack() -> VideoTrack?`](#local-camera-track)
 - [`localScreenShareTrack() -> VideoTrack?`](#local-screen-share-track)
@@ -246,7 +246,7 @@ func onRoomLeft(_ roomLeftEvent: RoomLeftEvent) {
 
 ### Description
 
-Returns time when the user has joined the room. Initially, joinTime is `null`.
+Returns time when the user has joined the room. Initially, joinTime is `nil`.
 
 ### Arguments
 
@@ -277,7 +277,7 @@ func onRoomJoined(_ roomJoinedEvent: RoomJoinedEvent) {
 
 ### Description
 
-Returns time when the user has left the room. Initially, leaveTime is `null`.
+Returns time when the user has left the room. Initially, leaveTime is `nil`.
 
 ### Arguments
 
@@ -361,23 +361,32 @@ let remoteVideos = roomCall?.remoteVideos()
 
 ### Description
 
-Controls whether the user's audio in the room call should be muted after this action. Disabled by default.
+Mutes or unmutes the local participant’s microphone during an active call.
 
 ### Arguments
 
-- `shouldMute`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if the audio should be muted,
-  otherwise `false`.
+- `shouldMute`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Indicates whether the local
+  participant’s microphone should be muted (`true`) or unmuted (`false`).
 
 ### Returns
 
 - `N/A`
 
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why the mute operation failed.
+
 ### Example
 
 ```swift
-// Mute the active room call
-let roomCall = getInfobipRTCInstance().getActiveRoomCall()
-roomCall?.mute(true)
+if let roomCall = getInfobipRTCInstance().getActiveRoomCall() {
+    do {
+        // Mute the active room call
+        try roomCall.mute(true)
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 \
@@ -473,7 +482,7 @@ let speakerphoneEnabled = roomCall?.speakerphone()
 
 ### Description
 
-Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
+Simulates a key press by sending a DTMF (Dual-Tone Multi-Frequency) signal to the remote participant.
 
 ### Arguments
 
@@ -488,14 +497,19 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 
 ### Throws
 
-- [`DTMFError`](./DTMFError) - Error explaining why sending DTMF failed.
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why the DTMF sending operation failed.
 
 ### Example
 
 ```swift
-// Send DTMF tone "9" through the active room call
-let roomCall = getInfobipRTCInstance().getActiveRoomCall()
-roomCall?.sendDTMF("9")
+if let roomCall = getInfobipRTCInstance().getActiveRoomCall() {
+    do {
+        // Send DTMF tone "9" through the active room call
+        try roomCall.sendDTMF("9")
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 \
@@ -506,29 +520,40 @@ roomCall?.sendDTMF("9")
 
 ### Description
 
-Controls whether the local camera video should be enabled.
+Enables or disables the local participant’s camera during a call. For video calls, the camera is enabled by default.
 
 ### Arguments
 
-- `cameraVideo`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if local camera video should be
-  enabled, otherwise `false`.
+- `cameraVideo`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Specifies whether the local
+  participant’s camera video should be enabled (`true`) or disabled (`false`).
 
 ### Returns
 
 - `N/A`
 
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why the camera toggle operation failed.
+
 ### Example
 
 ```swift
-// Enable camera video for the active room call
-let roomCall = getInfobipRTCInstance().getActiveRoomCall()
-roomCall?.cameraVideo(true)
+if let roomCall = getInfobipRTCInstance().getActiveRoomCall() {
+    do {
+        // Enable camera video for the active room call
+        try roomCall.cameraVideo(cameraVideo: true)
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 > **Note**
 >
-> When your application goes into background, due to iOS limitations of needing a UI to continue capturing video frames, the video capture will stop until the application is back in foreground.
-> To mitigate this, when your application is in background, you should either have a floating video component in order to continue capturing the video or stop the video completely.
+> When your application goes into background, due to iOS limitations of needing a UI to continue capturing video frames,
+> the video capture will stop until the application is back in foreground.
+> To mitigate this, when your application is in background, you should either have a floating video component in order
+> to continue capturing the video or stop the video completely.
 > Below is an example of detecting when your application is in background and turning off the video.
 
 ### Example
@@ -538,8 +563,12 @@ roomCall?.cameraVideo(true)
 NotificationCenter.default.addObserver(self, selector:#selector(appMovedToBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
 
 @objc func appMovedToBackground() throws {
-    if let activeRoomCall = self.getActiveRoomCall(), activeRoomCall.hasCameraVideo() == true {
-        try activeRoomCall.cameraVideo(cameraVideo: false)
+    if let roomCall = getInfobipRTCInstance().getActiveRoomCall() {
+        do {
+            try roomCall.cameraVideo(cameraVideo: false)
+        } catch {
+            print("Error: \(error)")
+        }
     }
 }
 ```
@@ -579,23 +608,33 @@ let hasCameraVideo = roomCall?.hasCameraVideo()
 
 ### Description
 
-Controls whether the local screen share video should be enabled.
+Starts or stops sharing the local participant’s screen with the remote peer. Must be called after receiving the
+[`CallEstablishedEvent`](./CallEstablishedEvent).
 
 ### Arguments
 
-- `screenShare`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if local screen share video
-  should be enabled, otherwise `false`.
+- `screenShare`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Specifies whether screen sharing is
+  enabled (`true`) or disabled (`false`).
 
 ### Returns
 
 - `N/A`
 
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why the screen sharing operation failed.
+
 ### Example
 
 ```swift
-// Enable screen sharing for the active room call
-let roomCall = getInfobipRTCInstance().getActiveRoomCall()
-roomCall?.screenShare(true)
+if let roomCall = getInfobipRTCInstance().getActiveRoomCall() {
+    do {
+        // Enable screen sharing for the active room call
+        try roomCall.screenShare(screenShare: true)
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 \
@@ -753,7 +792,7 @@ let cameraOrientation = roomCall?.cameraOrientation()
 
 ### Description
 
-Pauses incoming video media.
+Pauses the reception of incoming video from the remote participant.
 
 ### Arguments
 
@@ -763,12 +802,21 @@ Pauses incoming video media.
 
 - `N/A`
 
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why pausing incoming video failed.
+
 ### Example
 
 ```swift
-// Pause the incoming video for the active room call
-let roomCall = getInfobipRTCInstance().getActiveRoomCall()
-roomCall?.pauseIncomingVideo()
+if let roomCall = getInfobipRTCInstance().getActiveRoomCall() {
+    do {
+        // Pause the incoming video for the active room call
+        try roomCall.pauseIncomingVideo()
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 \
@@ -779,7 +827,7 @@ roomCall?.pauseIncomingVideo()
 
 ### Description
 
-Resumes incoming video media.
+Resumes the reception of incoming video from the remote participant.
 
 ### Arguments
 
@@ -789,12 +837,21 @@ Resumes incoming video media.
 
 - `N/A`
 
+### Throws
+
+- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why resuming incoming video failed.
+
 ### Example
 
 ```swift
-// Resume the incoming video for the active room call
-let roomCall = getInfobipRTCInstance().getActiveRoomCall()
-roomCall?.resumeIncomingVideo()
+if let roomCall = getInfobipRTCInstance().getActiveRoomCall() {
+    do {
+        // Resume the incoming video for the active room call
+        try roomCall.resumeIncomingVideo()
+    } catch {
+       print("Error: \(error)")
+   }
+}
 ```
 
 \
@@ -845,10 +902,8 @@ Returns the audio quality mode that is used during the call.
 
 ```swift
 // Retrieve the active room call audio quality mode
-let roomCall = getInfobipRTCInstance().getActiveCall()
-if let audioQualityMode = roomCall?.audioQualityMode() {
-    print("Audio quality mode: \(audioQualityMode)")
-}
+let roomCall = getInfobipRTCInstance().getActiveRoomCall()
+let audioQualityMode = roomCall?.audioQualityMode()
 ```
 
 \
@@ -874,9 +929,7 @@ Returns an instance of the data channel used to send data.
 ```swift
 // Retrieve the active room call and get the data channel
 let roomCall = getInfobipRTCInstance().getActiveRoomCall()
-if let dataChannel = roomCall?.dataChannel() {
-  // Send text using the data channel
-}
+let dataChannel = roomCall?.dataChannel()
 ```
 
 \

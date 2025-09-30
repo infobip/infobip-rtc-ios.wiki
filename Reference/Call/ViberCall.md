@@ -41,5 +41,5 @@ let viberCall = getInfobipRTCInstance().getActiveCall() as? ViberCall
 viberCall?.viberCallEventListener = self
 
 // Get the viber call event listener
-let viberCallEventListener = viberCall.viberCallEventListener
+let viberCallEventListener = viberCall?.viberCallEventListener
 ```

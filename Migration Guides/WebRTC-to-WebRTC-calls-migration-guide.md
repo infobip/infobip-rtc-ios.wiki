@@ -27,16 +27,18 @@ used with it.
 
 ```swift
 let token = obtainToken()
+let infobipRTC = getInfobipRTCInstance()
+
 let callRequest = CallRequest(token, destination: "Alice", callDelegate: self)
 let callOptions = CallOptions(video: true)
-let call = InfobipRTC.call(callRequest, callOptions)
+let call = infobipRTC.call(callRequest, callOptions)
 ```
 
 - Initiate a WebRTC call with video in SDK 2.0
 
 ```swift 
 let token = obtainToken()
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let infobipRTC = getInfobipRTCInstance()
 
 let callWebrtcRequest = CallWebrtcRequest(token, destination: "Alice", webrtcCallEventListener: self)
 let webrtcCallOptions = WebrtcCallOptions(video: true)
@@ -182,11 +184,12 @@ Consult the above listed links for documentation to get familiar with events and
 - Receiving a WebRTC call in SDK 1.x
 
 ```swift
+let infobipRTC = getInfobipRTCInstance()
 func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
     if type == .voIP {
         os_log("Received VoIP Push Notification %@", payload.dictionaryPayload)
-        if InfobipRTC.isIncomingCall(payload) {
-          if let incomingCall = InfobipRTC.handleIncomingCall(payload) {
+        if infobipRTC.isIncomingCall(payload) {
+          if let incomingCall = infobipRTC.handleIncomingCall(payload) {
               incomingCall.accept() // or incomingCall.decline()
           }
        }   
@@ -197,7 +200,7 @@ func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload
 - Receiving a WebRTC call in SDK 2.0
 
 ```swift
-let infobipRTC: InfobipRTC = getInfobipRTCInstance()
+let infobipRTC = getInfobipRTCInstance()
 func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
     if type == .voIP {
         os_log("Received VoIP Push Notification %@", payload.dictionaryPayload)
