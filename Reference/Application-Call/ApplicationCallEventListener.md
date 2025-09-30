@@ -39,6 +39,8 @@
 - [`onDialogRecordingStopped(_ dialogRecordingStoppedEvent: DialogRecordingStoppedEvent)`](#on-dialog-recording-stopped)
 - [`onRoleChanged(_ roleChangedEvent: RoleChangedEvent)`](#on-role-changed)
 - [`onParticipantRoleChanged(_ participantRoleChangedEvent: ParticipantRoleChangedEvent)`](#on-participant-role-changed)
+- [`onStartedTalking(_ startedTalkingEvent: StartedTalkingEvent)`](#on-started-talking)
+- [`onStoppedTalking(_ stoppedTalkingEvent: StoppedTalkingEvent)`](#on-stopped-talking)
 
 \
 \
@@ -812,6 +814,44 @@ Method that is triggered when another participant's role has been changed.
 
 - `participantRoleChangedEvent`: [`ParticipantRoleChangedEvent`](./ParticipantRoleChangedEvent) - Event instance which 
   contains data about the participant whose role has changed.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-started-talking"></a>
+
+## `onStartedTalking(startedTalkingEvent)`
+
+### Description
+
+Method that is triggered when a local participant starts talking.
+
+### Arguments
+
+- `startedTalkingEvent`: [`StartedTalkingEvent`](./StartedTalkingEvent) - Event instance which is used when local
+  participant starts talking. Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-stopped-talking"></a>
+
+## `onStoppedTalking(stoppedTalkingEvent)`
+
+### Description
+
+Method that is triggered when a local participant stops talking.
+
+### Arguments
+
+- `stoppedTalkingEvent`: [`StoppedTalkingEvent`](./StoppedTalkingEvent) - Event instance which is used when local
+  participant stops talking. Does not contain any additional data.
 
 ### Returns
 

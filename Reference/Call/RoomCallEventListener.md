@@ -26,6 +26,8 @@
 - [`onReconnecting(_ callReconnectingEvent: CallReconnectingEvent)`](#on-reconnecting)
 - [`onReconnected(_ callReconnectedEvent: CallReconnectedEvent)`](#on-reconnected)
 - [`onRoomRecordingStarted(_ roomRecordingStartedEvent: RoomRecordingStartedEvent)`](#on-room-recording-started)
+- [`onStartedTalking(_ startedTalkingEvent: StartedTalkingEvent)`](#on-started-talking)
+- [`onStoppedTalking(_ stoppedTalkingEvent: StoppedTalkingEvent)`](#on-stopped-talking)
 
 \
 \
@@ -552,6 +554,44 @@ Method that is triggered when the room recording has been started.
 
 - `roomRecordingStartedEvent`: [`RoomRecordingStartedEvent`](./RoomRecordingStartedEvent) - Event instance which contains data about the current
   recording type in the room when the room recording is started.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-started-talking"></a>
+
+## `onStartedTalking(startedTalkingEvent)`
+
+### Description
+
+Method that is triggered when a local participant starts talking.
+
+### Arguments
+
+- `startedTalkingEvent`: [`StartedTalkingEvent`](./StartedTalkingEvent) - Event instance which is used when local
+  participant starts talking. Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-stopped-talking"></a>
+
+## `onStoppedTalking(stoppedTalkingEvent)`
+
+### Description
+
+Method that is triggered when a local participant stops talking.
+
+### Arguments
+
+- `stoppedTalkingEvent`: [`StoppedTalkingEvent`](./StoppedTalkingEvent) - Event instance which is used when local
+  participant stops talking. Does not contain any additional data.
 
 ### Returns
 
