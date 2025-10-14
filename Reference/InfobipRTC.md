@@ -46,7 +46,7 @@ Enable push notifications on a physical device for receiving incoming call event
 - `pushCredentials`: [`PKPushCredentials`](https://developer.apple.com/documentation/pushkit/pkpushcredentials) -
   PushKit Push credentials received upon successful PushKit Push Registry init.
 - `debug`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Optional flag used to distinguish Push
-  Notifications environments(sandbox, production). `false` by default.
+  Notifications environments (sandbox, production). `false` by default.
 - `pushConfigId`: [`String`](https://developer.apple.com/documentation/swift/string) - Push configuration ID generated
   via Infobip's
   [HTTP /webrtc/1/webrtc-push-config](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/save-push-configuration)
@@ -87,8 +87,8 @@ is used to observe whether the registration for push notifications was successfu
   [HTTP /webrtc/1/token](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/generate-webrtc-token) endpoint.
 - `pushCredentials`: [`PKPushCredentials`](https://developer.apple.com/documentation/pushkit/pkpushcredentials) -
   PushKit Push credentials received upon successful PushKit Push Registry init.
-- `debug`: [`Bool`](https://developer.apple.com/documentation/swift/bool) -Optional flag used to distinguish Push
-  Notifications environments(sandbox, production). `false` by default.
+- `debug`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Optional flag used to distinguish Push
+  Notifications environments (sandbox, production). `false` by default.
 - `pushConfigId`: [`String`](https://developer.apple.com/documentation/swift/string) - Push configuration ID generated
   via Infobip's
   [HTTP /webrtc/1/webrtc-push-config](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/save-push-configuration)
@@ -121,7 +121,7 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
 
 \
 \
-<a name="#enable-push-notification-with-device-token"></a>
+<a name="enable-push-notification-with-device-token"></a>
 
 ## `enablePushNotification(token, deviceToken, debug, pushConfigId)`
 
@@ -137,7 +137,7 @@ Enable push notifications on a physical device for receiving incoming call event
 - `deviceToken`: [`String`](https://developer.apple.com/documentation/swift/string) - Device token obtained from PushKit
   Push credentials you received upon successful PushKit Push Registry init.
 - `debug`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Optional flag used to distinguish Push
-  Notifications environments(sandbox, production). `false` by default.
+  Notifications environments (sandbox, production). `false` by default.
 - `pushConfigId`: [`String`](https://developer.apple.com/documentation/swift/string) - Push configuration ID generated
   via Infobip's
   [HTTP /webrtc/1/webrtc-push-config](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/save-push-configuration)
@@ -155,7 +155,7 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
     let token = obtainToken()
     let debug = isDebug()
     if type == .voIP {
-        let deviceToken = pushCredentials.token.reduce("", {$0 - String(format: "%02X", $1)})
+        let deviceToken = pushCredentials.token.reduce("", { $0 + String(format: "%02X", $1) })
         infobipRTC.enablePushNotification(token, deviceToken: deviceToken, debug: debug, pushConfigId: "454d142b-a1ad-239a-d231-227fa335aadc3")
     }
 }
@@ -306,7 +306,7 @@ let call = infobipRTC.callPhone(callPhoneRequest)
 \
 <a name="call-phone-with-options"></a>
 
-## `callPhone(callPhoneRequest, callPhoneNumberOptions)`
+## `callPhone(callPhoneRequest, phoneCallOptions)`
 
 ### Description
 
@@ -549,7 +549,7 @@ let token = obtainToken()
 let infobipRTC = getInfobipRTCInstance()
 
 let callApplicationRequest = CallApplicationRequest(token, callsConfigurationId: "45g2gql9ay4a2blu55uk1628", applicationCallEventListener: self)
-let applicationCallOptions = ApplicationCallOptions(video: false)
+let applicationCallOptions = ApplicationCallOptions(video: true)
 let applicationCall = infobipRTC.callApplication(callApplicationRequest, applicationCallOptions)
 ```
 
@@ -822,7 +822,7 @@ func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload
         let dictionaryPayload = payload.dictionaryPayload
         os_log("Received VoIP Push Notification %@", dictionaryPayload)
         if infobipRTC.isIncomingCall(payload: dictionaryPayload) {
-            infobipRTC.handleIncomingnCall(payload: dictionaryPayload, incomingCallEventListener: self)
+            infobipRTC.handleIncomingCall(payload: dictionaryPayload, incomingCallEventListener: self)
         }
     }
 }
@@ -832,7 +832,7 @@ func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload
 \
 <a name="handle-incoming-application-call"></a>
 
-## `handleIncomingCall(payload, incomingCallEventListener)`
+## `handleIncomingApplicationCall(payload, incomingApplicationCallEventListener)`
 
 ### Description
 
@@ -863,7 +863,7 @@ func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload
 \
 <a name="handle-incoming-application-call-with-dictionary"></a>
 
-## `handleIncomingCall(payload, incomingCallEventListener)`
+## `handleIncomingApplicationCall(payload, incomingApplicationCallEventListener)`
 
 ### Description
 

@@ -25,7 +25,7 @@ Make sure _Camera_ permission is requested before making or switching to video c
 Example:
 
 ```swift
-AVCaptureDevice.requestAccess(for: AVMediaType.video) { response in 
+AVCaptureDevice.requestAccess(for: AVMediaType.video) { granted in
     if granted {
         // The user granted access. Present camera interface.
     }

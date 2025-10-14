@@ -14,7 +14,7 @@
 - [`localScreenShareTrack() -> VideoTrack?`](#local-screen-share-track)
 - [`remoteCameraTrack() -> VideoTrack?`](#remote-camera-track)
 - [`remoteScreenShareTrack() -> VideoTrack?`](#remote-screen-share-track)
-- [`cameraOrientation(_ cameraOrientation: CameraOrientation) -> Void)`](#set-camera-orientation)
+- [`cameraOrientation(_ cameraOrientation: CameraOrientation) -> Void`](#set-camera-orientation)
 - [`cameraOrientation() -> CameraOrientation`](#get-camera-orientation)
 - [`pauseIncomingVideo() throws -> Void`](#pause-incoming-video)
 - [`resumeIncomingVideo() throws -> Void`](#resume-incoming-video)
@@ -109,7 +109,7 @@ Getter for the `customData` field.
 
 ### Returns
 
-- [`CustomData`] - Value of the `customData` field that is defined as an object of key-value string pairs.
+- [`CustomData`](./CustomData) - Value of the `customData` field that is defined as an object of key-value string pairs.
 
 ### Example
 
