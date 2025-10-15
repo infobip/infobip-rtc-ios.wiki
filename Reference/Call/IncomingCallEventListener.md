@@ -25,7 +25,7 @@ Method executed once an incoming WebRTC call event is received.
 class IncomingWebrtcCallAdapter: IncomingCallEventListener {
     func onIncomingWebrtcCall(_ incomingWebrtcCallEvent: IncomingWebrtcCallEvent) {
         let incomingWebrtcCall = incomingWebrtcCallEvent.incomingWebrtcCall
-        os_log("Received an incoming WebRTC call from: %s", incomingWebrtcCall.counterpart().identifer())
+        os_log("Received an incoming WebRTC call from: %s", incomingWebrtcCall.counterpart().identifier())
         incomingWebrtcCall.accept()
     }
 }

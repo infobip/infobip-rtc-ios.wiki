@@ -36,7 +36,7 @@ os_log("Audio muted: %@, audio deafened: %@", audio.muted, audio.deaf);
 
 ### Description
 
-Read-only [`boolean`](https://developer.apple.com/documentation/swift/bool) property representing the mute status of a participant.
+Read-only [`Bool`](https://developer.apple.com/documentation/swift/bool) property representing the mute status of a participant.
 
 \
 \
@@ -46,4 +46,4 @@ Read-only [`boolean`](https://developer.apple.com/documentation/swift/bool) prop
 
 ### Description
 
-Read-only [`boolean`](https://developer.apple.com/documentation/swift/bool) property representing the deaf status of a participant.
+Read-only [`Bool`](https://developer.apple.com/documentation/swift/bool) property representing the deaf status of a participant.

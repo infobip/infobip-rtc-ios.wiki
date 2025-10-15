@@ -1,11 +1,11 @@
-- [`init(_ lowDataMode: Bool`](#init)
+- [`init(_ audioQualityMode: AudioQualityMode)`](#init)
 - [`audioQualityMode: AudioQualityMode`](#audio-quality-mode)
 
 \
 \
 <a name="init"></a>
 
-## `init(lowDataMode)`
+## `init(audioQualityMode)`
 
 ### Description
 

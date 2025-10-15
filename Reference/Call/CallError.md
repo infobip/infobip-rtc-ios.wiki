@@ -3,7 +3,7 @@
 - [`noInternetConnection`](#no-internet-connection)
 - [`invalidDestination`](#invalid-destination)
 - [`invalidRoomName`](#invalid-room-name)
-- [`invalidCallerIdentifier`](#invalid-caller-identifer)
+- [`invalidCallerIdentifier`](#invalid-caller-identifier)
 - [`invalidCustomData`](#invalid-custom-data)
 - [`applicationCallInProgress`](#application-call-in-progress)
 - [`callInProgress`](#call-in-progress)
@@ -59,7 +59,7 @@ Thrown when a destination number / identity is invalid (empty or contains illega
 
 Thrown when a room name is invalid (empty or contains illegal characters).
 
-<a name="invalid-caller-identifer"></a>
+<a name="invalid-caller-identifier"></a>
 
 ## `invalidCallerIdentifier`
 

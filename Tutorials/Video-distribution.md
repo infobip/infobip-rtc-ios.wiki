@@ -35,7 +35,7 @@ The number of videos in each mode and their quality is determined by the SDK pla
       share is removed and replaced by a new one)
 
 Ordering streams based on user activity is done by using volume detection. If user's microphone volume exceeds certain
-threshold, the user is considered active/talking, thus participant-started-talking event is sent and it's video feeds get 
+threshold, the user is considered active/talking, thus participant-started-talking event is sent and its video feeds get 
 prioritized (which can change which video streams other users are receiving). Once user's microphone volume dips below 
 the threshold, user is no longer considered active/talking, so participant-stopped-talking event is sent.
 
