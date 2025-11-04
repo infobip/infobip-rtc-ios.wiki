@@ -28,6 +28,7 @@
 - [`onRoomRecordingStarted(_ roomRecordingStartedEvent: RoomRecordingStartedEvent)`](#on-room-recording-started)
 - [`onStartedTalking(_ startedTalkingEvent: StartedTalkingEvent)`](#on-started-talking)
 - [`onStoppedTalking(_ stoppedTalkingEvent: StoppedTalkingEvent)`](#on-stopped-talking)
+- [`onTalkingWhileMuted(_ talkingWhileMutedEvent: TalkingWhileMutedEvent)`](#on-talking-while-muted)
 
 \
 \
@@ -592,6 +593,25 @@ Method that is triggered when a local participant stops talking.
 
 - `stoppedTalkingEvent`: [`StoppedTalkingEvent`](./StoppedTalkingEvent) - Event instance which is used when local
   participant stops talking. Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-talking-while-muted"></a>
+
+## `onTalkingWhileMuted(talkingWhileMutedEvent)`
+
+### Description
+
+Method that is triggered when a local participant starts talking while muted.
+
+### Arguments
+
+- `talkingWhileMutedEvent`: [`TalkingWhileMutedEvent`](./TalkingWhileMutedEvent) - Event instance which is used when local
+  participant starts talking while muted. Does not contain any additional data.
 
 ### Returns
 

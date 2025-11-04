@@ -1,11 +1,12 @@
-- [`init(_ audioQualityMode: AudioQualityMode)`](#init)
+- [`init(_ audioQualityMode: AudioQualityMode, _ detectTalkingWhileMuted: Bool`](#init)
 - [`audioQualityMode: AudioQualityMode`](#audio-quality-mode)
+- [`detectTalkingWhileMuted: Bool`](#detect-talking-while-muted)
 
 \
 \
 <a name="init"></a>
 
-## `init(audioQualityMode)`
+## `init(audioQualityMode, detectTalkingWhileMuted)`
 
 ### Description
 
@@ -15,6 +16,8 @@ Creates an instance of the `AudioOptions`.
 
 - `audioQualityMode`: [`AudioQualityMode`](./AudioQualityMode) - Optional enum value representing the audio quality
   mode. Default value is `auto`.
+- `detectTalkingWhileMuted`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Optional boolean value representing
+  whether microphone activity will be monitored while muted in order to detect talking. Default value is `false`.
 
 ### Returns
 
@@ -23,7 +26,7 @@ Creates an instance of the `AudioOptions`.
 ### Example
 
 ```swift
-let audioOptions = AudioOptions(.lowData)
+let audioOptions = AudioOptions(.lowData, true)
 ```
 
 \
@@ -51,3 +54,21 @@ Getter for the `audioQualityMode` field.
 let audioQualityMode = AudioOptions().audioQualityMode
 ```
 
+\
+\
+<a name="detect-talking-while-muted"></a>
+
+## `detectTalkingWhileMuted`
+
+### Description
+
+Getter for the `detectTalkingWhileMuted` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Bool`](https://developer.apple.com/documentation/swift/bool) - Value of the `detectTalkingWhileMuted` field that represents 
+  whether microphone activity will be monitored while muted in order to detect talking.

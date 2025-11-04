@@ -6,6 +6,7 @@
 - [`onReconnecting(_ callReconnectingEvent: CallReconnectingEvent)`](#on-reconnecting)
 - [`onReconnected(_ callReconnectedEvent: CallReconnectedEvent)`](#on-reconnected)
 - [`onCallRecordingStarted(_ callRecordingStartedEvent: CallRecordingStartedEvent)`](#on-call-recording-started)
+- [`onTalkingWhileMuted(_ talkingWhileMutedEvent: TalkingWhileMutedEvent)`](#on-talking-while-muted)
 
 \
 \
@@ -155,6 +156,25 @@ Method that is triggered when the call recording has been started.
 
 - `callRecordingStartedEvent`: [`CallRecordingStartedEvent`](./CallRecordingStartedEvent) - Event instance which
   contains data about the current recording type in the call when the call recording is started.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-talking-while-muted"></a>
+
+## `onTalkingWhileMuted(talkingWhileMutedEvent)`
+
+### Description
+
+Method that is triggered when a local participant starts talking while muted.
+
+### Arguments
+
+- `talkingWhileMutedEvent`: [`TalkingWhileMutedEvent`](./TalkingWhileMutedEvent) - Event instance which is used when local
+  participant starts talking while muted. Does not contain any additional data.
 
 ### Returns
 
