@@ -18,7 +18,10 @@
 - [`sendDTMF(_ dtmf: String) throws -> Void`](#send-dtmf)
 - [`cameraVideo(cameraVideo: Bool) throws -> Void`](#camera-video)
 - [`hasCameraVideo() -> Bool`](#has-camera-video)
-- [`screenShare(screenShare: Bool) throws -> Void`](#screen-share)
+- [`screenShare(screenShare: Bool) throws -> Void`](#screen-share) *(deprecated)*
+- [`startScreenShare() throws -> Void`](#start-screen-share)
+- [`startScreenShare(_ screenShareOptions: ScreenShareOptions) throws -> Void`](#start-screen-share-with-options)
+- [`stopScreenShare() throws -> Void`](#stop-screen-share)
 - [`hasScreenShare() -> Bool`](#has-screen-share)
 - [`localCameraTrack() -> VideoTrack?`](#local-camera-track)
 - [`localScreenShareTrack() -> VideoTrack?`](#local-screen-share-track)
@@ -604,12 +607,18 @@ let hasCameraVideo = roomCall?.hasCameraVideo()
 \
 <a name="screen-share"></a>
 
-## `screenShare(screenShare)`
+## `screenShare(screenShare)` *(deprecated)*
+
+> **Deprecated**
+>
+> Use [`startScreenShare()`](#start-screen-share) and [`stopScreenShare()`](#stop-screen-share) instead.
+
+> **Availability**: iOS 11.0+
 
 ### Description
 
-Starts or stops sharing the local participant’s screen with the remote peer. Must be called after receiving the
-[`CallEstablishedEvent`](./CallEstablishedEvent).
+Starts or stops sharing the local participant's screen with the remote peer. Must be called after receiving the
+[`RoomJoinedEvent`](./RoomJoinedEvent).
 
 ### Arguments
 
@@ -622,7 +631,7 @@ Starts or stops sharing the local participant’s screen with the remote peer. M
 
 ### Throws
 
-- [`ApplicationCallError`](./ApplicationCallError) - Provides details about why the screen sharing operation failed.
+- [`RoomCallError`](./RoomCallError) - Provides details about why the screen sharing operation failed.
 
 ### Example
 
@@ -634,6 +643,139 @@ if let roomCall = getInfobipRTCInstance().getActiveRoomCall() {
     } catch {
        print("Error: \(error)")
    }
+}
+```
+
+\
+\
+<a name="start-screen-share"></a>
+
+## `startScreenShare()`
+
+> **Availability**: iOS 12.0+
+
+### Description
+
+Starts in-app screen sharing with default options. Captures only your application's content using `RPScreenRecorder`.
+Must be called after receiving the [`RoomJoinedEvent`](./RoomJoinedEvent).
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Throws
+
+- [`RoomCallError`](./RoomCallError) - Provides details about why starting screen share failed.
+
+### Example
+
+```swift
+if let roomCall = getInfobipRTCInstance().getActiveRoomCall() {
+    do {
+        // Start in-app screen sharing
+        try roomCall.startScreenShare()
+    } catch {
+        print("Error: \(error)")
+    }
+}
+```
+
+\
+\
+<a name="start-screen-share-with-options"></a>
+
+## `startScreenShare(screenShareOptions)`
+
+> **Availability**: iOS 12.0+
+
+### Description
+
+Starts screen sharing with the specified options. Supports both in-app and broadcast screen sharing modes.
+Must be called after receiving the [`RoomJoinedEvent`](./RoomJoinedEvent).
+
+For broadcast mode, this method sets up notification listeners and waits for the user to start the broadcast
+via `RPSystemBroadcastPickerView`. The actual screen capture begins when the user taps the picker and starts
+the broadcast.
+
+### Arguments
+
+- `screenShareOptions`: [`ScreenShareOptions`](./ScreenShareOptions) - Configuration for screen sharing including
+  the mode (in-app or broadcast) and App Group identifier for broadcast mode.
+
+### Returns
+
+- `N/A`
+
+### Throws
+
+- [`RoomCallError`](./RoomCallError) - Provides details about why starting screen share failed.
+
+### Example
+
+```swift
+if let roomCall = getInfobipRTCInstance().getActiveRoomCall() {
+    do {
+        // Start broadcast screen sharing (captures entire device screen)
+        let options = ScreenShareOptions(mode: .broadcast, appGroup: "group.com.yourcompany.yourapp")
+        try roomCall.startScreenShare(options)
+
+        // Show the broadcast picker for user to start capture
+        let picker = RPSystemBroadcastPickerView(frame: CGRect(x: 0, y: 0, width: 50, height: 50))
+        picker.preferredExtension = "com.yourcompany.yourapp.BroadcastExtension"
+        picker.showsMicrophoneButton = false
+        view.addSubview(picker)
+    } catch {
+        print("Error: \(error)")
+    }
+}
+```
+
+> **Note**
+>
+> For broadcast screen sharing, you must:
+> 1. Create a Broadcast Upload Extension target that subclasses `InfobipRTCSampleHandler`
+> 2. Configure an App Group in both your main app and broadcast extension
+> 3. Add `RPSystemBroadcastPickerView` to your UI for the user to start the broadcast
+>
+> See the [Broadcast Screen Share Setup Guide](./Broadcast-Screen-Share) for detailed instructions.
+
+\
+\
+<a name="stop-screen-share"></a>
+
+## `stopScreenShare()`
+
+> **Availability**: iOS 12.0+
+
+### Description
+
+Stops the current screen sharing session. For broadcast mode, this sends a stop request to the broadcast extension.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Throws
+
+- [`RoomCallError`](./RoomCallError) - Provides details about why stopping screen share failed.
+
+### Example
+
+```swift
+if let roomCall = getInfobipRTCInstance().getActiveRoomCall() {
+    do {
+        try roomCall.stopScreenShare()
+    } catch {
+        print("Error: \(error)")
+    }
 }
 ```
 
@@ -654,7 +796,7 @@ Returns information whether the user has local screen share video enabled.
 ### Returns
 
 - [`Bool`](https://developer.apple.com/documentation/swift/bool) - `true` if the user has local screen share video
-  enabled, otherwise`false`.
+  enabled, otherwise `false`.
 
 ### Example
 

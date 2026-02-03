@@ -1,4 +1,4 @@
-- [`message: String`](#text)
+- [`message: String`](#message)
 
 \
 \

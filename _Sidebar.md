@@ -7,6 +7,7 @@
     - [Permissions](Permissions)
     - [Getting-InfobipRTC-Client](Getting-InfobipRTC-Client)
 - [Video Distribution](Video-distribution)
+- [Broadcast Screen Share](Broadcast-Screen-Share)
 - [Integration with Calls API](Integration-with-Calls-API)
 - [Network quality events](Network-Quality-Events)
 - [Handling call reconnects](Handling-Reconnects)
@@ -64,6 +65,8 @@
 - [VideoFilterError](./VideoFilterError)
 - [DeclineOptions](DeclineOptions)
 - [CameraOrientation](CameraOrientation)
+- [ScreenShareOptions](ScreenShareOptions)
+- [ScreenShareMode](ScreenShareMode)
 - [RecordingOptions](RecordingOptions)
 - [RecordingType](RecordingType)
 
