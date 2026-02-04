@@ -7,7 +7,7 @@
     - [Permissions](Permissions)
     - [Getting-InfobipRTC-Client](Getting-InfobipRTC-Client)
 - [Video Distribution](Video-distribution)
-- [Broadcast Screen Share](Broadcast-Screen-Share)
+- [Broadcast Screen Share (iOS Full Screen Share)](Broadcast-screen-share-(iOS-full-screen-share))
 - [Integration with Calls API](Integration-with-Calls-API)
 - [Network quality events](Network-Quality-Events)
 - [Handling call reconnects](Handling-Reconnects)

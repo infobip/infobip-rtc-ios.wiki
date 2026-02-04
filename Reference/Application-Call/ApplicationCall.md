@@ -795,7 +795,7 @@ if let applicationCall = getInfobipRTCInstance().getActiveApplicationCall() {
 > 2. Configure an App Group in both your main app and broadcast extension
 > 3. Add `RPSystemBroadcastPickerView` to your UI for the user to start the broadcast
 >
-> See the [Broadcast Screen Share Setup Guide](./Broadcast-Screen-Share) for detailed instructions.
+> See the [Broadcast Screen Share Setup Guide](./Broadcast-screen-share-(iOS-full-screen-share)) for detailed instructions.
 
 \
 \

@@ -63,4 +63,4 @@ view.addSubview(picker)
 
 ### See Also
 
-- [Broadcast Screen Share Setup Guide](./Broadcast-Screen-Share)
+- [Broadcast Screen Share Setup Guide](./Broadcast-screen-share-(iOS-full-screen-share))
