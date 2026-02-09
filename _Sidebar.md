@@ -37,6 +37,7 @@
 - [CallPhoneRequest](CallPhoneRequest)
 - [PhoneCallOptions](PhoneCallOptions)
 - [PhoneCallEventListener](PhoneCallEventListener)
+- [MachineDetectionOptions](MachineDetectionOptions)
 
 - [ViberCall](ViberCall)
 - [CallViberRequest](CallViberRequest)
@@ -124,6 +125,9 @@
 - [StoppedTalkingEvent](StoppedTalkingEvent)
 - [TalkingWhileMutedEvent](TalkingWhileMutedEvent)
 - [MessageReceivedEvent](MessageReceivedEvent)
+- [MachineDetectionFinishedEvent](MachineDetectionFinishedEvent)
+- [MachineDetectionFailedEvent](MachineDetectionFailedEvent)
+- [ConfidenceRating](ConfidenceRating)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)

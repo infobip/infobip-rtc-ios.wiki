@@ -1,13 +1,14 @@
 ## `extends` [`CallOptions`](./CallOptions)
 
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:], from: String? = nil, autoReconnect: Bool = false)`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:], from: String? = nil, autoReconnect: Bool = false, machineDetectionOptions: MachineDetectionOptions? = nil)`](#init)
 - [`from: String`](#from)
+- [`machineDetectionOptions: MachineDetectionOptions?`](#machine-detection-options)
 
 \
 \
 <a name="init"></a>
 
-## `init(audio, audioOptions, recordingOptions, customData, from, autoReconnect)`
+## `init(audio, audioOptions, recordingOptions, customData, from, autoReconnect, machineDetectionOptions)`
 
 ### Description
 
@@ -27,6 +28,8 @@ Creates an instance of `PhoneCallOptions`.
   [`callPhone`](./InfobipRTC#call-phone) method.
 - `autoReconnect`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Optional flag indicating whether
   reconnect should be enabled for the call. Disabled by default.
+- `machineDetectionOptions`: [`MachineDetectionOptions?`](./MachineDetectionOptions) - Optional configuration for
+  machine detection during the call.
 
 ### Returns
 
@@ -36,7 +39,8 @@ Creates an instance of `PhoneCallOptions`.
 
 ```swift
 let customData = ["userId": "bgxy-as45-ddf3"]
-let phoneCallOptions = PhoneCallOptions(customData: customData, from: "33712345678")
+let machineDetectionOptions = MachineDetectionOptions(enabled: true)
+let phoneCallOptions = PhoneCallOptions(customData: customData, from: "33712345678", machineDetectionOptions: machineDetectionOptions)
 ```
 
 \
@@ -58,4 +62,27 @@ Getter for the `from` field.
 
 ```swift
 let from = PhoneCallOptions().from
+```
+
+\
+\
+<a name="machine-detection-options"></a>
+
+## `machineDetectionOptions: MachineDetectionOptions?`
+
+### Description
+
+Getter for the `machineDetectionOptions` field.
+
+### Returns
+
+- [`MachineDetectionOptions?`](./MachineDetectionOptions) - Value of the `machineDetectionOptions` field containing
+  configuration for machine detection during the call.
+
+### Example
+
+```swift
+let machineDetectionOptions = MachineDetectionOptions(enabled: true)
+let phoneCallOptions = PhoneCallOptions(machineDetectionOptions: machineDetectionOptions)
+let options = phoneCallOptions.machineDetectionOptions
 ```

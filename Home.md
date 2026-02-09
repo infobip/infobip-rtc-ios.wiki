@@ -46,6 +46,7 @@ Reference documentation is also available:
 - [CallPhoneRequest](CallPhoneRequest)
 - [PhoneCallOptions](PhoneCallOptions)
 - [PhoneCallEventListener](PhoneCallEventListener)
+- [MachineDetectionOptions](MachineDetectionOptions)
 
 - [ViberCall](ViberCall)
 - [CallViberRequest](CallViberRequest)
@@ -131,6 +132,9 @@ Reference documentation is also available:
 - [StoppedTalkingEvent](StoppedTalkingEvent)
 - [TalkingWhileMutedEvent](TalkingWhileMutedEvent)
 - [MessageReceivedEvent](MessageReceivedEvent)
+- [MachineDetectionFinishedEvent](MachineDetectionFinishedEvent)
+- [MachineDetectionFailedEvent](MachineDetectionFailedEvent)
+- [ConfidenceRating](ConfidenceRating)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)
