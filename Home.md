@@ -178,6 +178,9 @@ Reference documentation is also available:
 - [CallError](CallError)
 - [ApplicationCallError](ApplicationCallError)
 - [ErrorCode](ErrorCode)
+- [EnablePushNotificationResult](EnablePushNotificationResult)
+- [DisablePushNotificationResult](DisablePushNotificationResult)
+- [Status](Status)
 - [InfobipSimulator](InfobipSimulator)
 - [RecordingState](RecordingState)
 

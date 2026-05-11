@@ -7,7 +7,7 @@
 
 ### Description
 
-Read-only property representing the [status](./Status) received after executing a method.
+Read-only property representing the [status](./Status) of enabling push notifications.
 
 <a name="message"></a>
 
@@ -15,5 +15,5 @@ Read-only property representing the [status](./Status) received after executing 
 
 ### Description
 
-Read-only [string](https://developer.apple.com/documentation/swift/string) property representing the message received after executing a method.
-The contained value is the error description or success message received after executing a method.
+Read-only [string](https://developer.apple.com/documentation/swift/string) property representing an error description or
+success message received after enabling push notifications.
