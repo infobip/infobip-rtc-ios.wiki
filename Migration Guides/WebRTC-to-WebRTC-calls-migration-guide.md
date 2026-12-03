@@ -1,7 +1,9 @@
 > **Note**
 >
 > Before you start with the migration, you need to upgrade the **InfobipRTC** dependency to version 2.1.0 or newer.
-> As before, we publish it on CocoaPods and Carthage.
+> We publish it on Swift Package Manager and Carthage. CocoaPods publishing has been discontinued, and version 2.6.14 is
+> the last one available there. If you use CocoaPods, you can migrate using 2.6.14, or move to Swift Package Manager or
+> Carthage to get newer versions. See [Getting the SDK](Getting-the-SDK).
 
 ## [`callWebrtc(_ callWebrtcRequest: CallWebrtcRequest, _ webrtcCallOptions: WebrtcCallOptions) throws -> WebrtcCall`](./InfobipRTC#call-webrtc-with-options)
 

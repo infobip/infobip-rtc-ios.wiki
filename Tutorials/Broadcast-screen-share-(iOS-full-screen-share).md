@@ -34,25 +34,24 @@ App Groups enable communication between your main app and the broadcast extensio
 
 ### Step 3: Add InfobipRTCBroadcastExtension Framework
 
-#### CocoaPods
-
-Add to your `Podfile`:
-
-```ruby
-target 'YourApp' do
-  pod 'InfobipRTC'
-end
-
-target 'BroadcastExtension' do
-  pod 'InfobipRTCBroadcastExtension'
-end
-```
-
-Run `pod install`.
-
 #### Swift Package Manager
 
 Add the `InfobipRTCBroadcastExtension` package to your Broadcast Extension target.
+
+#### CocoaPods (discontinued)
+
+CocoaPods publishing has been discontinued; version 2.6.14 is the last one available there
+(see [Getting the SDK](Getting-the-SDK)). To stay on CocoaPods, pin that version in your `Podfile` and run `pod install`:
+
+```ruby
+target 'YourApp' do
+  pod 'InfobipRTC', '2.6.14'
+end
+
+target 'BroadcastExtension' do
+  pod 'InfobipRTCBroadcastExtension', '2.6.14'
+end
+```
 
 ### Step 4: Implement SampleHandler
 
