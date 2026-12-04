@@ -77,6 +77,7 @@ Reference documentation is also available:
 - [CameraOrientation](CameraOrientation)
 - [RecordingOptions](RecordingOptions)
 - [RecordingType](RecordingType)
+- [VideoRecordingQuality](VideoRecordingQuality)
 
 - [DataChannel](DataChannel)
 - [DataChannelEventListener](DataChannelEventListener)

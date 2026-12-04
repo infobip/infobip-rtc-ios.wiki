@@ -70,6 +70,7 @@
 - [ScreenShareMode](ScreenShareMode)
 - [RecordingOptions](RecordingOptions)
 - [RecordingType](RecordingType)
+- [VideoRecordingQuality](VideoRecordingQuality)
 
 - [DataChannel](DataChannel)
 - [DataChannelEventListener](DataChannelEventListener)
