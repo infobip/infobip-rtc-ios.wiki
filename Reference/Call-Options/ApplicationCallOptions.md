@@ -5,7 +5,7 @@
 - [`videoOptions: VideoOptions`](#video-options)
 - [`customData: CustomData`](#custom-data)
 - [`dataChannel: Bool`](#data-channel)
-- [`platformOptions: PlatformOptions`](#platform-options)
+- [`platformOptions: PlatformOptions?`](#platform-options)
 - [`autoReconnect: Bool`](#auto-reconnect)
 
 \
@@ -30,9 +30,9 @@ Creates an instance of `ApplicationCallOptions`.
   Empty by default. This object will be forwarded to the backend application.
 - `dataChannel`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Flag indicating whether the data
   channel should be created for the call. Disabled by default.
-- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - Optional configuration of
+- `platformOptions`: [`PlatformOptions?`](./PlatformOptions) - Optional configuration of
   the [application and entity](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) that the call
-  should be associated with.
+  should be associated with. Defaults to `nil`.
 - `autoReconnect`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Optional flag indicating whether
   reconnect should be enabled for the call. Disabled by default.
 
@@ -44,7 +44,14 @@ Creates an instance of `ApplicationCallOptions`.
 
 ```swift
 let customData = ["userId": "bgxy-as45-ddf3"]
-let applicationCallOptions = ApplicationCallOptions(audio: true, video: true, videoOptions: VideoOptions(CameraOrientation.back), customData: customData)
+let platformOptions = PlatformOptions(applicationId: "my-application-id", entityId: "my-entity-id")
+let applicationCallOptions = ApplicationCallOptions(
+    audio: true,
+    video: true,
+    videoOptions: VideoOptions(CameraOrientation.back),
+    customData: customData,
+    platformOptions: platformOptions
+)
 ```
 
 \
@@ -211,7 +218,7 @@ Getter for the `platformOptions` field.
 
 ### Returns
 
-- [`PlatformOptions`](./PlatformOptions) - Value of the `platformOptions` field. For more
+- [`PlatformOptions?`](./PlatformOptions) - Value of the `platformOptions` field, or `nil` if no platform options were provided. For more
   details, see [documentation](https://www.infobip.com/docs/cpaas-x/application-and-entity-management).
 
 ### Example

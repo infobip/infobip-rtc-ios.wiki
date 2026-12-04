@@ -3,6 +3,7 @@
 - [`recordingOptions: RecordingOptions`](#recording-options)
 - [`customData: CustomData`](#custom-data)
 - [`autoReconnect: Bool`](#auto-reconnect)
+- [`platformOptions: PlatformOptions`](#platform-options)
 
 \
 \
@@ -131,4 +132,33 @@ Getter for the `autoReconnect` field.
 ```swift
 let phoneCallOptions = PhoneCallOptions(autoReconnect: true)
 let autoReconnect = phoneCallOptions.autoReconnect
+```
+
+\
+\
+<a name="platform-options"></a>
+
+## `platformOptions`
+
+### Description
+
+Getter for the `platformOptions` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`PlatformOptions`](./PlatformOptions) - Value of the `platformOptions` field. Defaults to a new `PlatformOptions()`
+  instance with both `applicationId` and `entityId` set to `nil`. For more details, see
+  [documentation](https://www.infobip.com/docs/cpaas-x/application-and-entity-management).
+
+### Example
+
+```swift
+let platformOptions = PlatformOptions(applicationId: "my-application-id", entityId: "my-entity-id")
+let phoneCallOptions = PhoneCallOptions(platformOptions: platformOptions)
+let applicationId = phoneCallOptions.platformOptions.applicationId
+let entityId = phoneCallOptions.platformOptions.entityId
 ```

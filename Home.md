@@ -78,6 +78,7 @@ Reference documentation is also available:
 - [RecordingOptions](RecordingOptions)
 - [RecordingType](RecordingType)
 - [VideoRecordingQuality](VideoRecordingQuality)
+- [PlatformOptions](PlatformOptions)
 
 - [DataChannel](DataChannel)
 - [DataChannelEventListener](DataChannelEventListener)

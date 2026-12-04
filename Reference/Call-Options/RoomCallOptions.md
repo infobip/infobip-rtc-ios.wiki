@@ -1,4 +1,4 @@
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:], dataChannel: Bool = false, autoReconnect: Bool = false`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), recordingOptions: RecordingOptions = RecordingOptions(), customData: CustomData = [:], dataChannel: Bool = false, autoReconnect: Bool = false, platformOptions: PlatformOptions = PlatformOptions())`](#init)
 - [`audio: Bool`](#audio)
 - [`audioOptions: AudioOptions`](#audio-options)
 - [`video: Bool`](#video)
@@ -7,12 +7,13 @@
 - [`customData: CustomData`](#custom-data)
 - [`dataChannel: Bool`](#data-channel)
 - [`autoReconnect: Bool`](#auto-reconnect)
+- [`platformOptions: PlatformOptions`](#platform-options)
 
 \
 \
 <a name="init"></a>
 
-## `init(audio, audioOptions, video, videoOptions, recordingOptions, customData, dataChannel, autoReconnect)`
+## `init(audio, audioOptions, video, videoOptions, recordingOptions, customData, dataChannel, autoReconnect, platformOptions)`
 
 ### Description
 
@@ -34,6 +35,9 @@ Creates an instance of `RoomCallOptions`.
   channel should be created for the call. Disabled by default.
 - `autoReconnect`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Optional flag indicating whether
   reconnect should be enabled for the room call. Disabled by default.
+- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - CPaaS X application and entity association
+  for the local participant's call when joining the room. Defaults to a new `PlatformOptions()` instance with both
+  `applicationId` and `entityId` set to `nil`.
 
 ### Returns
 
@@ -43,7 +47,13 @@ Creates an instance of `RoomCallOptions`.
 
 ```swift
 let customData = ["userId": "bgxy-as45-ddf3"]
-let roomCallOptions = RoomCallOptions(video: true, videoOptions: VideoOptions(CameraOrientation.back), customData: customData)
+let platformOptions = PlatformOptions(applicationId: "my-application-id", entityId: "my-entity-id")
+let roomCallOptions = RoomCallOptions(
+    video: true,
+    videoOptions: VideoOptions(CameraOrientation.back),
+    customData: customData,
+    platformOptions: platformOptions
+)
 ```
 
 \
@@ -242,4 +252,33 @@ Getter for the `autoReconnect` field.
 
 ```swift
 let autoReconnect = RoomCallOptions().autoReconnect
+```
+
+\
+\
+<a name="platform-options"></a>
+
+## `platformOptions`
+
+### Description
+
+Getter for the `platformOptions` field. These options associate the local participant's call with a CPaaS X
+application and entity when joining the room.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`PlatformOptions`](./PlatformOptions) - CPaaS X application and entity association for the local participant's call,
+  defaulting to a new `PlatformOptions()` instance with both `applicationId` and `entityId` set to `nil`.
+
+### Example
+
+```swift
+let platformOptions = PlatformOptions(applicationId: "my-application-id", entityId: "my-entity-id")
+let roomCallOptions = RoomCallOptions(platformOptions: platformOptions)
+let applicationId = roomCallOptions.platformOptions.applicationId
+let entityId = roomCallOptions.platformOptions.entityId
 ```

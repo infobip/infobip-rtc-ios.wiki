@@ -1,6 +1,6 @@
-- [`init(_ applicationId: String, _ entityId: String)`](#init)
-- [`applicationId: String`](#application-id)
-- [`entityId: String`](#entity-id)
+- [`init(applicationId: String? = nil, entityId: String? = nil)`](#init)
+- [`applicationId: String?`](#application-id)
+- [`entityId: String?`](#entity-id)
 
 \
 \
@@ -14,10 +14,10 @@ Creates an instance of the `PlatformOptions`.
 
 ### Arguments
 
-- `applicationId`: [`String`](https://developer.apple.com/documentation/swift/string) - Optional value representing the
-  identifier of the application that the call should be associated with.
-- `entityId`: [`String`](https://developer.apple.com/documentation/swift/string) - Optional value representing the
-  identifier of the entity that the call should be associated with.
+- `applicationId`: [`String?`](https://developer.apple.com/documentation/swift/string) - Optional identifier of the
+  CPaaS X application that the call should be associated with. Defaults to `nil`.
+- `entityId`: [`String?`](https://developer.apple.com/documentation/swift/string) - Optional identifier of the
+  CPaaS X entity that the call should be associated with. Defaults to `nil`.
 
 ### Returns
 
@@ -26,7 +26,12 @@ Creates an instance of the `PlatformOptions`.
 ### Example
 
 ```swift
-let platformOptions = PlatformOptions("my-application-id", "my-entity-id")
+let platformOptions = PlatformOptions(applicationId: "my-application-id", entityId: "my-entity-id")
+
+// Either identifier can be omitted.
+let applicationOnlyOptions = PlatformOptions(applicationId: "my-application-id")
+let entityOnlyOptions = PlatformOptions(entityId: "my-entity-id")
+let defaultOptions = PlatformOptions() // Both identifiers are nil.
 ```
 
 \
@@ -41,13 +46,14 @@ Getter for the `applicationId` field.
 
 ### Returns
 
-- [`String`](https://developer.apple.com/documentation/swift/string) - Value representing the
-  identifier of the application that the call should be associated with.
+- [`String?`](https://developer.apple.com/documentation/swift/string) - Identifier of the CPaaS X application that
+  the call should be associated with, or `nil` if no application identifier was provided.
 
 ### Example
 
 ```swift
-let applicationId = PlatformOptions().applicationId
+let platformOptions = PlatformOptions(applicationId: "my-application-id")
+let applicationId = platformOptions.applicationId
 ```
 
 \
@@ -62,11 +68,12 @@ Getter for the `entityId` field.
 
 ### Returns
 
-- [`String`](https://developer.apple.com/documentation/swift/string) - Value representing the
-  identifier of the entity that the call should be associated with.
+- [`String?`](https://developer.apple.com/documentation/swift/string) - Identifier of the CPaaS X entity that
+  the call should be associated with, or `nil` if no entity identifier was provided.
 
 ### Example
 
 ```swift
-let entityId = PlatformOptions().entityId
+let platformOptions = PlatformOptions(entityId: "my-entity-id")
+let entityId = platformOptions.entityId
 ```

@@ -71,6 +71,7 @@
 - [RecordingOptions](RecordingOptions)
 - [RecordingType](RecordingType)
 - [VideoRecordingQuality](VideoRecordingQuality)
+- [PlatformOptions](PlatformOptions)
 
 - [DataChannel](DataChannel)
 - [DataChannelEventListener](DataChannelEventListener)

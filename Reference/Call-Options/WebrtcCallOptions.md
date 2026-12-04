@@ -1,6 +1,6 @@
 ## `extends` [`CallOptions`](./CallOptions)
 
-- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = [:], dataChannel: Bool = false, autoReconnect: Bool = false)`](#init)
+- [`init(audio: Bool = true, audioOptions: AudioOptions = AudioOptions(), recordingOptions: RecordingOptions = RecordingOptions(), video: Bool = false, videoOptions: VideoOptions = VideoOptions(), customData: CustomData = [:], dataChannel: Bool = false, autoReconnect: Bool = false, platformOptions: PlatformOptions = PlatformOptions())`](#init)
 - [`video: Bool`](#video)
 - [`videoOptions: VideoOptions`](#video-options)
 - [`dataChannel: Bool`](#data-channel)
@@ -9,7 +9,7 @@
 \
 <a name="init"></a>
 
-## `init(audio, audioOptions, recordingOptions, video, videoOptions, customData, dataChannel, autoReconnect)`
+## `init(audio, audioOptions, recordingOptions, video, videoOptions, customData, dataChannel, autoReconnect, platformOptions)`
 
 ### Description
 
@@ -31,6 +31,8 @@ Creates an instance of `WebrtcCallOptions`.
   channel should be created for the call. Disabled by default.
 - `autoReconnect`: [`Bool`](https://developer.apple.com/documentation/swift/bool) - Optional flag indicating whether
   reconnect should be enabled for the call. Disabled by default.
+- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - CPaaS X application and entity association
+  for the call. Defaults to a new `PlatformOptions()` instance with both `applicationId` and `entityId` set to `nil`.
 
 ### Returns
 
@@ -40,7 +42,13 @@ Creates an instance of `WebrtcCallOptions`.
 
 ```swift
 let customData = ["userId": "bgxy-as45-ddf3"]
-let webrtcCallOptions = WebrtcCallOptions(video: true, videoOptions: VideoOptions(CameraOrientation.back), customData: customData)
+let platformOptions = PlatformOptions(applicationId: "my-application-id", entityId: "my-entity-id")
+let webrtcCallOptions = WebrtcCallOptions(
+    video: true,
+    videoOptions: VideoOptions(CameraOrientation.back),
+    customData: customData,
+    platformOptions: platformOptions
+)
 ```
 
 \
